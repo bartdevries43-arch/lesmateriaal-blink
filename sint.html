@@ -405,6 +405,22 @@
   .sudokulegenda{display:flex; justify-content:center; gap:18px; margin:4px 0 14px; font-weight:700; font-size:14px;}
   .sudokulegenda span{display:flex; align-items:center; gap:6px;}
   .sudokulegenda svg{width:34px; height:34px;}
+  .sudoku span{position:relative;}
+  .sudoku span.geheim{background:#fff3b8;}
+  .sudoku span.geheim i{position:absolute; left:2px; top:0; font-style:normal; font-size:10px; line-height:1.1; color:#9b2c22; font-weight:800;}
+  .sudoku span.ster::after{content:"★"; position:absolute; right:3px; top:1px; font-size:14px; color:#d4a017;}
+  .sudoku span.ster{background:#fff3b8;}
+  .sleutel{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 5px; margin:8px 0 6px; font-weight:700; font-size:12.5px; white-space:nowrap;}
+  .sleutel span{border:1.5px solid #e2d3ce; border-radius:6px; padding:1px 4px; background:#fff;}
+  .woordvakjes{display:flex; justify-content:center; gap:4px; margin:4px 0 8px;}
+  .woordvakjes span{width:24px; height:30px; border:2px solid #7a2a20; border-radius:5px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:17px; color:#c62828; position:relative;}
+  .woordvakjes span i{position:absolute; bottom:-14px; font-style:normal; font-size:9px; color:#9b8a85;}
+  .tekenkader{border:2.5px dashed #c9a9a1; border-radius:12px; height:150px; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#9b8a85; font-size:13px; margin-top:16px;}
+  .tekenkader svg{width:100px; height:100px;}
+  .sterkaders{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:8px;}
+  .sterkaders .tekenkader{height:120px; margin-top:0;}
+  .sterkaders .tekenkader svg{width:80px; height:80px;}
   .sudokutitel{font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; color:#9b2c22; margin-bottom:6px; text-align:center;}
   /* nummerbolletje, overal hetzelfde */
   :where(.blad) .nrbol{display:inline-flex; width:24px; height:24px; border-radius:50%; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:14px;
@@ -979,7 +995,7 @@
             <button type="button" data-v="6">6 × 6</button>
             <button type="button" data-v="9">9 × 9</button>
           </div>
-          <p class="klein">Elke sudoku heeft precies één oplossing. Bij 4 × 4 tekenen of schrijven de kinderen de plaatjes (of de eerste letter).</p>
+          <p class="klein">Elke sudoku heeft precies één oplossing. Bij 4 × 4 tekenen de kinderen de plaatjes (Sinterklaas, pietenmuts, wortel, cadeau) en het plaatje in het stervakje nog een keer groot. Bij 6 × 6 en 9 × 9 is in de gele vakjes een Sint-woord verstopt dat ze daarna tekenen.</p>
         </div>
       </div>
       <!-- Rekenkleurplaat -->
@@ -1002,11 +1018,15 @@
           <h2>Welk plaatje?</h2>
           <div class="seg" data-zet="kp.plaat">
             <button type="button" data-v="verrassing">verrassing</button>
+            <button type="button" data-v="sint">Sinterklaas</button>
+            <button type="button" data-v="piet">pietenmuts</button>
+            <button type="button" data-v="schoen">schoen met wortel</button>
+            <button type="button" data-v="boot">stoomboot</button>
             <button type="button" data-v="mijter">mijter</button>
             <button type="button" data-v="cadeau">cadeau</button>
             <button type="button" data-v="letter">chocoladeletter</button>
           </div>
-          <p class="klein">Bij verrassing kiest de herhaalcode het plaatje, zodat de kinderen niet weten wat er komt.</p>
+          <p class="klein">Bij verrassing kiest de herhaalcode het plaatje (Sinterklaas, pietenmuts, schoen met wortel of stoomboot), zodat de kinderen niet weten wat er komt. Bij plus en min tot 10 zijn er kleinere platen: Sinterklaas, mijter, cadeau en chocoladeletter.</p>
         </div>
       </div>
 
@@ -1039,6 +1059,10 @@
           <h2>Welke tekening?</h2>
           <div class="seg" data-zet="co.figuur">
             <button type="button" data-v="verrassing">verrassing</button>
+            <button type="button" data-v="sint">Sinterklaas</button>
+            <button type="button" data-v="piet">pietenmuts</button>
+            <button type="button" data-v="schoen">schoen met wortel</button>
+            <button type="button" data-v="boot">stoomboot</button>
             <button type="button" data-v="mijter">mijter</button>
             <button type="button" data-v="boot">stoomboot</button>
             <button type="button" data-v="cadeau">cadeau</button>
@@ -1131,7 +1155,7 @@
       <li><b>Mutsjesbingo.</b> Knip de mutsjes uit, trek er een en lees de som voor. De kinderen rekenen het antwoord uit en strepen het weg op hun bingokaart. Een kaart heeft nooit meer dan twee derde van alle mogelijke getallen, zodat de kaarten echt verschillen. Extra: met de zaklamptruc staat de som expres op zijn kop; vouw het mutsje dubbel en schijn er met een zaklamp achter, dan lees je hem goed.</li>
       <li><b>Tellen.</b> In rijtjes van vijf herkennen kinderen hoeveelheden zonder te tellen, de basis onder splitsen en rekenen tot 10 (Hickendorff, 2023). Door elkaar oefent het nauwkeurig tellen. Bij "kleur er zoveel" kleuren ze precies het gevraagde aantal pepernoten.</li>
       <li><b>Sommen.</b> Eerst het plaatje, dan de kale som eronder. Zo zien kinderen dat de som vertelt wat er gebeurt.</li>
-      <li><b>Rekenkleurplaat (groep 3).</b> Een kleine kleurplaat van 7 bij 7 grote vakjes met plus- en minsommen tot 10. Het plaatje verschijnt alleen als de sommen goed zijn, dus de kinderen controleren zichzelf.</li>
+      <li><b>Rekenkleurplaat (groep 3).</b> Een kleine kleurplaat van 7 bij 7 grote vakjes met plus- en minsommen tot 10 (Sinterklaas, mijter, cadeau of chocoladeletter). Het plaatje verschijnt alleen als de sommen goed zijn, dus de kinderen controleren zichzelf.</li>
       <li><b>Woorden.</b> Eén vakje per klank, zoals bij hakken en plakken. Met hulp staat de eerste klank er al, of liggen de letters door elkaar boven de vakjes.</li>
       <li><b>Doolhof.</b> Voor als je klaar bent. Er is altijd precies één goede weg.</li>
     </ul>
@@ -1149,11 +1173,11 @@
       <li><b>Klokkijken.</b> Van hele en halve uren tot op de minuut, met wijzers tekenen en vragen over hoe lang iets duurt. Op de minuut schrijven de kinderen de tijd digitaal, ook na 12 uur.</li>
       <li><b>Keersommen met pakjes.</b> Eerst groepjes zien (3 zakjes met 5 pepernoten), dan de keersom. Het groepjesmodel en de herhaalde optelling zijn de opstap naar de tafels.</li>
       <li><b>Pietenwinkel.</b> Optellen, verschil en wisselgeld met de prijzen uit de winkel, en geld tekenen met zo weinig mogelijk munten.</li>
-      <li><b>Woordzoeker en sudoku.</b> Voor de taalhoek of als je klaar bent. De sudoku heeft altijd precies één oplossing.</li>
+      <li><b>Woordzoeker en sudoku.</b> Voor de taalhoek of als je klaar bent. De sudoku heeft altijd precies één oplossing. In de 4 × 4 zit een stervakje; in de 6 × 6 en 9 × 9 is een Sint-woord verstopt (zoals WORTEL of STOOMBOOT) dat de kinderen daarna tekenen.</li>
     </ul>
     <h3>Groep 5</h3>
     <ul>
-      <li><b>Rekenkleurplaat.</b> Elk vakje is een som, de uitkomst bepaalt de kleur. Pas als je goed rekent, verschijnt het plaatje. Met tafels en deelsommen hoort bij elke kleur een rijtje uitkomsten, bij grotere getallen een gebied (van 40 tot 60).</li>
+      <li><b>Rekenkleurplaat.</b> Elk vakje is een som, de uitkomst bepaalt de kleur. Pas als je goed rekent, verschijnt het plaatje: Sinterklaas, een pietenmuts, een schoen met wortel of de stoomboot. Met tafels en deelsommen hoort bij elke kleur een rijtje uitkomsten, bij grotere getallen een gebied (van 40 tot 60).</li>
       <li><b>Pepernoten verdelen.</b> Delen met rest, eerst met plaatjes, dan kaal. De drie verhaaltjes laten zien dat de rest iets betekent: soms heb je een extra zakje nodig, soms blijft er geld over.</li>
     </ul>
     <h3>Groep 6, 7 en 8</h3>
@@ -1243,6 +1267,10 @@ const TEKENING = {
     <path d="M14 64 Q46 76 80 62 L80 72 Q46 86 14 74Z" fill="${donker}"/>
     <circle cx="34" cy="44" r="5" fill="#fff" opacity=".18"/>`;
   },
+  wortel: () => `
+    <path d="M60 30 Q70 34 72 42 L30 94 Q26 97 25 92 Z" fill="#f08a24" stroke="#c96a12" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M52 48 L58 52 M44 60 L50 64 M37 72 L42 75 M55 40 L60 44" stroke="#c96a12" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M64 32 Q58 14 48 8 M66 31 Q70 12 80 6 M68 35 Q84 20 96 22" stroke="#3fa34d" stroke-width="5" fill="none" stroke-linecap="round"/>`,
   pepernoot: () => `
     <circle cx="50" cy="52" r="36" fill="#b9763d" stroke="#8a5427" stroke-width="3"/>
     <ellipse cx="38" cy="38" rx="12" ry="7" fill="#d79a5f" opacity=".7"/>
@@ -2390,22 +2418,68 @@ function sudokuMaak(r, n) {
   }
   return { vol, puzzel, bh, bw };
 }
-const SUDOKUPLAATJES = ["mijter", "cadeau", "pepernoot", "boot"];
+const SUDOKUPLAATJES = ["sint", "muts", "wortel", "cadeau"];
+const SUDOKUNAMEN = { sint: ["Sinterklaas", "S"], muts: ["pietenmuts", "P"], wortel: ["wortel", "W"], cadeau: ["cadeau", "C"] };
+/* verstopte woorden: bij elk woord hoort een tekening voor het antwoordblad */
+const GEHEIM6 = { PIET: "muts", SINT: "sint", WORTEL: "wortel", MIJTER: "mijter", SCHOEN: "schoen", STAF: "staf", MUTS: "muts", PAKJE: "cadeau", CADEAU: "cadeau", STOOMBOOT: "boot", ZAK: "zak", MAAN: "maan" };
+const GEHEIM9 = { SINTERKLAAS: "sint", PEPERNOOT: "pepernoot", STOOMBOOT: "boot", WORTEL: "wortel", MIJTER: "mijter", SCHOEN: "schoen", CADEAU: "cadeau", PIETENMUTS: "muts" };
+/* Zoek lege vakjes waarvan de oplossing past bij de letters van het woord. */
+function verstopWoord(r, o, n, woorden, bezet) {
+  const lijst = schud(r, Object.keys(woorden).filter((w) => !bezet.has(w)));
+  for (const woord of lijst) {
+    const letters = [...new Set(woord)];
+    if (letters.length > n) continue;
+    for (let poging = 0; poging < 60; poging++) {
+      const cijfer = {};
+      schud(r, [...Array(n).keys()]).slice(0, letters.length).forEach((c, i) => { cijfer[letters[i]] = c; });
+      const vrij = schud(r, o.puzzel.map((x, i) => i).filter((i) => o.puzzel[i] === -1));
+      const plekken = [], gebruikt = new Set();
+      for (const l of woord) {
+        const i = vrij.find((j) => !gebruikt.has(j) && o.vol[j] === cijfer[l]);
+        if (i === undefined) break;
+        gebruikt.add(i); plekken.push(i);
+      }
+      if (plekken.length !== woord.length) continue;
+      const anders = schud(r, [..."ABDFGHKLNORUVZ"].filter((l) => !woord.includes(l)));
+      const sleutel = [...Array(n).keys()].map((c) => letters.find((l) => cijfer[l] === c) || anders.pop());
+      bezet.add(woord);
+      return { woord, plekken, sleutel, plaatje: woorden[woord] };
+    }
+  }
+  return null;
+}
 function sudoku(r, code) {
   const s = staat.sd, titel = huidigeTitel(), n = Number(s.maat);
-  const aantal = n === 9 ? 2 : 4;
+  const aantal = n === 4 ? 4 : n === 6 ? 2 : 1;
   const sudokus = Array.from({ length: aantal }, () => sudokuMaak(r, n));
-  const cel = { 4: 62, 6: 46, 9: 38 }[n];
+  const cel = { 4: 58, 6: 52, 9: 42 }[n];
   const symbool = (x) => n === 4 ? teken(SUDOKUPLAATJES[x]) : x + 1;
+  /* het verstopte: bij 4 × 4 een stervakje, bij 6 × 6 en 9 × 9 een geheim woord */
+  const bezet = new Set();
+  sudokus.forEach((o) => {
+    if (n === 4) o.ster = kies(r, o.puzzel.map((x, i) => i).filter((i) => o.puzzel[i] === -1));
+    else o.geheim = verstopWoord(r, o, n, n === 6 ? GEHEIM6 : GEHEIM9, bezet);
+  });
   const tekenSudoku = (o, met) => `<div class="sudoku" style="grid-template-columns:repeat(${n},${cel}px); grid-auto-rows:${cel}px; font-size:${Math.round(cel * .52)}px;">${o.vol.map((x, i) => {
     const k = i % n, rij = Math.floor(i / n);
-    const cls = [(k + 1) % o.bw === 0 && k < n - 1 ? "r" : "", (rij + 1) % o.bh === 0 && rij < n - 1 ? "o" : "", o.puzzel[i] === -1 && met ? "los" : ""].join(" ");
-    return `<span class="${cls}">${o.puzzel[i] !== -1 || met ? symbool(x) : ""}</span>`;
+    const plek = o.geheim ? o.geheim.plekken.indexOf(i) : -1;
+    const cls = [(k + 1) % o.bw === 0 && k < n - 1 ? "r" : "", (rij + 1) % o.bh === 0 && rij < n - 1 ? "o" : "", o.puzzel[i] === -1 && met ? "los" : "",
+      plek >= 0 ? "geheim" : "", o.ster === i ? "ster" : ""].join(" ");
+    return `<span class="${cls}">${plek >= 0 ? `<i>${plek + 1}</i>` : ""}${o.puzzel[i] !== -1 || met ? symbool(x) : ""}</span>`;
   }).join("")}</div>`;
-  const legenda = n === 4 ? `<div class="sudokulegenda">${SUDOKUPLAATJES.map((p) => `<span>${teken(p)}${p}</span>`).join("")}</div>` : "";
-  const regel = n === 4 ? "In elke rij, elke kolom en elk blok van 2 × 2 staat elk plaatje precies één keer. Teken het plaatje of schrijf de eerste letter."
-    : `In elke rij, elke kolom en elk dik omrand blok staan de getallen 1 tot en met ${n} precies één keer.`;
-  const vel = (met) => `<div class="sudokus${n === 9 ? " een" : ""}">${sudokus.map((o, i) => `<div><p class="sudokutitel">Sudoku ${i + 1}</p>${tekenSudoku(o, met)}</div>`).join("")}</div>`;
+  const extra = (o, met) => {
+    if (!o.geheim) return "";
+    const g = o.geheim;
+    return `<div class="sleutel">${g.sleutel.map((l, c) => `<span>${c + 1} = ${l}</span>`).join("")}</div>
+      <div class="woordvakjes">${[...g.woord].map((l, i) => `<span>${met ? l : ""}<i>${i + 1}</i></span>`).join("")}</div>
+      <div class="tekenkader" style="height:${n === 6 ? 230 : 170}px;">${met ? teken(g.plaatje) + g.woord.toLowerCase() : "Teken hier wat je gevonden hebt"}</div>`;
+  };
+  const legenda = n === 4 ? `<div class="sudokulegenda">${SUDOKUPLAATJES.map((p) => `<span>${teken(p)}${SUDOKUNAMEN[p][0]} (${SUDOKUNAMEN[p][1]})</span>`).join("")}</div>` : "";
+  const regel = n === 4 ? "In elke rij, elke kolom en elk blok van 2 × 2 staat elk plaatje precies één keer. Teken het plaatje of schrijf de letter."
+    : `In elke rij, elke kolom en elk dik omrand blok staan de getallen 1 tot en met ${n} precies één keer. In de gele vakjes is een Sint-woord verstopt: zet de getallen met de sleutel om in letters (gele vakje 1 is de eerste letter). Teken daarna wat je gevonden hebt!`;
+  const sterren = (met) => n === 4 ? `<p class="opdracht" style="margin-top:14px;">★ In elke sudoku zit een vakje met een ster. Welk plaatje hoort daar? Teken het groot.</p>
+    <div class="sterkaders">${sudokus.map((o, i) => `<div class="tekenkader">${met ? teken(SUDOKUPLAATJES[o.vol[o.ster]]) : ""}Sudoku ${i + 1}</div>`).join("")}</div>` : "";
+  const vel = (met) => `<div class="sudokus${aantal === 1 ? " een" : ""}">${sudokus.map((o, i) => `<div><p class="sudokutitel">Sudoku ${i + 1}</p>${tekenSudoku(o, met)}${extra(o, met)}</div>`).join("")}</div>${sterren(met)}`;
   let html = `${bladkop(titel, "pepernoot")}<p class="opdracht">${regel}</p>${legenda}${vel(false)}${voet("sudoku " + n + " × " + n, code)}`;
   if (staat.antwoord) html += `<div class="paginabreak"></div><div class="scheiding"></div>${bladkop("Oplossingen · " + titel, "", false)}${vel(true)}${voet("oplossing", code)}`;
   return html;
@@ -2415,8 +2489,20 @@ function sudoku(r, code) {
    ================================================================ */
 /* ---------- rekenkleurplaat ----------
    Elk plaatje is een rooster van 12 bij 13. Elke letter is een kleur, de punt is de achtergrond. */
-const KLEUREN = { R: ["rood", "#e04b43"], Y: ["geel", "#f6d250"], B: ["blauw", "#4a73d6"], N: ["bruin", "#8a5a2b"], L: ["lichtblauw", "#b7dcf5"], W: ["niet kleuren", "#ffffff"] };
+const KLEUREN = { R: ["rood", "#e04b43"], Y: ["geel", "#f6d250"], B: ["blauw", "#4a73d6"], N: ["bruin", "#8a5a2b"], L: ["lichtblauw", "#b7dcf5"], P: ["lichtroze", "#f6c9a8"], Z: ["zwart", "#2b2b2b"], O: ["oranje", "#f08a24"], G: ["groen", "#3fa34d"], W: ["niet kleuren", "#ffffff"] };
 const PLATEN = {
+  sint: { achter: "L", rijen: [
+    ".....RR.....", "....RYYR....", "...RRYYRR...", "...RYYYYR...", "...RRYYRR...", "..YYYYYYYY..", "..PPPPPPPP..",
+    "..PZPPPPZP..", "..PPPPPPPP..", ".WWWWPPWWWW.", "RWWWWWWWWWWR", "RRWWWWWWWWRR", "RRRWWWWWWRRR"] },
+  piet: { achter: "L", rijen: [
+    "...........Y", "..........YY", ".........YY.", "........YY..", ".......YY...", "....GGGYGG..", "..GGGGGGGGG.",
+    ".GGGGGGGGGGG", "GGGGGGGGGGGG", "GGGGGGGGGGGG", ".GGGGGGGGGG.", "..RRRRRRRR..", "..RRRRRRRR.."] },
+  schoen: { achter: "L", rijen: [
+    ".......G.G..", "........GG..", "........OO..", "........OO..", ".......OO...", ".......OO...", "......NOONN.",
+    "......NNNNN.", "......NNNNN.", "..NNNNNNNNN.", ".NNNNNNNNNN.", "NNNNNNNNNNNN", "ZZZZZZZZZZZZ"] },
+  boot: { achter: "W", rijen: [
+    "...LL...LL..", "....LL...LL.", "....RR..RR..", "....WW..WW..", "....RR..RR..", "..YYYYYYYY..", "..YZYZYZYZ..",
+    "BBBBBBBBBBBB", ".BBBBBBBBBB.", "..BBBBBBBB..", "LLLLLLLLLLLL", "L.LL.LL.LL.L", "LLLLLLLLLLLL"] },
   mijter: { achter: "W", rijen: [
     ".....YY.....", "....RRRR....", "...RRRRRR...", "..RRRYYRRR..", "..RRRYYRRR..", "..RYYYYYYR..", "..RYYYYYYR..",
     "..RRRYYRRR..", "..RRRYYRRR..", "..RRRRRRRR..", "..YYYYYYYY..", "..RRRRRRRR..", "..YYYYYYYY.."] },
@@ -2429,6 +2515,7 @@ const PLATEN = {
 };
 /* kleine platen (7 × 7) voor groep 3: grote vakjes, niet te veel sommen */
 const PLATEN_KLEIN = {
+  sint: { achter: "L", rijen: ["..RRR..", ".RRYRR.", ".YYYYY.", ".PZPZP.", ".PPPPP.", ".WWWWW.", "..WWW.."] },
   mijter: { achter: "W", rijen: ["...Y...", "..RRR..", ".RRYRR.", ".RYYYR.", ".RRYRR.", ".RRRRR.", ".YYYYY."] },
   cadeau: { achter: "W", rijen: [".R...R.", "..R.R..", "BBBRBBB", "BBBRBBB", "RRRRRRR", "BBBRBBB", "BBBRBBB"] },
   letter: { achter: "L", rijen: [".NNNNN.", "NN...Y.", "NN.....", ".NNNNN.", ".....NN", ".Y...NN", ".NNNNN."] },
@@ -2436,7 +2523,9 @@ const PLATEN_KLEIN = {
 function kleurplaat(r, code) {
   const s = staat.kp, titel = huidigeTitel();
   const klein = s.som === "tot10", bron = klein ? PLATEN_KLEIN : PLATEN;
-  const plaatnaam = s.plaat === "verrassing" || !bron[s.plaat] ? kies(r, Object.keys(bron)) : s.plaat;
+  /* verrassing: altijd iets van de Sint zelf (Sint, pietenmuts, schoen met wortel, stoomboot) */
+  const verras = klein ? Object.keys(bron) : ["sint", "piet", "schoen", "boot"];
+  const plaatnaam = s.plaat === "verrassing" || !bron[s.plaat] ? kies(r, verras) : s.plaat;
   const plaat = bron[plaatnaam];
   const rooster = plaat.rijen.map((rij) => rij.split("").map((c) => c === "." ? plaat.achter : c));
   const kleuren = [...new Set(rooster.flat())];
@@ -2922,7 +3011,7 @@ const GROEPEN = {
     { s: "groepjes", p: { gr: { tafels: [2, 5, 10] } } },
     { s: "winkel", p: { wi: { niveau: "euro" } }, u: "betalen met hele euro's" },
     { s: "woordzoeker", p: { wz: { niveau: 1 } }, u: "8 bij 8, makkelijk" },
-    { s: "sudoku", p: { sd: { maat: 4 } }, u: "met plaatjes" },
+    { s: "sudoku", p: { sd: { maat: 4 } }, u: "met plaatjes en een stervakje" },
     { s: "speurtocht2", p: { sp2: { som: "pm100", geheim: "ja", woord: "PIET" } }, u: "plus en min tot 100" },
     { s: "verhaal", p: { vh: { groep: 4 } }, u: "voor groep 4" }] },
   "5": { kop: "Tafels, delen en de klok", items: [
@@ -2936,7 +3025,7 @@ const GROEPEN = {
   "6": { kop: "Breuken, geld en puzzels", items: [
     { s: "breuken", p: { br: { niveau: "basis" } } },
     { s: "winkel", p: { wi: { niveau: "centen" } }, u: "met centen en wisselgeld" },
-    { s: "sudoku", p: { sd: { maat: 6 } }, u: "6 bij 6" },
+    { s: "sudoku", p: { sd: { maat: 6 } }, u: "6 bij 6, met verstopt Sint-woord" },
     { s: "kleurplaat", p: { kp: { som: "keergroot" } }, u: "keersommen met nullen" },
     { s: "klok", p: { kl: { niveau: "minuut", soort: "beide" } }, u: "op de minuut, digitaal" },
     { s: "vieropeenrij", p: { vr: { tafels: [3, 4, 6, 7, 8, 9] } } },
@@ -2953,7 +3042,7 @@ const GROEPEN = {
     { s: "grafiek" },
     { s: "logica", p: { lo: { maat: 4 } }, u: "4 kinderen" },
     { s: "korting", p: { ko: { niveau: "vergelijken" } }, u: "welke aanbieding is slimmer?" },
-    { s: "sudoku", p: { sd: { maat: 9 } }, u: "9 bij 9" },
+    { s: "sudoku", p: { sd: { maat: 9 } }, u: "9 bij 9, met verstopt Sint-woord" },
     { s: "woordzoeker", p: { wz: { niveau: 3 } }, u: "12 bij 12, alle kanten op" },
     { s: "codekraker", p: { ck: { som: "keergroot" } }, u: "keersommen met nullen" },
     { s: "verhaal", p: { vh: { groep: 8 } }, u: "voor groep 8" },
