@@ -103,6 +103,51 @@
   .extern a{color:var(--brand1);font-weight:700;text-decoration:none;}
   .extern a:hover{text-decoration:underline;}
 
+  /* Groepkeuze in de kop */
+  .groepkies{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px;margin:16px auto 0;max-width:640px;}
+  .groepkies .lbl{font-weight:700;font-size:14px;opacity:.95;margin-right:2px;}
+  .groepkies button{font:inherit;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:15px;line-height:1;
+    color:#fff;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.38);border-radius:999px;
+    padding:8px 13px 6px;cursor:pointer;min-width:44px;transition:background .12s,transform .08s;}
+  .groepkies button:hover{background:rgba(255,255,255,.28);}
+  .groepkies button[aria-pressed="true"]{background:#fff;color:var(--brand1);border-color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.18);}
+  .filtermelding{display:none;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:10px 14px;font-size:14px;color:#33405a;align-items:center;gap:10px;flex-wrap:wrap;}
+  .filtermelding.aan{display:flex;}
+  .filtermelding button{font:inherit;font-size:13px;font-weight:700;color:var(--brand1);background:none;border:1px solid var(--line);
+    border-radius:999px;padding:5px 11px;cursor:pointer;margin-left:auto;}
+
+  /* Tegels (alleen op het scherm; de printlijst blijft een nette lijst) */
+  @media screen{
+    body{background:#f7f5f0;}
+    .sectie{background:color-mix(in srgb, var(--sc,#4f46e5) 6%, #fff);border:1px solid color-mix(in srgb, var(--sc,#4f46e5) 14%, #fff);
+      border-radius:24px;padding:14px 18px 20px;}
+    .sectie.dicht{padding-bottom:14px;}
+    .sectie h2{color:color-mix(in srgb, var(--sc,#4f46e5) 70%, #1c2433);}
+    .sectie h2::after{background:color-mix(in srgb, var(--sc,#4f46e5) 16%, #fff);}
+    .sectie .dagstarter{background:transparent;border:none;box-shadow:none;padding:0;}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;}
+    a.kaart{align-items:center;text-align:center;padding:18px 12px 14px;gap:5px;border-radius:22px;
+      border:1px solid color-mix(in srgb, var(--sc,#4f46e5) 12%, #fff);
+      box-shadow:0 4px 0 color-mix(in srgb, var(--sc,#4f46e5) 20%, #fff),0 10px 22px rgba(31,41,90,.06);}
+    a.kaart:hover{transform:translateY(-3px);
+      box-shadow:0 7px 0 color-mix(in srgb, var(--sc,#4f46e5) 26%, #fff),0 16px 30px rgba(31,41,90,.10);}
+    a.kaart:active{transform:translateY(1px);box-shadow:0 2px 0 color-mix(in srgb, var(--sc,#4f46e5) 26%, #fff);}
+    a.kaart .ic{width:74px;height:74px;font-size:40px;border-radius:22px;margin-bottom:4px;}
+    a.kaart .t{font-family:"Baloo 2",system-ui,sans-serif;font-size:17px;line-height:1.15;
+      color:color-mix(in srgb, var(--sc,#4f46e5) 55%, #1c2433);}
+    a.kaart .d{font-size:12px;line-height:1.38;flex:0 0 auto;display:-webkit-box;-webkit-line-clamp:2;
+      -webkit-box-orient:vertical;overflow:hidden;}
+    a.kaart .go{display:none;}
+    .nieuw{top:9px;right:9px;font-size:9.5px;padding:3px 7px;}
+    .extern{background:#fff;}
+  }
+  @media screen and (max-width:520px){
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+    a.kaart .d{display:none;}
+    .sectie{padding:12px 12px 16px;}
+  }
+
   footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:44px;line-height:1.6;}
 
   /* Printen: een nette lijst met al het materiaal, om aan een collega te geven */
@@ -110,7 +155,7 @@
     body{background:#fff;}
     .hero{background:#fff; color:#1c2433; padding:0 0 12px; box-shadow:none; border-bottom:2px solid #d9dded; margin-bottom:14px;}
     .hero .merk{color:#1c2433;} .hero p{color:#5b647f;}
-    .zoek, .leeg, .niveaus small, .klapknoppen, .sectie h2 .pijl{display:none !important;}
+    .zoek, .leeg, .niveaus small, .klapknoppen, .groepkies, .filtermelding, .sectie h2 .pijl{display:none !important;}
     .wrap{max-width:none; padding:0;}
     .sectie{break-inside:avoid; margin-top:16px;}
     .sectie h2{font-size:15px;}
@@ -133,22 +178,34 @@
     <div class="zoek"><span class="lo">🔎</span>
       <input id="zoek" type="search" placeholder="Zoek op materiaal, groep of onderwerp…" autocomplete="off">
     </div>
+    <div class="groepkies" id="groepkies" role="group" aria-label="Kies je groep">
+      <span class="lbl">Mijn groep:</span>
+      <button type="button" data-g="">Alle</button>
+      <button type="button" data-g="12">1-2</button>
+      <button type="button" data-g="3">3</button>
+      <button type="button" data-g="4">4</button>
+      <button type="button" data-g="5">5</button>
+      <button type="button" data-g="6">6</button>
+      <button type="button" data-g="7">7</button>
+      <button type="button" data-g="8">8</button>
+    </div>
     <button class="printlijst" id="printKnop" type="button">🖨 Print de lijst</button>
   </div>
 
   <div class="wrap">
     <div class="klapknoppen alleenscherm"><button type="button" id="allesOpen">Alles openklappen</button><button type="button" id="allesDicht">Alles dichtklappen</button></div>
+    <div class="filtermelding" id="filterMelding"><span id="filterTekst"></span><button type="button" id="filterUit">Alle groepen tonen</button></div>
 
     <div class="sectie" data-sectie style="--sc:#2f7d4f">
       <h2>📆 Dagstarters</h2>
       <div class="dagstarter" style="--sc:#2f7d4f" data-tags="dagstarter rekenen taal spelling lezen groep 4 5 6 7 8 automatiseren">
-        <div class="d">Elke dag een korte startopdracht: automatiseren, hoofdrekenen, redactiesommen, een wisselopdracht, spelling en technisch lezen. Oplopend in moeilijkheid, met kleurplaat en antwoordenboek. Kies het niveau:</div>
+        <div class="d">Elke dag een korte startopdracht: automatiseren, hoofdrekenen, redactiesommen, een wisselopdracht, spelling, klokkijken en technisch lezen. Oplopend in moeilijkheid, met kleurplaat en antwoordenboek. Kies het niveau:</div>
         <div class="niveaus">
-          <a href="https://bartdevries43-arch.github.io/dagstarter-groep4/" target="_blank" rel="noopener">Groep 4<small>openen &amp; printen</small></a>
-          <a href="https://bartdevries43-arch.github.io/dagstarter-groep5/" target="_blank" rel="noopener">Groep 5<small>openen &amp; printen</small></a>
-          <a href="https://bartdevries43-arch.github.io/dagstarter-groep6/" target="_blank" rel="noopener">Groep 6<small>openen &amp; printen</small></a>
-          <a href="https://bartdevries43-arch.github.io/dagstarter-groep7/" target="_blank" rel="noopener">Groep 7<small>openen &amp; printen</small></a>
-          <a href="https://bartdevries43-arch.github.io/dagstarter-groep8/" target="_blank" rel="noopener">Groep 8<small>openen &amp; printen</small></a>
+          <a data-groepen="4" href="https://bartdevries43-arch.github.io/dagstarter-groep4/" target="_blank" rel="noopener">Groep 4<small>openen &amp; printen</small></a>
+          <a data-groepen="5" href="https://bartdevries43-arch.github.io/dagstarter-groep5/" target="_blank" rel="noopener">Groep 5<small>openen &amp; printen</small></a>
+          <a data-groepen="6" href="https://bartdevries43-arch.github.io/dagstarter-groep6/" target="_blank" rel="noopener">Groep 6<small>openen &amp; printen</small></a>
+          <a data-groepen="7" href="https://bartdevries43-arch.github.io/dagstarter-groep7/" target="_blank" rel="noopener">Groep 7<small>openen &amp; printen</small></a>
+          <a data-groepen="8" href="https://bartdevries43-arch.github.io/dagstarter-groep8/" target="_blank" rel="noopener">Groep 8<small>openen &amp; printen</small></a>
         </div>
       </div>
     </div>
@@ -156,37 +213,37 @@
     <div class="sectie" data-sectie style="--sc:#c62828">
       <h2>🎅 Sinterklaas</h2>
       <div class="grid">
-        <a class="kaart" data-tags="sinterklaas sint piet werkblad printen groep 3 speurtocht bingo tellen splitsen verliefde harten erbij eraf kleurplaat rekenkleurplaat woorden hakken doolhof" href="sint.html?groep=3">
+        <a class="kaart" data-groepen="3" data-tags="sinterklaas sint piet werkblad printen groep 3 speurtocht bingo tellen splitsen verliefde harten erbij eraf kleurplaat rekenkleurplaat woorden hakken doolhof" href="sint.html?groep=3">
           <span class="nieuw">Nieuw</span>
           <span class="ic">🧮</span><span class="t">Groep 3</span>
           <span class="d">Speurtocht met kaartjes, mutsjesbingo, tellen, sommen, een rekenkleurplaat tot 10, woorden hakken en een doolhof.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="sinterklaas sint piet werkblad printen groep 4 klok klokkijken keersommen tafels groepjes geld winkel woordzoeker sudoku speurtocht verhaalsommen" href="sint.html?groep=4">
+        <a class="kaart" data-groepen="4" data-tags="sinterklaas sint piet werkblad printen groep 4 klok klokkijken keersommen tafels groepjes geld winkel woordzoeker sudoku speurtocht verhaalsommen" href="sint.html?groep=4">
           <span class="nieuw">Nieuw</span>
           <span class="ic">🕰️</span><span class="t">Groep 4</span>
           <span class="d">Klokkijken, keersommen met pakjes, de Pietenwinkel (geld), woordzoeker, sudoku met plaatjes, geheime speurtocht en verhaalsommen.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="sinterklaas sint piet werkblad printen groep 5 kleurplaat rekenkleurplaat delen met rest tafels deelsommen klok bingo codekraker woordzoeker verhaalsommen" href="sint.html?groep=5">
+        <a class="kaart" data-groepen="5" data-tags="sinterklaas sint piet werkblad printen groep 5 kleurplaat rekenkleurplaat delen met rest tafels deelsommen klok bingo codekraker woordzoeker verhaalsommen" href="sint.html?groep=5">
           <span class="nieuw">Nieuw</span>
           <span class="ic">🎨</span><span class="t">Groep 5</span>
           <span class="d">Rekenkleurplaat, pepernoten verdelen (delen met rest), klok op vijf minuten, bingo met deelsommen, codekraker, woordzoeker en verhaalsommen.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="sinterklaas sint piet werkblad printen groep 6 breuken geld wisselgeld sudoku kleurplaat klok digitaal vier op een rij tafels verhaalsommen" href="sint.html?groep=6">
+        <a class="kaart" data-groepen="6" data-tags="sinterklaas sint piet werkblad printen groep 6 breuken geld wisselgeld sudoku kleurplaat klok digitaal vier op een rij tafels verhaalsommen" href="sint.html?groep=6">
           <span class="nieuw">Nieuw</span>
           <span class="ic">🍫</span><span class="t">Groep 6</span>
           <span class="d">Chocoladebreuken, rekenen met centen en wisselgeld, sudoku 6 × 6 met een verstopt Sint-woord, Sint-kleurplaat met grote keersommen, digitale klok, vier op een rij en verhaalsommen.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="sinterklaas sint piet werkblad printen groep 7 coordinaten coördinaten procenten korting surprise breuken logica puzzel gedicht rijmen verhaalsommen" href="sint.html?groep=7">
+        <a class="kaart" data-groepen="7" data-tags="sinterklaas sint piet werkblad printen groep 7 coordinaten coördinaten procenten korting surprise breuken logica puzzel gedicht rijmen verhaalsommen" href="sint.html?groep=7">
           <span class="nieuw">Nieuw</span>
           <span class="ic">📍</span><span class="t">Groep 7</span>
           <span class="d">Tekenen met coördinaten, Sint-sale (procenten), surpriseplan, breuken vergelijken, logische puzzel, sinterklaasgedicht en verhaalsommen.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="sinterklaas sint piet werkblad printen groep 8 grafiek staafdiagram lijndiagram gemiddelde logica puzzel aanbiedingen procenten sudoku woordzoeker codekraker verhaalsommen surprise" href="sint.html?groep=8">
+        <a class="kaart" data-groepen="8" data-tags="sinterklaas sint piet werkblad printen groep 8 grafiek staafdiagram lijndiagram gemiddelde logica puzzel aanbiedingen procenten sudoku woordzoeker codekraker verhaalsommen surprise" href="sint.html?groep=8">
           <span class="nieuw">Nieuw</span>
           <span class="ic">📊</span><span class="t">Groep 8</span>
           <span class="d">Grafieken lezen, wie kreeg welk cadeau (logica), aanbiedingen vergelijken, sudoku 9 × 9 met verstopt woord, woordzoeker, codekraker en verhaalsommen.</span>
@@ -198,25 +255,25 @@
     <div class="sectie" data-sectie style="--sc:#f59e0b">
       <h2>🧸 Groep 1-2 en 3 · digibord</h2>
       <div class="grid">
-        <a class="kaart" data-tags="verstoppertje splitsen aanvullen doek verstoppen groep 3 digibord getalbegrip tot 5 10 20" href="verstoppertje.html">
+        <a class="kaart" data-groepen="12 3" data-tags="verstoppertje splitsen aanvullen doek verstoppen groep 3 digibord getalbegrip tot 5 10 20" href="verstoppertje.html">
           <span class="nieuw">Nieuw</span>
           <span class="ic">🫣</span><span class="t">Verstoppertje</span>
           <span class="d">Er schuift een doek over een paar eendjes. Hoeveel zitten eronder? Til de doek op en zie de splitsing. Samen ontdekken of zelf oefenen, tot 5, 10 of 20, en met steeds hetzelfde getal.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="klankenspel groep 1 2 3 kleuters rijmen beginklank hakken plakken klanken letters fonemisch bewustzijn digibord" href="klankenspel.html">
+        <a class="kaart" data-groepen="12 3" data-tags="klankenspel groep 1 2 3 kleuters rijmen beginklank hakken plakken klanken letters fonemisch bewustzijn digibord" href="klankenspel.html">
           <span class="nieuw">Nieuw</span>
           <span class="ic">🔤</span><span class="t">Klankenspel</span>
           <span class="d">Spelen met klanken op het digibord: rijmen, de beginklank horen en woorden hakken en plakken, met grote plaatjes. Voor groep 1-2 en de start van groep 3.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="leesflitser groep 3 letters klanken aanvankelijk lezen flitsen digibord" href="https://bartdevries43-arch.github.io/leesflitser/?lijst=Letters%20%26%20klanken%20%C2%B7%20groep%203" target="_blank" rel="noopener">
+        <a class="kaart" data-groepen="3" data-tags="leesflitser groep 3 letters klanken aanvankelijk lezen flitsen digibord" href="https://bartdevries43-arch.github.io/leesflitser/?lijst=Letters%20%26%20klanken%20%C2%B7%20groep%203" target="_blank" rel="noopener">
           <span class="ic">⚡</span><span class="t">Leesflitser · groep 3</span>
           <span class="d">Letters en klankgroepen flitsen (aa, ei, sch …) en daarna de AVI-lijsten Start, M3 en E3. Opent direct op de lijst voor groep 3.</span>
           <span class="go">Openen →</span>
         </a>
       </div>
-      <div class="extern" data-tags="extern websites schooltv letterliedjes letterbord bereslim prentenboeken voorleesdagen juf milou woordenflitser groep 1 2 3 digibord">
+      <div class="extern" data-groepen="12 3" data-tags="extern websites schooltv letterliedjes letterbord bereslim prentenboeken voorleesdagen juf milou woordenflitser groep 1 2 3 digibord">
         <h3>Handige websites voor het digibord (extern)</h3>
         <p class="klein">Door mij bekeken op 21 september 2026. Controleer zelf of iets gratis is voor jouw school.</p>
         <ul>
@@ -233,7 +290,7 @@
     <div class="sectie" data-sectie style="--sc:#0e9f9e">
       <h2>📖 Lezen</h2>
       <div class="grid">
-        <a class="kaart" data-tags="leesflitser technisch lezen flitsen woorden zinnen digibord groep 3 4 5 6 7 8 onderzoek herhaald lezen logboek dmt avi" href="https://bartdevries43-arch.github.io/leesflitser/" target="_blank" rel="noopener">
+        <a class="kaart" data-groepen="3 4 5 6 7 8" data-tags="leesflitser technisch lezen flitsen woorden zinnen digibord groep 3 4 5 6 7 8 onderzoek herhaald lezen logboek dmt avi" href="https://bartdevries43-arch.github.io/leesflitser/" target="_blank" rel="noopener">
           <span class="nieuw">Nieuw</span>
           <span class="ic">📖</span><span class="t">Leesflitser</span>
           <span class="d">Technisch lezen: letters, woorden en zinnen flitsen op alle niveaus (groep 3-8), met racelezen en leeskaarten. Nieuw: een onderzoeksmodus voor leesgroepjes, met flitsen, herhaald lezen, een logboek en metingen, en een tab Woordenschat.</span>
@@ -245,25 +302,25 @@
     <div class="sectie" data-sectie style="--sc:#7c3aed">
       <h2>✏️ Taal &amp; spelling</h2>
       <div class="grid">
-        <a class="kaart" data-tags="woordsoorten zinsontleding ontleden lidwoord zelfstandig naamwoord werkwoord onderwerp persoonsvorm lijdend voorwerp werkblad printen groep 5 6 7 8" href="woordsoorten.html">
+        <a class="kaart" data-groepen="5 6 7 8" data-tags="woordsoorten zinsontleding ontleden lidwoord zelfstandig naamwoord werkwoord onderwerp persoonsvorm lijdend voorwerp werkblad printen groep 5 6 7 8" href="woordsoorten.html">
           <span class="nieuw">Nieuw</span>
           <span class="ic">✏️</span><span class="t">Woordsoorten en zinsdelen</span>
           <span class="d">Werkblad om woordsoorten te benoemen en zinnen te ontleden. De app bouwt de zinnen zelf op uit losse bouwstenen, dus het antwoord klopt altijd. Met hulpkaart, antwoordblad en herhaalcode.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="woordladder woorden letters veranderen klanken fonemisch bewustzijn puzzel taal digibord werkblad groep 4 5 6 7 8" href="woordladder.html">
+        <a class="kaart" data-groepen="4 5 6 7 8" data-tags="woordladder woorden letters veranderen klanken fonemisch bewustzijn puzzel taal digibord werkblad groep 4 5 6 7 8" href="woordladder.html">
           <span class="nieuw">Nieuw</span>
           <span class="ic">🪜</span><span class="t">Woordladder</span>
           <span class="d">Van bal naar bus: bal, bol, bos, bus. Elke stap verander je één letter en blijft het een woord. Klik je op een lege sport, dan staat het woord erboven er al en verander jij één letter. Ook als werkblad met antwoordblad.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="spelling dictee verdubbelen verlengen d of t verkleinwoord meervoud ei ij au ou werkwoordspelling kofschip werkblad printen groep 4 5 6 7 8" href="spelling.html">
+        <a class="kaart" data-groepen="4 5 6 7 8" data-tags="spelling dictee verdubbelen verlengen d of t verkleinwoord meervoud ei ij au ou werkwoordspelling kofschip werkblad printen groep 4 5 6 7 8" href="spelling.html">
           <span class="nieuw">Nieuw</span>
           <span class="ic">🔤</span><span class="t">Spelling</span>
           <span class="d">Werkblad met spellingcategorieën: dubbel of niet, d of t aan het eind, verkleinwoorden, meervoud met apostrof, ei of ij, au of ou, en werkwoordspelling met 't kofschip. Met hulpkaart, antwoordblad en herhaalcode.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="woordenschat snappet taal woorden oefenen oefentoets toets betekenis lastige woorden groep 5 6 7 8 klascode" href="woordenschat/index.html">
+        <a class="kaart" data-groepen="5 6 7 8" data-tags="woordenschat snappet taal woorden oefenen oefentoets toets betekenis lastige woorden groep 5 6 7 8 klascode" href="woordenschat/index.html">
           <span class="nieuw">Nieuw</span>
           <span class="ic">📚</span><span class="t">Woordenschat · Snappet Taal</span>
           <span class="d">De woorden van Snappet Taal oefenen per blok: leren, begrippenquiz, oefentoets en herhaling van lastige woorden. Groep 7 en 8 staan er al in, groep 5 en 6 vult de leerkracht zelf aan. Openen met de klascode.</span>
@@ -276,72 +333,72 @@
       <h2>🔢 Rekenen</h2>
       <div class="subkop" data-groep>Samen op het digibord</div>
       <div class="grid">
-        <a class="kaart" data-tags="rekenflitser rekenen sommen flitsen automatiseren tafels plus min grote getallen digibord" href="https://bartdevries43-arch.github.io/rekenflitser/" target="_blank" rel="noopener">
+        <a class="kaart" data-groepen="3 4 5 6 7 8" data-tags="rekenflitser rekenen sommen flitsen automatiseren tafels plus min grote getallen digibord" href="https://bartdevries43-arch.github.io/rekenflitser/" target="_blank" rel="noopener">
           <span class="ic">🔢</span><span class="t">Rekenflitser</span>
           <span class="d">Sommen flitsen om te automatiseren: tafels, plus- en minsommen en een grote-getallen-flitser. Met sprint-timer en printbaar sommenblad.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="winkeltje geld munten euro cent betalen wisselgeld terugkrijgen gepast digibord werkblad groep 4 5" href="winkeltje.html">
+        <a class="kaart" data-groepen="4 5" data-tags="winkeltje geld munten euro cent betalen wisselgeld terugkrijgen gepast digibord werkblad groep 4 5" href="winkeltje.html">
           <span class="ic">🛒</span><span class="t">Het winkeltje</span>
           <span class="d">In de etalage staat een pet van € 4,60. Leg de munten op de toonbank tot het precies klopt, of reken uit hoeveel wisselgeld de klant terugkrijgt. Ook als werkblad.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="weegschaal evenwicht gelijk isgelijkteken aanvullen ontbrekend getal digibord groep 3 4 5" href="weegschaal.html">
+        <a class="kaart" data-groepen="3 4 5" data-tags="weegschaal evenwicht gelijk isgelijkteken aanvullen ontbrekend getal digibord groep 3 4 5" href="weegschaal.html">
           <span class="ic">⚖️</span><span class="t">Weegschaal</span>
           <span class="d">Links liggen twee blokjes, rechts één. Welk blokje maakt de weegschaal gelijk? De balk hangt echt scheef en komt recht als het klopt. Zo zien kinderen wat het isgelijkteken betekent.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="sprongen getallenlijn rijgen kikker springen lege getallenlijn tot 20 100 1000 digibord groep 4 5" href="sprongen.html">
+        <a class="kaart" data-groepen="4 5" data-tags="sprongen getallenlijn rijgen kikker springen lege getallenlijn tot 20 100 1000 digibord groep 4 5" href="sprongen.html">
           <span class="ic">🐸</span><span class="t">Sprongen op de getallenlijn</span>
           <span class="d">De kikker staat op 38 en moet naar 65. Laat hem springen van tien en van één, en zie de bogen en het spoor ontstaan. Rijgen zoals groep 4 het leert, tot 20, 100 of 1000, ook met eraf.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="tafelboom tafels keersommen deelsommen groepjes appels plukken digibord groep 4 5" href="tafelboom.html">
+        <a class="kaart" data-groepen="4 5" data-tags="tafelboom tafels keersommen deelsommen groepjes appels plukken digibord groep 4 5" href="tafelboom.html">
           <span class="ic">🌳</span><span class="t">Tafelboom</span>
           <span class="d">Pluk de appel met het goede antwoord uit de boom. Na een goede pluk verschijnen de mandjes, zodat je ziet dat 3 × 9 drie mandjes van negen zijn. Ook met deelsommen, zonder tijdsdruk.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="rekenspel spel tafels automatiseren splitsen verliefde harten plus min sprint digibord groep 3 4 5 6 7 8" href="rekenspel.html">
+        <a class="kaart" data-groepen="3 4 5 6 7 8" data-tags="rekenspel spel tafels automatiseren splitsen verliefde harten plus min sprint digibord groep 3 4 5 6 7 8" href="rekenspel.html">
           <span class="ic">🎯</span><span class="t">Rekenspel</span>
           <span class="d">Drie spelletjes om te automatiseren: tafelblikken, verliefde harten en raketstart. Kort en fel oefenen met een timer, een reeks die oploopt en een scorekaart om te printen.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="getalkaart positiewaarde duizendtallen honderdtallen tientallen eenheden getalbegrip digibord groep 4 5 6 7 8" href="getalkaart.html">
+        <a class="kaart" data-groepen="4 5 6 7 8" data-tags="getalkaart positiewaarde duizendtallen honderdtallen tientallen eenheden getalbegrip digibord groep 4 5 6 7 8" href="getalkaart.html">
           <span class="ic">🔢</span><span class="t">Getalkaart</span>
           <span class="d">Bouw een getal uit duizendtallen, honderdtallen, tientallen en eenheden, elk in een eigen kleur en met blokken erbij. Met het getal in woorden, de som eronder en een stand waarin de kinderen zelf een getal maken.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="rekenrek kralen vijfstructuur getalbegrip digibord groep 3 4 tellen splitsen" href="rekenrek.html">
+        <a class="kaart" data-groepen="3 4" data-tags="rekenrek kralen vijfstructuur getalbegrip digibord groep 3 4 tellen splitsen" href="rekenrek.html">
           <span class="ic">🧮</span><span class="t">Rekenrek</span>
           <span class="d">Schuif de kralen op het digibord, met de vijfstructuur in kleur. Eén, twee of vier rijen, tellers aan of uit, een getal laten zetten en het rek verstoppen om te schatten.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="splitsen splitshuisje getalbegrip tot 10 20 100 digibord groep 3 4 rekenen" href="splitsmachine.html">
+        <a class="kaart" data-groepen="3 4" data-tags="splitsen splitshuisje getalbegrip tot 10 20 100 digibord groep 3 4 rekenen" href="splitsmachine.html">
           <span class="ic">🏠</span><span class="t">Splitsmachine</span>
           <span class="d">Splitsen in het splitshuisje, met stippen erbij. Tot 5, 10, 20 of met tientallen tot 100. Links, rechts of door elkaar invullen, of samen vrij splitsen op het digibord.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="getallenlijn lege getallenlijn rijgen sprongen tellen plaatsen digibord groep 3 4 5 6" href="getallenlijn.html">
+        <a class="kaart" data-groepen="3 4 5 6" data-tags="getallenlijn lege getallenlijn rijgen sprongen tellen plaatsen digibord groep 3 4 5 6" href="getallenlijn.html">
           <span class="ic">📏</span><span class="t">Getallenlijn</span>
           <span class="d">Lege lijn, streepjes of met getallen, van 0 tot 10 tot en met 0 tot 1000. Zelf getallen plaatsen, het juiste getal zoeken of de sprongen van een som laten tekenen.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="bussommen erbij eraf verhaal kettingsom instappen uitstappen digibord groep 3 4" href="bussommen.html">
+        <a class="kaart" data-groepen="3 4" data-tags="bussommen erbij eraf verhaal kettingsom instappen uitstappen digibord groep 3 4" href="bussommen.html">
           <span class="ic">🚌</span><span class="t">Bussommen</span>
           <span class="d">Kinderen stappen in en uit bij de haltes. Hoeveel zitten er nu in de bus? Met één, twee of drie haltes, erbij, eraf of allebei, tot 10, 20 of 100.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="breuken breukenstrook cirkel gelijkwaardig vergelijken noemer teller digibord groep 5 6 7 8" href="breuken.html">
+        <a class="kaart" data-groepen="5 6 7 8" data-tags="breuken breukenstrook cirkel gelijkwaardig vergelijken noemer teller digibord groep 5 6 7 8" href="breuken.html">
           <span class="ic">🍕</span><span class="t">Breuken</span>
           <span class="d">Breukenstroken en cirkels op het digibord. Kleur de delen, vergelijk twee breuken en zie meteen of ze gelijk zijn. Met of zonder de breuk in cijfers erbij.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="klokkenrace klokkijken tijd race snelheid analoog digitaal half kwart voor over woorden digibord werkblad groep 4 5 6" href="klokkenrace.html">
+        <a class="kaart" data-groepen="4 5 6" data-tags="klokkenrace klokkijken tijd race snelheid analoog digitaal half kwart voor over woorden digibord werkblad groep 4 5 6" href="klokkenrace.html">
           <span class="ic">🏁</span><span class="t">Klokkenrace</span>
           <span class="d">Tien klokken zo snel mogelijk goed. Welke klok hoort bij 6:20, hoe laat is het, of hoe zeg je het in woorden? De foute keuzes zijn precies de verwarringen die kinderen maken.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="klok klokkijken tijd analoog digitaal wijzers uren minuten over voor half digibord groep 3 4 5 6" href="klok.html">
+        <a class="kaart" data-groepen="3 4 5 6 7 8" data-tags="klok klokkijken tijd analoog digitaal wijzers uren minuten over voor half digibord groep 3 4 5 6" href="klok.html">
           <span class="ic">🕐</span><span class="t">Klok</span>
           <span class="d">Leerklok voor op het digibord: sleep de wijzers, met de digitale tijd en de tijd in woorden ernaast. Gekleurde tijdvakken voor over, voor, over half en voor half. Alles los aan en uit te zetten, zodat je de klok rustig opbouwt.</span>
           <span class="go">Openen →</span>
@@ -349,58 +406,58 @@
       </div>
       <div class="subkop" data-groep>Werkbladen om te printen</div>
       <div class="grid">
-        <a class="kaart" data-tags="beeldsommen plaatjes groep 3 tellen erbij eraf groepjes werkblad printen aanvankelijk rekenen" href="beeldsommen.html">
+        <a class="kaart" data-groepen="3" data-tags="beeldsommen plaatjes groep 3 tellen erbij eraf groepjes werkblad printen aanvankelijk rekenen" href="beeldsommen.html">
           <span class="ic">🍎</span><span class="t">Beeldsommen</span>
           <span class="d">Sommen in plaatjes voor groep 3: hoeveel zie je, erbij, eraf en groepjes. Bij eraf staan de weggehaalde plaatjes doorgestreept. Met de kale som eronder, antwoordblad en herhaalcode.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="splitsen splitshuisje werkblad printen getalbegrip tot 5 10 20 100 groep 3 4" href="splitswerkblad.html">
+        <a class="kaart" data-groepen="3 4" data-tags="splitsen splitshuisje werkblad printen getalbegrip tot 5 10 20 100 groep 3 4" href="splitswerkblad.html">
           <span class="ic">🏠</span><span class="t">Splitswerkblad</span>
           <span class="d">Splitshuisjes om in te vullen, tot 5, 10, 20 of met tientallen tot 100. Het lege been staat rechts, links, om en om of allebei. Ook met steeds hetzelfde getal. Met antwoordblad en herhaalcode.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="ontbrekend getal leeg vakje omkeersom plus min keer delen tafels werkblad printen groep 3 4 5 6 7 8" href="ontbrekendgetal.html">
+        <a class="kaart" data-groepen="3 4 5 6 7 8" data-tags="ontbrekend getal leeg vakje omkeersom plus min keer delen tafels werkblad printen groep 3 4 5 6 7 8" href="ontbrekendgetal.html">
           <span class="ic">🔍</span><span class="t">Ontbrekend getal</span>
           <span class="d">Sommen met een leeg vakje: 7 + □ = 12. Kies de bewerking en waar het vakje staat, vooraan, in het midden of achteraan. Zo oefen je het verband tussen plus en min en tussen keer en delen.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="verhoudingstabel verhoudingen tabel prijs per stuk recept snelheid schaal werkblad printen groep 6 7 8" href="verhoudingstabel.html">
+        <a class="kaart" data-groepen="6 7 8" data-tags="verhoudingstabel verhoudingen tabel prijs per stuk recept snelheid schaal werkblad printen groep 6 7 8" href="verhoudingstabel.html">
           <span class="ic">📊</span><span class="t">Verhoudingstabel</span>
           <span class="d">Vul de lege vakjes in de verhoudingstabel. Over prijs per stuk, een recept, afstand en tijd of gewicht, of juist zonder verhaal. Drie tot vijf kolommen, met antwoordblad en herhaalcode.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="cijferend rekenen kolomsgewijs onder elkaar optellen aftrekken vermenigvuldigen staartdeling werkblad printen groep 6 7 8" href="cijferen.html">
+        <a class="kaart" data-groepen="6 7 8" data-tags="cijferend rekenen kolomsgewijs onder elkaar optellen aftrekken vermenigvuldigen staartdeling werkblad printen groep 6 7 8" href="cijferen.html">
           <span class="ic">🧾</span><span class="t">Cijferend rekenen</span>
           <span class="d">Sommen onder elkaar: optellen, aftrekken, vermenigvuldigen en de staartdeling. Met hokjes zodat de cijfers recht onder elkaar komen, een regel voor het onthouden, antwoordblad en herhaalcode.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="procenten procent korting btw breuk kommagetal percentage werkblad printen groep 6 7 8" href="procenten.html">
+        <a class="kaart" data-groepen="6 7 8" data-tags="procenten procent korting btw breuk kommagetal percentage werkblad printen groep 6 7 8" href="procenten.html">
           <span class="ic">％</span><span class="t">Procenten</span>
           <span class="d">Werkblad met procenten: hoeveel is 25% van 80, welk deel is het, korting, erbij rekenen en omzetten tussen procent, breuk en kommagetal. Met hulpkaart, antwoordblad en herhaalcode.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="meten omrekenen maattrap lengte gewicht inhoud oppervlakte liniaal km m cm mm kg gram liter werkblad printen groep 5 6 7 8" href="meten.html">
+        <a class="kaart" data-groepen="5 6 7 8" data-tags="meten omrekenen maattrap lengte gewicht inhoud oppervlakte liniaal km m cm mm kg gram liter werkblad printen groep 5 6 7 8" href="meten.html">
           <span class="ic">📐</span><span class="t">Meten</span>
           <span class="d">Werkblad voor meten: omrekenen van lengte, gewicht, inhoud en oppervlakte, aflezen op een liniaal, grootste of kleinste, en verhaalsommen. Met maattrap die je uit kunt zetten, antwoordblad en herhaalcode.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" style="--sc:#2f9d6e" data-tags="opzoekblad maten omrekenschema metriek stelsel omrekentrap maattrap lengte inhoud gewicht oppervlakte omtrek km hm dam m dm cm mm liter gram kilo milli bovenbouw hulpkaart printen groep 6 7 8" href="metriekstelsel.html">
+        <a class="kaart" data-groepen="6 7 8" style="--sc:#2f9d6e" data-tags="opzoekblad maten omrekenschema metriek stelsel omrekentrap maattrap lengte inhoud gewicht oppervlakte omtrek km hm dam m dm cm mm liter gram kilo milli bovenbouw hulpkaart printen groep 6 7 8" href="metriekstelsel.html">
           <span class="nieuw">Nieuw</span>
           <span class="ic">📏</span><span class="t">Opzoekblad maten</span>
           <span class="d">Hulpkaart om op te hangen of in de map te doen: de omrekentrap voor lengte, inhoud en gewicht (km t/m mm), een apart blad voor oppervlakte (× 100), plus omtrek en oppervlakte van een rechthoek. Kleurrijk en meteen te printen.</span>
           <span class="go">Openen & printen →</span>
         </a>
-        <a class="kaart" data-tags="geldsommen geld euro centen munten briefjes wisselgeld gepast betalen werkblad printen groep 4 5 6 7 8" href="geldsommen.html">
+        <a class="kaart" data-groepen="4 5 6 7 8" data-tags="geldsommen geld euro centen munten briefjes wisselgeld gepast betalen werkblad printen groep 4 5 6 7 8" href="geldsommen.html">
           <span class="ic">💶</span><span class="t">Geldsommen</span>
           <span class="d">Werkblad met geld: tellen met getekende munten en briefjes, samen betalen, wisselgeld, gepast betalen en "heb je genoeg?". Van hele euro's tot centen, met antwoordblad en herhaalcode.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="sommenmaker werkblad sommen plus min keer delen tafels brug antwoordblad printen groep 3 4 5 6 7 8" href="sommenmaker.html">
+        <a class="kaart" data-groepen="3 4 5 6 7 8" data-tags="sommenmaker werkblad sommen plus min keer delen tafels brug antwoordblad printen groep 3 4 5 6 7 8" href="sommenmaker.html">
           <span class="ic">➕</span><span class="t">Sommenmaker</span>
           <span class="d">Maak in een minuut een werkblad met plus-, min-, keer- en deelsommen. Kies het getalbereik, de tafels en of de sommen over het tiental gaan. Met antwoordblad en een code om hetzelfde blad terug te krijgen.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="klokwerkblad klokkijken werkblad printen analoog digitaal wijzers tekenen tijd in woorden groep 4 5 6" href="klokwerkblad.html">
+        <a class="kaart" data-groepen="4 5 6" data-tags="klokwerkblad klokkijken werkblad printen analoog digitaal wijzers tekenen tijd in woorden groep 4 5 6" href="klokwerkblad.html">
           <span class="ic">📝</span><span class="t">Klokwerkblad</span>
           <span class="d">Print een werkblad met klokken: aflezen, wijzers tekenen of de tijd in woorden. Van hele uren tot losse minuten, met of zonder middagtijden, en met antwoordblad.</span>
           <span class="go">Openen →</span>
@@ -411,36 +468,36 @@
     <div class="sectie" data-sectie style="--sc:#e08a1e">
       <h2>🧩 Puzzels &amp; denken</h2>
       <div class="grid">
-        <a class="kaart" data-tags="doolhof maken maze labyrint printen fijne motoriek werk voor wie klaar is groep 3 4 5 6 7 8" href="doolhof.html">
+        <a class="kaart" data-groepen="3 4 5 6 7 8" data-tags="doolhof maken maze labyrint printen fijne motoriek werk voor wie klaar is groep 3 4 5 6 7 8" href="doolhof.html">
           <span class="nieuw">Nieuw</span>
           <span class="ic">🌀</span><span class="t">Doolhof maken</span>
           <span class="d">Doolhoven om te printen, in drie maten en met een thema zoals de muis naar de kaas. Er is altijd precies één weg naar de uitgang. Met oplossingenblad en herhaalcode.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="kruiswoordpuzzel maken woordenschat omschrijvingen thema printen groep 5 6 7 8" href="kruiswoord.html">
+        <a class="kaart" data-groepen="5 6 7 8" data-tags="kruiswoordpuzzel maken woordenschat omschrijvingen thema printen groep 5 6 7 8" href="kruiswoord.html">
           <span class="nieuw">Nieuw</span>
           <span class="ic">🔠</span><span class="t">Kruiswoordpuzzel maken</span>
           <span class="d">Vul je eigen woorden met omschrijvingen in en de puzzel wordt gelegd. De woorden haken in elkaar, met genummerde vragen, de woordlengte erbij en een oplossingsblad.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="puzzels breinbrekers sudoku codekraker rekenkraker magisch vierkant getallenrij woordzoeker werkblad printen groep 4 5 6 7 8" href="puzzels.html">
+        <a class="kaart" data-groepen="4 5 6 7 8" data-tags="puzzels breinbrekers sudoku codekraker rekenkraker magisch vierkant getallenrij woordzoeker werkblad printen groep 4 5 6 7 8" href="puzzels.html">
           <span class="nieuw">Nieuw</span>
           <span class="ic">🧩</span><span class="t">Breinbrekers maken</span>
           <span class="d">Maak zelf een puzzelblad: sudoku's, codekrakers, rekenkrakers, magische vierkanten, getallenrijen en woordzoekers. Drie niveaus, met antwoordblad en een code om hetzelfde blad terug te krijgen.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="breinbrekers puzzels rekenpuzzel getallenrij logisch raadsel groep 7 8" href="https://bartdevries43-arch.github.io/breinbrekers-groep8/" target="_blank" rel="noopener">
+        <a class="kaart" data-groepen="7 8" data-tags="breinbrekers puzzels rekenpuzzel getallenrij logisch raadsel groep 7 8" href="https://bartdevries43-arch.github.io/breinbrekers-groep8/" target="_blank" rel="noopener">
           <span class="ic">🧠</span><span class="t">Breinbrekers</span>
           <span class="d">Vellen met gevarieerde breinbrekers (rekenpuzzels, getallenrijen, logisch denken, raadsels) met antwoordblad. Printbare links per vel.</span>
           <span class="go">Openen &amp; printen →</span>
         </a>
-        <a class="kaart" data-tags="murdoku maken detective logica kruistabel verdachten aanwijzingen dader printen groep 6 7 8" href="murdoku.html">
+        <a class="kaart" data-groepen="6 7 8" data-tags="murdoku maken detective logica kruistabel verdachten aanwijzingen dader printen groep 6 7 8" href="murdoku.html">
           <span class="nieuw">Nieuw</span>
           <span class="ic">🔎</span><span class="t">Murdoku maken</span>
           <span class="d">Maak zelf nieuwe detectivezaken. Los met de aanwijzingen drie kruistabellen op en ontdek wie de dader is. Elke zaak heeft precies één oplossing en nooit een overbodige aanwijzing. Met antwoordblad en herhaalcode.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="murdoku detective logica kruistabel verdachten groep 7 8" href="https://bartdevries43-arch.github.io/murdoku-groep8/" target="_blank" rel="noopener">
+        <a class="kaart" data-groepen="7 8" data-tags="murdoku detective logica kruistabel verdachten groep 7 8" href="https://bartdevries43-arch.github.io/murdoku-groep8/" target="_blank" rel="noopener">
           <span class="ic">🕵️</span><span class="t">Murdoku</span>
           <span class="d">Detective-logicapuzzels: los de zaak op met kruistabellen (verdachten × plaatsen × voorwerpen) en ontdek wie de dader is.</span>
           <span class="go">Openen &amp; printen →</span>
@@ -527,98 +584,117 @@
 <script>
   document.getElementById("printKnop").addEventListener("click", () => window.print());
   const zoek = document.getElementById('zoek');
-  const kaarten = [...document.querySelectorAll('[data-tags]')];
-  // .extern telt mee als kaart in een sectie
-  const secties = [...document.querySelectorAll('[data-sectie]')];
   const leeg = document.getElementById('leeg');
+  const secties = [...document.querySelectorAll('[data-sectie]')];
+  const kaarten = [...document.querySelectorAll('.kaart, .extern')];
+  const niveauLinks = [...document.querySelectorAll('.niveaus a')];
+  const bewaar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const lees = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } };
 
-  // aantal materialen per sectie in de kop
-  secties.forEach(s => {
-    const n = s.querySelectorAll('.kaart, .niveaus a').length;
-    const h2 = s.querySelector('h2');
-    if (h2 && n > 1) { const b = document.createElement('span'); b.className = 'aantal'; b.textContent = n; h2.appendChild(b); }
+  // Volledige beschrijving bij aanwijzen (op de tegel staat hij ingekort)
+  document.querySelectorAll('a.kaart').forEach(k => {
+    const d = k.querySelector('.d'), t = k.querySelector('.t');
+    if (d && t) k.title = t.textContent.trim() + ': ' + d.textContent.trim();
   });
 
-  // Secties in- en uitklappen. Wat open staat, onthoudt de browser.
-  const OPEN = 'blink-open-secties';
-  let open;
-  try { open = JSON.parse(localStorage.getItem(OPEN) || '[]'); } catch (e) { open = []; }
-  const naamVan = s => s.dataset.naam;
-  const bewaarOpen = () => { try { localStorage.setItem(OPEN, JSON.stringify(open)); } catch (e) {} };
-  const zetKlap = () => secties.forEach(s => {
-    const dicht = !zoek.value.trim() && !open.includes(naamVan(s));
-    s.classList.toggle('dicht', dicht);
-    s.querySelector('h2').setAttribute('aria-expanded', String(!dicht));
-  });
+  // Groepkeuze: onthouden in de browser
+  const GROEP = 'blink-groep';
+  let groep = lees(GROEP, '');
+  const groepNaam = g => g === '12' ? 'groep 1-2' : 'groep ' + g;
+  const pastBij = el => {
+    if (!groep) return true;
+    const gs = (el.dataset.groepen || '').split(' ').filter(Boolean);
+    return gs.length === 0 || gs.includes(groep);   // zonder groepen = voor iedereen (zoals de timer)
+  };
+  const knoppen = [...document.querySelectorAll('#groepkies button')];
+  knoppen.forEach(b => b.addEventListener('click', () => { groep = b.dataset.g; bewaar(GROEP, groep); filter(); }));
+  document.getElementById('filterUit').addEventListener('click', () => { groep = ''; bewaar(GROEP, groep); filter(); });
+
+  // Secties staan open; wat je dichtklapt, onthoudt de browser.
+  const DICHT = 'blink-dichte-secties';
+  let dicht = lees(DICHT, []);
   secties.forEach(s => {
     const h2 = s.querySelector('h2');
     s.dataset.naam = h2.firstChild.textContent.trim();
     const pijl = document.createElement('span'); pijl.className = 'pijl'; pijl.textContent = '▾'; pijl.setAttribute('aria-hidden', 'true');
     h2.prepend(pijl);
+    const b = document.createElement('span'); b.className = 'aantal'; h2.appendChild(b);
     h2.tabIndex = 0; h2.setAttribute('role', 'button');
     const klap = () => {
-      const naam = naamVan(s);
-      open = s.classList.contains('dicht') ? [...open, naam] : open.filter(x => x !== naam);
-      bewaarOpen(); zetKlap();
+      const naam = s.dataset.naam;
+      dicht = dicht.includes(naam) ? dicht.filter(x => x !== naam) : [...dicht, naam];
+      bewaar(DICHT, dicht); filter();
     };
     h2.addEventListener('click', klap);
     h2.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); klap(); } });
   });
-  document.getElementById('allesOpen').addEventListener('click', () => { open = secties.map(naamVan); bewaarOpen(); zetKlap(); });
-  document.getElementById('allesDicht').addEventListener('click', () => { open = []; bewaarOpen(); zetKlap(); });
+  document.getElementById('allesOpen').addEventListener('click', () => { dicht = []; subDicht = []; bewaar(DICHT, dicht); bewaar(SUBDICHT, subDicht); filter(); });
+  document.getElementById('allesDicht').addEventListener('click', () => { dicht = secties.map(s => s.dataset.naam); bewaar(DICHT, dicht); filter(); });
 
   // Subkopjes (zoals bij Rekenen) ook los in- en uitklappen.
   const SUBDICHT = 'blink-dichte-subkoppen';
-  let subDicht;
-  try { subDicht = JSON.parse(localStorage.getItem(SUBDICHT) || '[]'); } catch (e) { subDicht = []; }
+  let subDicht = lees(SUBDICHT, []);
   const subkoppen = [...document.querySelectorAll('.subkop[data-groep]')];
   const subNaam = kop => kop.closest('.sectie').dataset.naam + ' | ' + kop.dataset.naam;
-  const zetSubKlap = () => subkoppen.forEach(kop => {
-    const dicht = !zoek.value.trim() && subDicht.includes(subNaam(kop));
-    kop.classList.toggle('subdicht', dicht);
-    kop.setAttribute('aria-expanded', String(!dicht));
-  });
   subkoppen.forEach(kop => {
     kop.dataset.naam = kop.textContent.trim();
-    const n = kop.nextElementSibling ? kop.nextElementSibling.querySelectorAll('.kaart').length : 0;
     const pijl = document.createElement('span'); pijl.className = 'pijl'; pijl.textContent = '▾'; pijl.setAttribute('aria-hidden', 'true');
     kop.prepend(pijl);
-    if (n > 1) { const b = document.createElement('span'); b.className = 'aantal'; b.textContent = '(' + n + ')'; kop.appendChild(b); }
+    const b = document.createElement('span'); b.className = 'aantal'; kop.appendChild(b);
     kop.tabIndex = 0; kop.setAttribute('role', 'button');
     const klap = () => {
       const naam = subNaam(kop);
       subDicht = subDicht.includes(naam) ? subDicht.filter(x => x !== naam) : [...subDicht, naam];
-      try { localStorage.setItem(SUBDICHT, JSON.stringify(subDicht)); } catch (e) {}
-      zetSubKlap();
+      bewaar(SUBDICHT, subDicht); filter();
     };
     kop.addEventListener('click', klap);
     kop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); klap(); } });
   });
-  document.getElementById('allesOpen').addEventListener('click', () => { subDicht = []; try { localStorage.setItem(SUBDICHT, '[]'); } catch (e) {} zetSubKlap(); });
-  zetKlap(); zetSubKlap();
 
-  zoek.addEventListener('input', () => {
-    zetKlap(); zetSubKlap();
+  const zicht = el => el.style.display !== 'none';
+  function filter() {
     const q = zoek.value.trim().toLowerCase();
+    knoppen.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === groep)));
     kaarten.forEach(k => {
-      const hit = !q || (k.dataset.tags + ' ' + k.textContent).toLowerCase().includes(q);
-      k.style.display = hit ? '' : 'none';
+      const hit = !q || ((k.dataset.tags || '') + ' ' + k.textContent).toLowerCase().includes(q);
+      k.style.display = hit && pastBij(k) ? '' : 'none';
     });
-    let zichtbaar = 0;
+    // dagstarter: per groep een knop; de tegel telt mee als er een knop zichtbaar is
+    const ds = document.querySelector('.dagstarter');
+    niveauLinks.forEach(a => { a.style.display = pastBij(a) ? '' : 'none'; });
+    if (ds) {
+      const hit = !q || (ds.dataset.tags + ' ' + ds.textContent).toLowerCase().includes(q);
+      ds.style.display = hit && niveauLinks.some(zicht) ? '' : 'none';
+    }
+    let totaal = 0;
     secties.forEach(s => {
-      // subkopje verbergen als het bijbehorende blok leeg is
-      [...s.querySelectorAll('[data-groep]')].forEach(kop => {
+      subkoppen.filter(k => s.contains(k)).forEach(kop => {
         const grid = kop.nextElementSibling;
-        const vol = grid && [...grid.querySelectorAll('.kaart')].some(k => k.style.display !== 'none');
-        kop.style.display = vol ? '' : 'none';
-        if (grid) grid.style.display = vol ? '' : 'none';
+        const n = grid ? [...grid.querySelectorAll('.kaart')].filter(zicht).length : 0;
+        kop.style.display = n ? '' : 'none';
+        kop.querySelector('.aantal').textContent = n > 1 ? '(' + n + ')' : '';
+        const sd = !q && subDicht.includes(subNaam(kop));
+        kop.classList.toggle('subdicht', sd);
+        kop.setAttribute('aria-expanded', String(!sd));
+        if (grid) grid.style.display = n ? '' : 'none';
       });
-      const n = [...s.querySelectorAll('.kaart, .extern, .dagstarter')].filter(k => k.style.display !== 'none').length;
+      const n = [...s.querySelectorAll('.kaart, .extern')].filter(zicht).length
+              + (s.querySelector('.dagstarter') ? niveauLinks.filter(zicht).length * (zicht(s.querySelector('.dagstarter')) ? 1 : 0) : 0);
       s.style.display = n ? '' : 'none';
-      zichtbaar += n;
+      s.querySelector('h2 .aantal').textContent = n;
+      const d = !q && dicht.includes(s.dataset.naam);
+      s.classList.toggle('dicht', d);
+      s.querySelector('h2').setAttribute('aria-expanded', String(!d));
+      totaal += n;
     });
-    leeg.style.display = zichtbaar ? 'none' : 'block';
-  });
+    leeg.style.display = totaal ? 'none' : 'block';
+    const melding = document.getElementById('filterMelding');
+    melding.classList.toggle('aan', !!groep);
+    document.getElementById('filterTekst').textContent = groep
+      ? 'Je ziet het materiaal voor ' + groepNaam(groep) + ', plus de handige tools voor elke groep.' : '';
+  }
+  zoek.addEventListener('input', filter);
+  filter();
 </script>
 </body>
 </html>
