@@ -678,10 +678,12 @@
         kop.setAttribute('aria-expanded', String(!sd));
         if (grid) grid.style.display = n ? '' : 'none';
       });
-      const n = [...s.querySelectorAll('.kaart, .extern')].filter(zicht).length
-              + (s.querySelector('.dagstarter') ? niveauLinks.filter(zicht).length * (zicht(s.querySelector('.dagstarter')) ? 1 : 0) : 0);
-      s.style.display = n ? '' : 'none';
-      s.querySelector('h2 .aantal').textContent = n;
+      const ds2 = s.querySelector('.dagstarter');
+      const n = [...s.querySelectorAll('.kaart')].filter(zicht).length
+              + (ds2 && zicht(ds2) ? niveauLinks.filter(zicht).length : 0);
+      const extra = [...s.querySelectorAll('.extern')].filter(zicht).length;
+      s.style.display = n + extra ? '' : 'none';
+      s.querySelector('h2 .aantal').textContent = n || '';
       const d = !q && dicht.includes(s.dataset.naam);
       s.classList.toggle('dicht', d);
       s.querySelector('h2').setAttribute('aria-expanded', String(!d));
