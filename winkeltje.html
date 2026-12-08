@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Het winkeltje · Lesmateriaal Blink</title>
-<meta name="description" content="Betaal met munten en reken het wisselgeld uit. Oefenen met geld voor groep 4 en 5, op het digibord of als werkblad.">
+<meta name="description" content="Betaal met munten en reken het wisselgeld uit. Oefenen met geld voor groep 3 tot en met 6, met een niveau per groep, op het digibord of als werkblad.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
@@ -40,14 +40,71 @@
 
   .kaart{background:var(--kaart); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--schaduw); padding:22px; margin-top:18px;}
 
+  /* niveau en starten */
+  .niveaukaart .titelrij{margin-bottom:10px;}
+  .niveaukaart .binnen{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap;}
+  .seg.niveaus button{line-height:1.15; text-align:center;}
+  .seg.niveaus button small{display:block; font-size:11.5px; font-weight:700; opacity:.72; margin-top:2px;}
+  .startrij{display:flex; gap:10px; flex-wrap:wrap;}
+  .knop.start{font-family:"Baloo 2",system-ui,sans-serif; font-size:17px; padding:11px 18px 9px; border-radius:16px; color:#fff;
+    background:linear-gradient(120deg,#ef8354,#e0663a); border-color:transparent; box-shadow:0 4px 0 #b4471f;}
+  .knop.start:hover{box-shadow:0 6px 0 #b4471f, var(--schaduw);}
+  .knop.start:active{transform:translateY(2px); box-shadow:0 2px 0 #b4471f;}
+  .knop.start.wissel{background:linear-gradient(120deg,#0e9f9e,#0f8f8e); box-shadow:0 4px 0 #0a6e6d;}
+  .knop.start.wissel:hover{box-shadow:0 6px 0 #0a6e6d, var(--schaduw);} .knop.start.wissel:active{box-shadow:0 2px 0 #0a6e6d;}
+  .spelkaart{position:relative; overflow:hidden; scroll-margin:16px;}
+  /* spelbalk: klant x van 10 */
+  .spelbalk{display:flex; flex-direction:column; align-items:center; gap:7px; margin:-4px 0 16px; position:relative;}
+  .spelbalk .ronde{font-weight:800; font-size:13px; letter-spacing:.6px; text-transform:uppercase; color:#e0663a;}
+  .puntjes{display:flex; gap:6px;}
+  .puntjes i{width:12px; height:12px; border-radius:50%; background:#dfe4ef; display:block;}
+  .puntjes i.nu{background:#fff; box-shadow:0 0 0 2.5px #e0663a;}
+  .puntjes i.goed{background:#22c55e;} .puntjes i.fout{background:#f59e0b;}
+  .stopje{position:absolute; top:-6px; right:0; font:inherit; font-size:12.5px; font-weight:800; color:var(--muted);
+    background:#fff; border:1px solid var(--line-2); border-radius:999px; padding:4px 10px; cursor:pointer;}
+  .eind{text-align:center; padding:26px 10px 14px;}
+  .eind .sterren{font-size:52px; letter-spacing:6px;}
+  .eind .sterren span{display:inline-block; animation:plop .5s cubic-bezier(.3,1.6,.5,1) both;}
+  .eind .sterren span:nth-child(2){animation-delay:.18s;} .eind .sterren span:nth-child(3){animation-delay:.36s;}
+  .eind .sterren span.leeg{filter:grayscale(1); opacity:.3;}
+  .eind h2{font-size:clamp(1.5rem,3.4vw,2.2rem); margin:8px 0 6px;}
+  .eind p{color:var(--muted); font-size:15.5px; margin-bottom:18px;}
+  @keyframes plop{0%{transform:scale(0) rotate(-30deg);} 100%{transform:scale(1) rotate(0);}}
+  .confetti{position:absolute; left:50%; top:34%; width:10px; height:14px; border-radius:3px; pointer-events:none; z-index:5;
+    animation:knal 1.1s cubic-bezier(.2,.7,.3,1) forwards;}
+  @keyframes knal{0%{transform:translate(-50%,-50%) rotate(0); opacity:1;}
+    100%{transform:translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r)); opacity:0;}}
+  .schud{animation:schud .42s ease;}
+  @keyframes schud{20%{transform:translateX(-7px);} 40%{transform:translateX(6px);} 60%{transform:translateX(-4px);} 80%{transform:translateX(2px);}}
+  /* zo werkt het */
+  .uitlegScherm{position:fixed; inset:0; background:rgba(28,36,51,.45); display:flex; align-items:center; justify-content:center; z-index:50; padding:20px;}
+  .uitlegScherm .doos{background:#fff; color:#1c2433; border-radius:26px; padding:26px 26px 22px; max-width:420px; text-align:center; box-shadow:0 30px 60px rgba(0,0,0,.25);}
+  .uitlegScherm h3{font-family:"Baloo 2",system-ui,sans-serif; font-size:26px; color:var(--accent); margin:6px 0 6px;}
+  .uitlegScherm p{font-size:15.5px; line-height:1.5; color:#3b4560; margin-bottom:16px;}
+  .uitlegScherm .ic{font-size:44px;}
+  .uit{display:none !important;}
+  @media (max-width:560px){
+    .seg.niveaus{display:grid; grid-template-columns:1fr 1fr; width:100%;}
+    .startrij{width:100%;} .startrij .knop.start{flex:1 1 100%;}
+    .spelbalk{padding-top:34px;} .stopje{top:-4px;}
+    .luifel{margin:0 -6px;}
+  }
+  /* winkelluifel */
+  .luifel{position:relative; max-width:660px; height:30px; margin:0 auto; border-radius:16px 16px 6px 6px;
+    background:linear-gradient(90deg,#f08a5d 50%,#fff3e6 50%) 0 0/80px 100% round;
+    box-shadow:inset 0 -3px 0 rgba(0,0,0,.06); filter:drop-shadow(0 5px 6px rgba(240,138,93,.22)); z-index:1;}
+  .luifel::after{content:""; position:absolute; left:0; right:0; top:100%; height:13px;
+    background:radial-gradient(circle at 25% 0,#f08a5d 0 12.5px,transparent 13.5px) 0 0/80px 13px round,
+               radial-gradient(circle at 75% 0,#fff3e6 0 12.5px,transparent 13.5px) 0 0/80px 13px round;}
   /* het spul in de etalage */
   .etalage{display:flex; align-items:center; justify-content:center; gap:clamp(12px,3vw,26px);
     flex-wrap:wrap; background:linear-gradient(170deg,#fdfbff,#eef1fb); border:1px solid var(--line);
-    border-radius:20px; padding:clamp(14px,3vw,22px); max-width:620px; margin:0 auto;}
-  .etalage .plaatje{font-size:clamp(48px,11vw,84px); line-height:1;}
+    border-radius:0 0 20px 20px; border-top:none; padding:clamp(22px,3.6vw,30px) clamp(14px,3vw,22px) clamp(14px,3vw,22px); max-width:620px; margin:0 auto;}
+  .etalage .plaatje{font-size:clamp(48px,11vw,84px); line-height:1; filter:drop-shadow(0 8px 8px rgba(31,41,90,.16)); animation:binnen .35s cubic-bezier(.3,1.5,.5,1);}
+  @keyframes binnen{0%{transform:scale(.4) translateY(10px); opacity:0;} 100%{transform:none; opacity:1;}}
   .etalage .naam{font-family:"Baloo 2",system-ui,sans-serif; font-weight:800;
     font-size:clamp(1.1rem,3vw,1.6rem); text-transform:lowercase;}
-  .prijskaartje{position:relative; font-family:"Baloo 2",system-ui,sans-serif; font-weight:800;
+  .prijskaartje{transform:rotate(-3deg); position:relative; font-family:"Baloo 2",system-ui,sans-serif; font-weight:800;
     font-size:clamp(1.2rem,3.4vw,1.9rem); color:#fff; background:linear-gradient(150deg,#f0a0c4,#c0397e);
     border-radius:14px; padding:10px 18px 10px 24px; box-shadow:0 6px 16px rgba(192,57,126,.28);}
   .prijskaartje::before{content:""; position:absolute; left:9px; top:50%; margin-top:-5px;
@@ -58,7 +115,7 @@
   .tussenstand{text-align:center; font-size:clamp(.92rem,2.2vw,1.05rem); color:var(--muted); font-weight:700; min-height:1.5em;}
 
   /* de toonbank waar je geld op legt */
-  .toonbank{min-height:96px; display:flex; flex-wrap:wrap; gap:9px; align-items:center; justify-content:center;
+  .toonbank{transition:background .2s ease, border-color .2s ease; min-height:96px; display:flex; flex-wrap:wrap; gap:9px; align-items:center; justify-content:center;
     border:3px dashed var(--line-2); border-radius:20px; padding:12px; margin-top:10px;
     background:rgba(79,70,229,.03);}
   .toonbank .leeg{color:var(--muted); font-size:15px; font-weight:700;}
@@ -77,6 +134,8 @@
 
   .melding{text-align:center; font-weight:800; font-size:clamp(1rem,2.6vw,1.25rem); min-height:1.6em; margin-top:14px;}
   .melding.goed{color:var(--goed);} .melding.fout{color:var(--fout);}
+  .toonbank.gelukt{border-style:solid; border-color:#22c55e; background:rgba(34,197,94,.08);}
+  .melding:empty{min-height:0; margin-top:6px;}
   .teller{text-align:center; font-size:13.5px; color:var(--muted); margin-top:8px;}
 
   .knoppen{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:14px;}
@@ -118,9 +177,17 @@
   body.digibord .tussenstand, body.digibord .teller, body.digibord .ladetekst,
   body.digibord .titelrij .klein, body.digibord .voet{color:#a9b2d6;}
   body.digibord .toonbank .leeg{color:#8f99c2;}
+  body.digibord .seg button{color:#eef1ff;} body.digibord .seg button.aan{background:#6366f1; color:#fff;}
+  body.digibord .knop.primair{background:linear-gradient(120deg,#6366f1,#4f46e5); color:#fff; border-color:transparent;}
+  body.digibord .knop.start{background:linear-gradient(120deg,#ef8354,#e0663a); color:#fff; border-color:transparent;}
+  body.digibord .knop.start.wissel{background:linear-gradient(120deg,#0e9f9e,#0f8f8e);}
+  body.digibord .puntjes i{background:#2b3466;} body.digibord .puntjes i.goed{background:#22c55e;}
+  body.digibord .puntjes i.fout{background:#f59e0b;} body.digibord .puntjes i.nu{background:#1e2650;}
+  body.digibord .stopje{background:#1e2650; color:#a9b2d6;} body.digibord .eind p{color:#a9b2d6;}
+  body.digibord .luifel{filter:none;}
   body.digibord details.uitleg p, body.digibord details.uitleg li{color:#dbe2ff;}
 
-  body.alleenwinkel .instellingen, body.alleenwinkel details.uitleg, body.alleenwinkel .voet, body.alleenwinkel .kop{display:none;}
+  body.alleenwinkel .niveaukaart, body.alleenwinkel .instellingen, body.alleenwinkel details.uitleg, body.alleenwinkel .voet, body.alleenwinkel .kop{display:none;}
   body.alleenwinkel .app{padding-top:3vh;}
 
   /* het werkblad om uit te printen */
@@ -130,7 +197,7 @@
     html, body{min-height:0 !important;}
     body{background:#fff !important;} body.digibord{background:#fff !important; --ink:#1c2433;}
     .app{max-width:none; padding:0;}
-    .kop, .instellingen, details.uitleg, .voet, .spelkaart{display:none !important;}
+    .kop, .instellingen, .niveaukaart, details.uitleg, .voet, .spelkaart{display:none !important;}
     .printkop{display:flex !important; align-items:flex-end; gap:16px; border-bottom:2px solid #d9dded; padding-bottom:10px; margin-bottom:16px;}
     .printkop h2{font-family:"Baloo 2",system-ui,sans-serif; font-size:22px;}
     .printkop .regels{margin-left:auto; display:flex; gap:20px; font-size:13px; color:#5b647f;}
@@ -147,6 +214,7 @@
   }
   @media (prefers-reduced-motion:reduce){
     .lade .geldknop:hover, .toonbank .gelegd:hover, .knop:hover{transform:none;}
+    .confetti, .etalage .plaatje, .schud{animation:none !important;} .confetti{display:none;}
   }
 </style>
 </head>
@@ -160,7 +228,7 @@
   <header class="kop">
     <span class="logo" aria-hidden="true">🛒</span>
     <div class="tekst">
-      <div class="eyebrow">Lesmateriaal Blink · groep 4 en 5</div>
+      <div class="eyebrow">Lesmateriaal Blink · groep 3 tot en met 6</div>
       <h1>Het winkeltje</h1>
     </div>
     <div class="kopknoppen">
@@ -172,7 +240,37 @@
     </div>
   </header>
 
-  <section class="kaart spelkaart" aria-label="De winkel">
+  <section class="kaart niveaukaart" aria-label="Niveau">
+    <div class="titelrij"><h2>Niveau</h2><span class="klein" id="niveauUitleg">Kies je groep, dan past de winkel zich aan.</span></div>
+    <div class="binnen">
+      <div class="seg niveaus" id="niveauSeg">
+        <button type="button" data-niveau="3">Groep 3<small>hele euro's</small></button>
+        <button type="button" data-niveau="4">Groep 4<small>met 50 cent</small></button>
+        <button type="button" data-niveau="5">Groep 5<small>tot € 20</small></button>
+        <button type="button" data-niveau="6">Groep 6<small>alle munten</small></button>
+      </div>
+      <div class="startrij">
+        <button class="knop start" type="button" data-start="betalen">▶ 10 klanten: betalen</button>
+        <button class="knop start wissel" type="button" data-start="wisselgeld">▶ 10 klanten: wisselgeld</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="kaart spelkaart" id="spelkaart" aria-label="De winkel">
+    <div class="spelbalk uit" id="spelbalk">
+      <span class="ronde" id="rondeTekst">Klant 1 van 10</span>
+      <div class="puntjes" id="puntjes" aria-hidden="true"></div>
+      <button class="stopje" id="stopje" type="button">✕ Stoppen</button>
+    </div>
+    <div class="eind uit" id="eind">
+      <div class="sterren" id="sterren"></div>
+      <h2 id="eindTekst"></h2>
+      <p id="eindSub"></p>
+      <div class="knoppen"><button class="knop primair" id="opnieuwKnop" type="button">Nog 10 klanten</button>
+      <button class="knop" id="stopKnop" type="button">Stoppen</button></div>
+    </div>
+    <div id="winkelInhoud">
+    <div class="luifel" aria-hidden="true"></div>
     <div class="etalage" id="spul"></div>
     <p class="opdracht" id="opdracht"></p>
     <p class="tussenstand" id="tussenstand"></p>
@@ -190,6 +288,7 @@
       <button class="knop" id="helpKnop" type="button">💡 Help me</button>
     </div>
     <p class="teller" id="teller"></p>
+    </div>
   </section>
 
   <section class="kaart instellingen" aria-label="Instellingen">
@@ -199,7 +298,7 @@
       <button type="button" data-modus="wisselgeld">wisselgeld teruggeven</button>
     </div>
 
-    <div class="titelrij" style="margin-top:20px;"><h2>Hoe duur mogen de spullen zijn?</h2></div>
+    <div class="titelrij" style="margin-top:20px;"><h2>Hoe duur mogen de spullen zijn?</h2><span class="klein">Eigen instelling, los van de groep.</span></div>
     <div class="rij">
       <div class="seg" id="totSeg">
         <button type="button" data-tot="200">tot € 2</button>
@@ -226,7 +325,9 @@
       <li><b>Er is nooit maar één goede oplossing.</b> Je kunt 80 cent neerleggen als 50 + 20 + 10, of als 20 + 20 + 20 + 20. Allebei goed. Daar kun je een mooi gesprek over voeren: welke manier heeft de minste munten?</li>
       <li><b>Te veel betalen mag.</b> Er komt geen kruis, maar de tekst zegt hoeveel je er overheen zit. Dan pak je gewoon een muntje terug.</li>
       <li><b>De munten zien er echt uit.</b> Koper voor de centen, goud voor 10, 20 en 50, zilver met goud voor de euro's, en briefjes voor 5, 10 en 20 euro.</li>
-      <li><b>Het wisselgeld blijft te doen.</b> Ik reken eerst uit wat je terugkrijgt en bouw de prijs daar omheen, zodat je nooit een som als "terug van 20 euro bij 3,40" krijgt. Het wisselgeld is hier nooit meer dan 2 euro.</li>
+      <li><b>Het wisselgeld blijft te doen.</b> Ik reken eerst uit wat je terugkrijgt en bouw de prijs daar omheen, zodat je nooit een som als "terug van 20 euro bij 3,40" krijgt. Bij een eigen instelling is het wisselgeld nooit meer dan 2 euro; in groep 3 en 4 hooguit 5 euro, in groep 5 en 6 hooguit 10 euro.</li>
+      <li><b>Een niveau per groep.</b> Groep 3 werkt met hele euro's (munten van 1 en 2 euro, briefjes van 5 en 10). Groep 4 krijgt er 50 cent bij. Groep 5 gaat tot 20 euro met 10 en 20 cent. Groep 6 gebruikt alle munten, ook 5 cent. In de lade liggen alleen de munten die bij het niveau horen.</li>
+      <li><b>Oefenen met 10 klanten.</b> Een puntje wordt groen als een kind het in één keer goed doet: zonder op Help te drukken en zonder eerst te veel te betalen. Aan het eind volgen sterren (9 of 10 groen: drie sterren, 6 tot 8: twee, minder: één). Zo zie je in één oogopslag wie de stof al beheerst.</li>
       <li><b>De knop Werkblad</b> maakt er een A4 van met acht spullen en ruimte om de munten bij te tekenen.</li>
     </ul>
     <h3>Wat erbij hoort</h3>
@@ -239,6 +340,11 @@
   <p class="voet">Gemaakt voor de klas · <a href="index.html">terug naar het lesmateriaal</a></p>
 </div>
 
+<div class="uitlegScherm uit" id="uitlegScherm" role="dialog" aria-modal="true" aria-labelledby="uitlegKop">
+  <div class="doos"><div class="ic">🛒</div><h3 id="uitlegKop">Zo werkt het</h3>
+  <p id="uitlegTekst"></p>
+  <button class="knop primair" id="uitlegOke" type="button">Oké</button></div>
+</div>
 <script>
 const $ = (id) => document.getElementById(id);
 const BEWAAR = "blink-winkeltje";
@@ -251,16 +357,37 @@ const SPULLEN = [
   ["koekje", "🍪", 50, 120], ["potlood", "✏️", 60, 150], ["schrift", "📓", 100, 250],
   ["bloem", "🌻", 150, 400], ["stuiterbal", "⚽", 300, 900], ["boek", "📗", 450, 1200],
   ["knuffel", "🧸", 500, 1500], ["pet", "🧢", 400, 1000], ["rugzak", "🎒", 700, 1900],
+  ["puzzel", "🧩", 400, 1100], ["skateboard", "🛹", 1200, 2000], ["banaan", "🍌", 30, 80],
 ];
+/* niveaus per groep: tot welk bedrag, in welke stappen, met welk geld */
+const NIVEAUS = {
+  3: { tot: 1000, stap: 100, wissel: 500, geld: [100, 200, 500, 1000], tekst: "Hele euro's tot € 10: munten van € 1 en € 2, briefjes van € 5 en € 10." },
+  4: { tot: 1000, stap: 50, wissel: 500, geld: [50, 100, 200, 500, 1000], tekst: "Tot € 10, ook met 50 cent." },
+  5: { tot: 2000, stap: 10, wissel: 1000, geld: [10, 20, 50, 100, 200, 500, 1000, 2000], tekst: "Tot € 20, met munten van 10 en 20 cent erbij." },
+  6: { tot: 2000, stap: 5, wissel: 1000, geld: [5, 10, 20, 50, 100, 200, 500, 1000, 2000], tekst: "Tot € 20 met alle munten, ook 5 cent." },
+};
+const RONDES = 10;
 
-let staat = { modus: "betalen", tot: 500, geluid: true, digibord: false };
+let staat = { modus: "betalen", tot: 500, niveau: null, geluid: true, digibord: false };
 try {
   const b = JSON.parse(localStorage.getItem(BEWAAR) || "{}");
   Object.keys(staat).forEach((k) => { if (k in b) staat[k] = b[k]; });
+  // Nog geen niveau gekozen? Neem de groep over die op de startpagina is gekozen.
+  if (!("niveau" in b)) {
+    const g = JSON.parse(localStorage.getItem("blink-groep") || '""');
+    const naarNiveau = { "12": 3, "3": 3, "4": 4, "5": 5, "6": 6, "7": 6, "8": 6 };
+    if (naarNiveau[g]) staat.niveau = naarNiveau[g];
+  }
 } catch (e) {}
+if (!NIVEAUS[staat.niveau]) staat.niveau = null;
+if (staat.niveau) staat.tot = NIVEAUS[staat.niveau].tot;
 const bewaar = () => { try { localStorage.setItem(BEWAAR, JSON.stringify(staat)); } catch (e) {} };
 
 let spul = null, prijs = 0, betaaldMet = 0, gelegd = [], klaar = false, goed = 0, fout = 0;
+/* oefenen met 10 klanten */
+let spel = { aan: false, uitslagen: [], hulp: false, teVeel: false, eind: false };
+const niv = () => NIVEAUS[staat.niveau] || null;
+const stapNu = () => niv() ? niv().stap : (staat.tot <= 200 ? 5 : 10);
 
 const tussen = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const kiesUit = (l) => l[Math.floor(Math.random() * l.length)];
@@ -286,8 +413,9 @@ function piep(hoog) {
 
 /* welk geld ligt er in de lade */
 function beschikbaar() {
-  const grens = staat.modus === "wisselgeld" && betaaldMet ? betaaldMet : Math.max(200, staat.tot);
-  return [...MUNTEN, ...BILJETTEN].filter((w) => w <= grens);
+  const geld = niv() ? niv().geld : [...MUNTEN, ...BILJETTEN];
+  if (staat.modus === "wisselgeld" && betaaldMet) return geld.filter((w) => w < betaaldMet);
+  return geld.filter((w) => w <= Math.max(200, staat.tot));
 }
 
 /* zoek een spulletje waar deze prijs bij past */
@@ -300,14 +428,18 @@ function spulBij(p) {
 
 /* de opgave wordt zo gebouwd dat het antwoord al vaststaat */
 function maakOpgave() {
-  const stap = staat.tot <= 200 ? 5 : 10;
+  const stap = stapNu(), n = niv();
   if (staat.modus === "wisselgeld") {
-    const ronde = ROND.filter((w) => w <= staat.tot);
+    const ronde = ROND.filter((w) => w <= staat.tot && w > stap);
     const met = kiesUit(ronde.length ? ronde : [100]);
-    const maxWissel = Math.min(200, met - stap);
+    const maxWissel = Math.min(n ? n.wissel : 200, met - stap);
     const wissel = tussen(1, Math.max(1, Math.floor(maxWissel / stap))) * stap;
     const p = met - wissel;
     return { spul: spulBij(p), prijs: p, betaaldMet: met };
+  }
+  if (n) {
+    const p = tussen(Math.max(1, Math.ceil(50 / stap)), Math.floor(n.tot / stap)) * stap;
+    return { spul: spulBij(p), prijs: p, betaaldMet: 0 };
   }
   const passend = SPULLEN.filter(([, , min]) => min <= staat.tot);
   const [naam, emoji, min, max] = kiesUit(passend.length ? passend : SPULLEN);
@@ -321,6 +453,8 @@ function nieuweOpgave() {
   const o = maakOpgave();
   spul = o.spul; prijs = o.prijs; betaaldMet = o.betaaldMet;
   gelegd = []; klaar = false;
+  spel.hulp = false; spel.teVeel = false;
+  $("toonbank").classList.remove("gelukt");
   melding("", ""); teken();
 }
 
@@ -378,7 +512,88 @@ function teken() {
   $("lade").innerHTML = beschikbaar()
     .map((w) => '<button class="geldknop" type="button" data-munt="' + w + '">' + geldSvg(w) + "</button>").join("");
 
-  $("teller").textContent = (goed + fout) ? goed + " goed · " + fout + " keer te veel" : "";
+  $("teller").textContent = !spel.aan && (goed + fout) ? goed + " goed · " + fout + " keer te veel" : "";
+  toonSpel();
+}
+
+/* ---------- oefenen met 10 klanten ---------- */
+function toonSpel() {
+  $("spelbalk").classList.toggle("uit", !spel.aan);
+  $("eind").classList.toggle("uit", !spel.eind);
+  $("winkelInhoud").classList.toggle("uit", spel.eind);
+  $("stopje").classList.toggle("uit", spel.eind);
+  document.body.classList.toggle("oefent", spel.aan);
+  if (!spel.aan) { $("nieuwKnop").classList.remove("uit"); $("nieuwKnop").textContent = "🛒 Volgende klant"; return; }
+  const nr = Math.min(spel.uitslagen.length + (klaar ? 0 : 1), RONDES);
+  $("rondeTekst").textContent = spel.eind ? "Klaar!" : "Klant " + nr + " van " + RONDES;
+  let p = "";
+  for (let i = 0; i < RONDES; i++) {
+    const u = spel.uitslagen[i];
+    p += '<i class="' + (u || (!spel.eind && i === spel.uitslagen.length ? "nu" : "")) + '"></i>';
+  }
+  $("puntjes").innerHTML = p;
+  // tijdens het oefenen ga je pas door als de klant geholpen is
+  $("nieuwKnop").classList.toggle("uit", !klaar);
+  $("nieuwKnop").textContent = spel.uitslagen.length >= RONDES ? "⭐ Bekijk je sterren" : "Volgende klant →";
+  $("wisKnop").classList.toggle("uit", klaar);
+  $("helpKnop").classList.toggle("uit", klaar);
+}
+function startSpel(modus) {
+  staat.modus = modus; zetKnoppen("modusSeg", "modus"); bewaar();
+  spel = { aan: true, uitslagen: [], hulp: false, teVeel: false, eind: false };
+  nieuweOpgave();
+  toonUitlegEenKeer();
+  $("spelkaart").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+}
+function stopSpel() {
+  spel = { aan: false, uitslagen: [], hulp: false, teVeel: false, eind: false };
+  $("wisKnop").classList.remove("uit"); $("helpKnop").classList.remove("uit");
+  nieuweOpgave();
+}
+function volgendeKlant() {
+  if (spel.aan && !klaar) return;
+  if (spel.aan && spel.uitslagen.length >= RONDES) { toonEind(); return; }
+  if (!spel.aan) { $("wisKnop").classList.remove("uit"); $("helpKnop").classList.remove("uit"); }
+  nieuweOpgave();
+}
+function toonEind() {
+  spel.eind = true;
+  const n = spel.uitslagen.filter((u) => u === "goed").length;
+  const sterren = n >= 9 ? 3 : n >= 6 ? 2 : 1;
+  $("sterren").innerHTML = [1, 2, 3].map((i) => '<span class="' + (i <= sterren ? "" : "leeg") + '">⭐</span>').join("");
+  $("eindTekst").textContent = n === RONDES ? "Wauw! Alle 10 klanten in één keer goed!"
+    : n >= 9 ? n + " van de 10 in één keer goed. Topwinkelier!"
+    : n >= 6 ? n + " van de 10 in één keer goed. Goed bezig!"
+    : n + " van de 10 in één keer goed. Oefen nog een rondje!";
+  $("eindSub").textContent = "Groen betekent: in één keer goed, zonder hulp en zonder te veel geld.";
+  toonSpel();
+  if (sterren === 3) setTimeout(feest, 250);
+  piep(true);
+}
+function feest() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const vak = $("spelkaart"), kleuren = ["#22c55e", "#f6b93b", "#4f46e5", "#0e9f9e", "#e45b5b", "#f29bb8"];
+  for (let i = 0; i < 28; i++) {
+    const c = document.createElement("i");
+    c.className = "confetti";
+    const hoek = Math.random() * Math.PI * 2, afstand = 90 + Math.random() * 140;
+    c.style.setProperty("--x", Math.cos(hoek) * afstand + "px");
+    c.style.setProperty("--y", Math.sin(hoek) * afstand * 0.8 - 30 + "px");
+    c.style.setProperty("--r", (Math.random() * 720 - 360) + "deg");
+    c.style.background = kleuren[i % kleuren.length];
+    c.style.animationDelay = Math.random() * 0.12 + "s";
+    vak.appendChild(c);
+    setTimeout(() => c.remove(), 1400);
+  }
+}
+function schud() {
+  const t = $("toonbank");
+  t.classList.remove("schud"); void t.offsetWidth; t.classList.add("schud");
+}
+function toonUitlegEenKeer() {
+  try { if (localStorage.getItem("blink-winkeltje-uitleg")) return; localStorage.setItem("blink-winkeltje-uitleg", "1"); } catch (e) {}
+  $("uitlegScherm").classList.remove("uit");
+  $("uitlegOke").focus();
 }
 
 function melding(tekst, soort) {
@@ -389,10 +604,17 @@ function melding(tekst, soort) {
 function controleer() {
   const betaald = som(gelegd), doel = doelBedrag();
   if (betaald === doel) {
-    klaar = true; goed++; piep(true); teken();
-    melding(staat.modus === "betalen" ? "Goed zo! Precies betaald." : "Goed zo! Dat is het wisselgeld.", "goed");
+    klaar = true; goed++; piep(true);
+    const inEen = !spel.hulp && !spel.teVeel;
+    if (spel.aan) spel.uitslagen.push(inEen ? "goed" : "fout");
+    teken();
+    $("toonbank").classList.add("gelukt");
+    melding(staat.modus === "betalen"
+      ? (inEen ? "Goed zo! Precies betaald." : "Klopt! Nu precies betaald.")
+      : (inEen ? "Goed zo! Dat is het wisselgeld." : "Klopt! Nu is het wisselgeld goed."), "goed");
+    if (spel.aan && inEen) feest();
   } else if (betaald > doel) {
-    fout++; piep(false);
+    fout++; piep(false); spel.teVeel = true; schud();
     melding("Dat is " + euro(betaald - doel) + " te veel. Neem er iets af.", "fout");
   }
 }
@@ -427,7 +649,7 @@ $("toonbank").addEventListener("click", (e) => {
   gelegd.splice(Number(b.dataset.weg), 1);
   melding("", ""); teken();
 });
-$("nieuwKnop").addEventListener("click", nieuweOpgave);
+$("nieuwKnop").addEventListener("click", volgendeKlant);
 $("wisKnop").addEventListener("click", () => {
   if (klaar) return;
   gelegd = []; melding("", ""); teken();
@@ -436,6 +658,7 @@ $("helpKnop").addEventListener("click", () => {
   if (klaar) return;
   const rest = doelBedrag() - som(gelegd);
   if (rest <= 0) { melding("Je hebt al genoeg neergelegd.", ""); return; }
+  spel.hulp = true;
   const grootste = beschikbaar().filter((w) => w <= rest).pop();
   melding(grootste
     ? "Je moet nog " + euro(rest) + ". Dat past: begin met " + kort(grootste) + "."
@@ -447,10 +670,32 @@ $("helpKnop").addEventListener("click", () => {
     const b = e.target.closest("[data-" + sleutel + "]");
     if (!b) return;
     staat[sleutel] = sleutel === "tot" ? Number(b.dataset.tot) : b.dataset.modus;
+    if (sleutel === "tot") { staat.niveau = null; zetNiveau(); }
     zetKnoppen(id, sleutel);
-    bewaar(); nieuweOpgave();
+    bewaar();
+    if (spel.aan) stopSpel(); else nieuweOpgave();
   });
 });
+function zetNiveau() {
+  [...document.querySelectorAll("#niveauSeg button")].forEach((x) =>
+    x.classList.toggle("aan", Number(x.dataset.niveau) === staat.niveau));
+  $("niveauUitleg").textContent = niv() ? niv().tekst : "Kies je groep, dan past de winkel zich aan.";
+}
+$("niveauSeg").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-niveau]");
+  if (!b) return;
+  staat.niveau = Number(b.dataset.niveau);
+  staat.tot = niv().tot;
+  zetNiveau(); zetKnoppen("totSeg", "tot"); bewaar();
+  if (spel.aan) startSpel(staat.modus); else nieuweOpgave();
+});
+document.querySelectorAll("[data-start]").forEach((b) =>
+  b.addEventListener("click", () => startSpel(b.dataset.start)));
+$("stopje").addEventListener("click", stopSpel);
+$("stopKnop").addEventListener("click", stopSpel);
+$("opnieuwKnop").addEventListener("click", () => startSpel(staat.modus));
+$("uitlegOke").addEventListener("click", () => $("uitlegScherm").classList.add("uit"));
+$("uitlegScherm").addEventListener("click", (e) => { if (e.target.id === "uitlegScherm") $("uitlegScherm").classList.add("uit"); });
 function zetKnoppen(id, sleutel) {
   [...document.querySelectorAll("#" + id + " button")].forEach((x) => {
     const w = sleutel === "tot" ? Number(x.dataset.tot) : x.dataset.modus;
@@ -478,9 +723,9 @@ $("schermKnop").addEventListener("click", () => {
 $("printKnop").addEventListener("click", () => { vulPrintblad(); window.print(); });
 window.addEventListener("beforeprint", vulPrintblad);
 document.addEventListener("keydown", (e) => {
-  if (e.target.closest("input, textarea")) return;
-  if (e.code === "Space") { e.preventDefault(); nieuweOpgave(); }
-  if (e.key === "Escape") document.body.classList.remove("alleenwinkel");
+  if (e.target.closest && e.target.closest("input, textarea")) return;
+  if (e.code === "Space") { e.preventDefault(); if (!spel.eind) volgendeKlant(); }
+  if (e.key === "Escape") { document.body.classList.remove("alleenwinkel"); $("uitlegScherm").classList.add("uit"); }
   if (e.key === "Backspace") {
     e.preventDefault();
     if (!klaar && gelegd.length) { gelegd.pop(); melding("", ""); teken(); }
@@ -489,6 +734,9 @@ document.addEventListener("keydown", (e) => {
 
 zetKnoppen("modusSeg", "modus");
 zetKnoppen("totSeg", "tot");
+zetNiveau();
+$("uitlegTekst").innerHTML = "Er komen 10 klanten. Klik op munten en briefjes in de lade om ze op de toonbank te leggen."
+  + " Klik op de toonbank om geld terug te pakken.<br><br>In één keer goed, zonder hulp en zonder te veel? Dan wordt het puntje <b style=\"color:#16a34a\">groen</b>. Haal je 3 sterren?";
 $("geluidChip").classList.toggle("aan", staat.geluid);
 $("geluidChip").lastChild.textContent = staat.geluid ? "Geluid aan" : "Geluid uit";
 if (staat.digibord) { document.body.classList.add("digibord"); $("digibordKnop").textContent = "☀️ Gewoon"; }
