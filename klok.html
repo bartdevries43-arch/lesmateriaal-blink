@@ -97,9 +97,85 @@
   /* Oefenen */
   .opdracht{padding:16px 18px; border-radius:18px; background:rgba(14,159,158,.07); border:1px solid rgba(14,159,158,.22);}
   .opdracht p{font-size:14.5px; color:var(--muted);}
-  .opdracht strong{font-family:"Baloo 2",system-ui,sans-serif; font-size:clamp(1.5rem,3vw,2.1rem); display:block; margin:4px 0 12px;}
+  .eind strong{font-family:"Baloo 2",system-ui,sans-serif; font-size:clamp(1.5rem,3vw,2.1rem); display:block; margin:4px 0 12px;}
   .uitslag{font-weight:800; min-height:22px; margin-top:10px;}
+  /* Niveaukiezer */
+  .niveaukaart{margin-top:18px;}
+  .niveaukaart .titelrij{margin-bottom:10px;}
+  .seg.niveaus button{line-height:1.15; text-align:center;}
+  .seg.niveaus button small{display:block; font-size:11.5px; font-weight:700; opacity:.72; margin-top:2px;}
+  .seg.niveaus button.aan small{opacity:.9;}
+  /* Opdrachtmodus */
+  .opkop{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:6px;}
+  .opkop .ronde{font-weight:800; font-size:14px; color:var(--minuut);}
+  .puntjes{display:flex; gap:6px;}
+  .puntjes i{width:12px; height:12px; border-radius:50%; background:#dfe4ef; display:block;}
+  .puntjes i.nu{background:#fff; box-shadow:0 0 0 2.5px var(--minuut);}
+  .puntjes i.goed{background:#22c55e;} .puntjes i.fout{background:#f59e0b;}
+  .knop.groot{font-size:19px; padding:13px 34px; border-radius:18px; box-shadow:0 4px 0 #2f2a9e;}
+  .knop.groot:active{transform:translateY(2px); box-shadow:0 2px 0 #2f2a9e;}
+  .hint{margin-top:10px; padding:10px 13px; border-radius:14px; background:#fff8e1; border:1px solid #f5d77a; font-size:15px; line-height:1.45; color:#6b4e00;}
+  /* Startknoppen naast het niveau */
+  .niveaukaart .binnen{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap;}
+  .startrij{display:flex; gap:10px; flex-wrap:wrap;}
+  .knop.start{font-family:"Baloo 2",system-ui,sans-serif; font-size:17px; padding:11px 18px 9px; border-radius:16px; color:#fff;
+    background:linear-gradient(120deg,#0e9f9e,#0f8f8e); border-color:transparent; box-shadow:0 4px 0 #0a6e6d;}
+  .knop.start:hover{box-shadow:0 6px 0 #0a6e6d, var(--schaduw);}
+  .knop.start:active{transform:translateY(2px); box-shadow:0 2px 0 #0a6e6d;}
+  .knop.start.woord{background:linear-gradient(120deg,#6d5ce8,#4f46e5); box-shadow:0 4px 0 #3730a3;}
+  .knop.start.woord:hover{box-shadow:0 6px 0 #3730a3, var(--schaduw);} .knop.start.woord:active{box-shadow:0 2px 0 #3730a3;}
+  /* De opdracht als blikvanger */
+  .opdracht{position:relative; overflow:hidden; text-align:center; background:linear-gradient(160deg,#f1fbfa,#eef1ff);
+    border:1.5px solid rgba(14,159,158,.25); scroll-margin:20px;}
+  .opdracht p{margin-top:4px;}
+  .lcd{display:inline-flex; align-items:center; gap:2px; margin:8px 0 14px; padding:10px 22px 6px; border-radius:18px;
+    background:#1c2433; box-shadow:inset 0 0 0 4px #2b3554, 0 10px 24px rgba(28,36,51,.25);
+    font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:clamp(3rem,6vw,4.2rem); line-height:1; letter-spacing:2px;}
+  .lcd .u{color:#a5b4fc;} .lcd .dp{color:#5b6787; animation:knipper 1s steps(1) infinite;} .lcd .m{color:#5eead4;}
+  @keyframes knipper{50%{opacity:.25;}}
+  .tekstopdracht{display:block; font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:clamp(1.8rem,3.6vw,2.5rem);
+    line-height:1.15; margin:8px 0 14px; color:var(--accent);}
+  .tekstopdracht small{display:block; font-size:.55em; color:var(--muted); font-weight:700;}
+  .stopje{position:absolute; top:12px; right:12px; font:inherit; font-size:12.5px; font-weight:800; color:var(--muted);
+    background:rgba(255,255,255,.7); border:1px solid var(--line-2); border-radius:999px; padding:4px 10px; cursor:pointer;}
+  .opkop{flex-direction:column; align-items:center; gap:7px; margin-bottom:2px;}
+  .opkop .ronde{font-size:13px; letter-spacing:.6px; text-transform:uppercase;}
+  @media (max-width:940px){ body.oefent .aflees{order:-1;} }
+  @media (max-width:560px){ .opdracht{padding-top:40px;} .stopje{top:9px; right:9px;} }
+  .schud{animation:schud .42s ease;}
+  @keyframes schud{20%{transform:translateX(-7px);} 40%{transform:translateX(6px);} 60%{transform:translateX(-4px);} 80%{transform:translateX(2px);}}
+  .klokvak{transition:box-shadow .3s ease;}
+  .klokvak.gloed{box-shadow:0 0 0 4px rgba(34,197,94,.55), 0 18px 40px rgba(34,197,94,.25);}
+  .confetti{position:absolute; left:50%; top:42%; width:10px; height:14px; border-radius:3px; pointer-events:none;
+    animation:knal 1.1s cubic-bezier(.2,.7,.3,1) forwards;}
+  @keyframes knal{0%{transform:translate(-50%,-50%) rotate(0); opacity:1;}
+    100%{transform:translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r)); opacity:0;}}
+  .eind .sterren span{display:inline-block; animation:plop .5s cubic-bezier(.3,1.6,.5,1) both;}
+  .eind .sterren span:nth-child(2){animation-delay:.18s;} .eind .sterren span:nth-child(3){animation-delay:.36s;}
+  .eind .sterren span.leeg{filter:grayscale(1); opacity:.3;}
+  @keyframes plop{0%{transform:scale(0) rotate(-30deg);} 100%{transform:scale(1) rotate(0);}}
+  @media (prefers-reduced-motion: reduce){ .confetti, .lcd .dp{display:none; animation:none;} .schud{animation:none;} }
+  body.digibord .opdracht{background:linear-gradient(160deg,#122a33,#1a2047); border-color:rgba(94,234,212,.25);}
+  body.digibord .tekstopdracht{color:#a5b4fc;} body.digibord .stopje{background:#1e2650; color:#a9b2d6;}
+  .eind{text-align:center; padding:6px 0 2px;}
+  .eind .sterren{font-size:40px; letter-spacing:4px;}
+  .eind strong{margin:4px 0 12px;}
+  /* Zo werkt het */
+  .uitlegScherm{position:fixed; inset:0; background:rgba(28,36,51,.45); display:flex; align-items:center; justify-content:center; z-index:50; padding:20px;}
+  .uitlegScherm .doos{background:#fff; color:var(--ink); border-radius:26px; padding:26px 26px 22px; max-width:400px; text-align:center; box-shadow:0 30px 60px rgba(0,0,0,.25);}
+  .uitlegScherm h3{font-family:"Baloo 2",system-ui,sans-serif; font-size:26px; color:var(--accent); margin:6px 0 6px;}
+  .uitlegScherm p{font-size:15.5px; line-height:1.5; color:#3b4560; margin-bottom:16px;}
+  .uitlegScherm .ic{font-size:44px;}
+  body.digibord .seg button{color:#eef1ff;} body.digibord .seg button.aan{background:#6366f1; color:#fff;}
+  body.digibord .puntjes i{background:#2b3466;}
+  body.digibord .puntjes i.goed{background:#22c55e;} body.digibord .puntjes i.fout{background:#f59e0b;}
+  body.digibord .puntjes i.nu{background:#1e2650; box-shadow:0 0 0 2.5px #5eead4;}
+  body.digibord .knop.primair{background:linear-gradient(120deg,#6366f1,#4f46e5); color:#fff; border-color:transparent;}
+  body.digibord .knop.start{background:linear-gradient(120deg,#0e9f9e,#0f8f8e); color:#fff; border-color:transparent;}
+  body.digibord .knop.start.woord{background:linear-gradient(120deg,#6d5ce8,#4f46e5);} body.digibord .hint{background:#3a3415; border-color:#7a6a24; color:#ffe9a8;}
+
   .uitslag.goed{color:#16a34a;} .uitslag.fout{color:#e2534a;}
+  .uitslag:empty{display:none;}
 
   /* Uitleg */
   details.uitleg{margin-top:18px;}
@@ -128,7 +204,7 @@
   body.digibord .scheiding{background:rgba(255,255,255,.12);}
 
   @media (prefers-reduced-motion: reduce){ *{transition-duration:.01ms !important;} }
-  @media print{ html, body{min-height:0 !important;} .kop .kopknoppen, .instel, details.uitleg, .voet{display:none;} }
+  @media print{ html, body{min-height:0 !important;} .kop .kopknoppen, .instel, .niveaukaart, details.uitleg, .voet{display:none;} }
 </style>
 </head>
 <body>
@@ -145,6 +221,26 @@
       <a href="index.html">← Lesmateriaal</a>
     </div>
   </header>
+
+  <section class="kaart niveaukaart" aria-label="Niveau">
+    <div class="titelrij">
+      <h2>Niveau</h2>
+      <span class="klein" id="niveauUitleg">Kies je groep, dan zet de klok zichzelf goed.</span>
+    </div>
+    <div class="binnen">
+    <div class="seg niveaus" id="niveauSeg">
+      <button type="button" data-niveau="3">Groep 3<small>hele uren</small></button>
+      <button type="button" data-niveau="4">Groep 4<small>half en kwartier</small></button>
+      <button type="button" data-niveau="5">Groep 5<small>5 minuten</small></button>
+      <button type="button" data-niveau="6">Groep 6<small>op de minuut</small></button>
+      <button type="button" data-niveau="78">Groep 7-8<small>24-uursklok</small></button>
+    </div>
+    <div class="startrij">
+      <button class="knop start" type="button" data-start="digitaal">▶ Oefen: digitale tijd</button>
+      <button class="knop start woord" type="button" data-start="woorden">▶ Oefen: in woorden</button>
+    </div>
+    </div>
+  </section>
 
   <div class="vlak">
     <section class="kaart klokvak" aria-label="Analoge klok">
@@ -190,6 +286,27 @@
     </section>
 
     <section class="kaart aflees" aria-label="De tijd">
+      <div class="opdracht uit" id="opdrachtVak">
+        <button class="stopje" id="stopje" type="button">✕ Stoppen</button>
+        <div class="opkop"><span class="ronde" id="rondeTekst">Klok 1 van 10</span><div class="puntjes" id="puntjes" aria-hidden="true"></div></div>
+        <div id="opdrachtLopend">
+          <p>Zet de klok op:</p>
+          <div id="opdrachtTekst"></div>
+          <div class="rij">
+            <button class="knop primair groot" id="controleerKnop" type="button">Klaar</button>
+            <button class="knop" id="hintKnop" type="button">💡 Hint</button>
+            <button class="knop primair uit" id="nieuweKnop" type="button">Volgende →</button>
+          </div>
+          <div class="hint uit" id="hint"></div>
+          <div class="uitslag" id="uitslag" role="status"></div>
+        </div>
+        <div class="eind uit" id="eind">
+          <div class="sterren" id="sterren"></div>
+          <strong id="eindTekst"></strong>
+          <div class="rij"><button class="knop primair groot" id="opnieuwKnop" type="button">Nog 10 klokken</button>
+          <button class="knop" id="stopKnop" type="button">Stoppen</button></div>
+        </div>
+      </div>
       <div class="tijdblok">
         <div class="digitaal" id="digitaal" aria-live="polite"><span class="u" id="digiUur">10</span><span class="dp">:</span><span class="m" id="digiMin">00</span></div>
         <div class="labels" id="labels"><span class="u">uren</span><span class="m">minuten</span></div>
@@ -205,21 +322,12 @@
         <button class="knop minuutkleur" id="plusStap" type="button">+ minuten</button>
         <button class="knop uurkleur" id="plusUur" type="button">+ uur</button>
       </div>
-      <div class="rij">
+      <div class="rij" id="extraRij">
         <button class="knop" id="nuKnop" type="button">🕒 Hoe laat is het nu?</button>
         <button class="knop" id="loopKnop" type="button">▶ Laat lopen</button>
         <button class="knop" id="dagdeelKnop" type="button">🌗 Ochtend / middag</button>
       </div>
 
-      <div class="opdracht uit" id="opdrachtVak">
-        <p>Zet de klok op:</p>
-        <strong id="opdrachtTekst"></strong>
-        <div class="rij">
-          <button class="knop primair" id="controleerKnop" type="button">Controleer</button>
-          <button class="knop" id="nieuweKnop" type="button">Volgende</button>
-        </div>
-        <div class="uitslag" id="uitslag" role="status"></div>
-      </div>
     </section>
   </div>
 
@@ -244,12 +352,12 @@
 
     <div class="titelrij" style="margin-top:20px;">
       <h2>Oefenen</h2>
-      <span class="klein">De klok geeft een tijd, een kind zet de wijzers.</span>
+      <span class="klein">10 klokken: de klok geeft een tijd, een kind zet de wijzers en drukt op Klaar.</span>
     </div>
     <div class="seg" id="oefenSeg">
       <button type="button" data-oefen="uit" class="aan">Uit</button>
-      <button type="button" data-oefen="digitaal">Digitale tijd</button>
-      <button type="button" data-oefen="woorden">Tijd in woorden</button>
+      <button type="button" data-oefen="digitaal">Opdracht: digitale tijd</button>
+      <button type="button" data-oefen="woorden">Opdracht: tijd in woorden</button>
     </div>
   </section>
 
@@ -272,7 +380,8 @@
       <li>Zet de stap op hele uren en laat kinderen om de beurt een tijd zetten.</li>
       <li>Doe daarna de gekleurde vakken aan en bespreek waarom we "20 over half" nooit zeggen.</li>
       <li>Zet de middaguren aan en koppel 3 uur aan 15:00.</li>
-      <li>Bij "Oefenen" geeft de klok een tijd en zet een kind de wijzers. Daarna samen controleren.</li>
+      <li>Kies bovenaan je groep: de stap en de hulpmiddelen passen zich aan (groep 3 hele uren, groep 4 halve uren en kwartieren, groep 5 vijf minuten, groep 6 op de minuut, groep 7-8 de 24-uursklok).</li>
+      <li>Bij "Oefenen" krijg je 10 klokken. Een kind zet de wijzers en drukt op Klaar. Tijdens de opdracht is de digitale tijd verborgen, zodat het antwoord niet voorgezegd wordt. Met de hint-knop krijg je een tip over de kleine en de grote wijzer.</li>
       <li>Met "Laat lopen" zie je de echte tijd, handig bij de dagplanning of bij tijdsduur.</li>
     </ul>
     <h3>Bronnen</h3>
@@ -285,6 +394,11 @@
   <footer class="voet">Klok · onderdeel van <a href="index.html">Lesmateriaal Blink</a> · sleep de wijzers, of gebruik de pijltjestoetsen</footer>
 </div>
 
+<div class="uitlegScherm uit" id="uitlegScherm" role="dialog" aria-modal="true" aria-labelledby="uitlegKop">
+  <div class="doos"><div class="ic">🕰️</div><h3 id="uitlegKop">Zo werkt het</h3>
+  <p>Zet de wijzers op de tijd die in het vak staat. Sleep de wijzers of gebruik de knoppen. Druk dan op <b>Klaar</b>. Na 10 klokken zie je hoeveel er in één keer goed waren.</p>
+  <button class="knop primair groot" id="uitlegOke" type="button">Oké</button></div>
+</div>
 <script>
 const $ = (id) => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
@@ -305,13 +419,42 @@ const opties = [
   { sleutel: "seconde",     naam: "Secondewijzer",           aan: false },
 ];
 const BEWAAR = "blink-klok-v3";
-let staat = { minuten: 10 * 60, stap: 5, loopt: false, oefen: "uit", doel: null, digibord: false };
+let staat = { minuten: 10 * 60, stap: 5, loopt: false, oefen: "uit", doel: null, digibord: false, niveau: null };
+const RONDES = 10;
+let spel = { ronde: 1, uitslagen: [], pogingen: 0, klaar: false, eind: false };
 opties.forEach((o) => (staat[o.sleutel] = o.aan));
 try {
   const bewaard = JSON.parse(localStorage.getItem(BEWAAR) || "{}");
   Object.keys(bewaard).forEach((k) => { if (k in staat && k !== "loopt" && k !== "doel") staat[k] = bewaard[k]; });
+  staat.oefen = "uit";   // een opdracht start je bewust, niet vanzelf bij het openen
+  // Nog geen niveau gekozen? Neem de groep over die op de startpagina is gekozen.
+  if (!("niveau" in bewaard)) {
+    const g = JSON.parse(localStorage.getItem("blink-groep") || '""');
+    const naarNiveau = { "12": 3, "3": 3, "4": 4, "5": 5, "6": 6, "7": 78, "8": 78 };
+    if (naarNiveau[g]) staat.niveau = naarNiveau[g];
+  }
 } catch (e) {}
 const bewaar = () => { try { localStorage.setItem(BEWAAR, JSON.stringify(staat)); } catch (e) {} };
+
+/* ---------- niveaus per groep (SLO-leerlijn klokkijken) ---------- */
+const NIVEAUS = {
+  3:  { stap: 60, cijfers: true, streepjes: true, vijf: false, vakken: false, ringwoorden: false, boog: false,
+        middag: false, digitaal: true, woorden: true, dagdeel: false, seconde: false },
+  4:  { stap: 15, cijfers: true, streepjes: true, vijf: false, vakken: false, ringwoorden: false, boog: false,
+        middag: false, digitaal: true, woorden: true, dagdeel: false, seconde: false },
+  5:  { stap: 5, cijfers: true, streepjes: true, vijf: true, vakken: true, ringwoorden: true, boog: false,
+        middag: false, digitaal: true, woorden: true, dagdeel: false, seconde: false },
+  6:  { stap: 1, cijfers: true, streepjes: true, vijf: true, vakken: true, ringwoorden: false, boog: false,
+        middag: true, digitaal: true, woorden: true, dagdeel: true, seconde: false },
+  78: { stap: 1, cijfers: true, streepjes: true, vijf: false, vakken: false, ringwoorden: false, boog: false,
+        middag: true, digitaal: true, woorden: true, dagdeel: true, seconde: false },
+};
+function kiesNiveau(n) {
+  staat.niveau = n;
+  Object.assign(staat, NIVEAUS[n]);
+  bewaar();
+}
+if (staat.niveau && NIVEAUS[staat.niveau]) Object.assign(staat, NIVEAUS[staat.niveau]);
 
 /* ---------- tijd in woorden ---------- */
 const UURNAMEN = ["twaalf","één","twee","drie","vier","vijf","zes","zeven","acht","negen","tien","elf"];
@@ -458,6 +601,18 @@ function toon() {
   $("loopKnop").textContent = staat.loopt ? "⏸ Stop" : "▶ Laat lopen";
   $("loopKnop").classList.toggle("aan", staat.loopt);
   $("opdrachtVak").classList.toggle("uit", staat.oefen === "uit");
+  [...document.querySelectorAll("#niveauSeg button")].forEach((b) => b.classList.toggle("aan", Number(b.dataset.niveau) === staat.niveau));
+  $("niveauUitleg").textContent = staat.niveau ? "Kies je groep, dan zet de klok zichzelf goed."
+    : "Eigen instelling. Kies een groep om de klok weer op dat niveau te zetten.";
+  // tijdens een opdracht de tijd verbergen, anders zie je het antwoord
+  const verberg = staat.oefen !== "uit" && !spel.klaar && !spel.eind;
+  if (verberg) ["digitaal", "labels", "woorden", "dagdeel"].forEach((id) => $(id).classList.add("uit"));
+  $("extraRij").classList.toggle("uit", staat.oefen !== "uit");
+  document.body.classList.toggle("oefent", staat.oefen !== "uit");
+  $("puntjes").innerHTML = Array.from({ length: RONDES }, (_, i) =>
+    `<i class="${spel.uitslagen[i] || (i === spel.ronde - 1 && !spel.eind ? "nu" : "")}"></i>`).join("");
+  $("rondeTekst").textContent = spel.eind ? "Klaar!" : `Klok ${spel.ronde} van ${RONDES}`;
+  $("stopje").classList.toggle("uit", spel.eind);
 }
 
 function zetTijd(minuten, afronden = true) {
@@ -520,16 +675,23 @@ $("chips").addEventListener("click", (e) => {
   const s = knop.dataset.sleutel;
   staat[s] = !staat[s];
   if (s === "ringwoorden" && staat[s]) staat.vakken = true;   // woorden horen bij de vakken
+  staat.niveau = null;
   bewaar(); toon();
+});
+$("niveauSeg").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-niveau]"); if (!b) return;
+  kiesNiveau(Number(b.dataset.niveau));
+  zetTijd(staat.minuten);
+  if (staat.oefen !== "uit") startSpel();
 });
 $("stapSeg").addEventListener("click", (e) => {
   const b = e.target.closest("[data-stap]"); if (!b) return;
-  staat.stap = Number(b.dataset.stap); bewaar(); zetTijd(staat.minuten);
+  staat.stap = Number(b.dataset.stap); staat.niveau = null; bewaar(); zetTijd(staat.minuten);
 });
 $("oefenSeg").addEventListener("click", (e) => {
   const b = e.target.closest("[data-oefen]"); if (!b) return;
-  staat.oefen = b.dataset.oefen; bewaar();
-  if (staat.oefen === "uit") { staat.doel = null; $("uitslag").textContent = ""; toon(); } else nieuweOpdracht();
+  staat.oefen = b.dataset.oefen;
+  if (staat.oefen === "uit") { staat.doel = null; toon(); } else { startSpel(); toonUitlegEenKeer(); }
 });
 $("minStap").addEventListener("click", () => zetTijd(staat.minuten - staat.stap, false));
 $("plusStap").addEventListener("click", () => zetTijd(staat.minuten + staat.stap, false));
@@ -548,26 +710,140 @@ function tik() {
   requestAnimationFrame(tik);
 }
 
-/* ---------- oefenen ---------- */
+/* ---------- oefenen: 10 klokken ---------- */
+const is24 = () => staat.niveau === 78;
+const twee = (n) => String(n).padStart(2, "0");
+function startSpel() {
+  spel = { ronde: 1, uitslagen: [], pogingen: 0, klaar: false, eind: false };
+  staat.loopt = false;
+  $("eind").classList.add("uit"); $("opdrachtLopend").classList.remove("uit");
+  nieuweOpdracht();
+}
 function nieuweOpdracht() {
-  const minuut = (Math.floor(Math.random() * (60 / staat.stap)) * staat.stap) % 60;
-  const uur = Math.floor(Math.random() * 12) + 1;
+  let uur, minuut, pogingen = 0;
+  do {   // niet dezelfde tijd als de vorige, en niet de tijd waar de klok al op staat
+    minuut = (Math.floor(Math.random() * (60 / staat.stap)) * staat.stap) % 60;
+    uur = is24() ? Math.floor(Math.random() * 24) : Math.floor(Math.random() * 12) + 1;
+    pogingen++;
+  } while (pogingen < 50 && staat.doel !== null && ((uur * 60 + minuut) % 720 === staat.doel % 720 ||
+           (uur * 60 + minuut) % 720 === staat.minuten % 720));
   staat.doel = uur * 60 + minuut;
-  $("opdrachtTekst").textContent = staat.oefen === "digitaal"
-    ? String(uur).padStart(2, "0") + ":" + String(minuut).padStart(2, "0")
-    : inWoorden(uur, minuut);
-  $("uitslag").textContent = "";
-  $("uitslag").className = "uitslag";
+  if (staat.oefen === "digitaal")
+    $("opdrachtTekst").innerHTML = `<span class="lcd" aria-label="${twee(uur)}:${twee(minuut)}"><span class="u">${twee(uur)}</span><span class="dp">:</span><span class="m">${twee(minuut)}</span></span>`;
+  else
+    $("opdrachtTekst").innerHTML = `<span class="tekstopdracht">${inWoorden(uur, minuut)}${is24() ? `<small>${dagdeelNaam(uur)}</small>` : ""}</span>`;
+  spel.pogingen = 0; spel.klaar = false;
+  $("uitslag").textContent = ""; $("uitslag").className = "uitslag";
+  $("hint").classList.add("uit");
+  $("controleerKnop").classList.remove("uit"); $("hintKnop").classList.remove("uit");
+  $("nieuweKnop").classList.add("uit");
   toon();
 }
-$("nieuweKnop").addEventListener("click", nieuweOpdracht);
+function hintTekst() {
+  const u = Math.floor(staat.doel / 60), m = staat.doel % 60;
+  const u12 = u % 12 || 12, volgend = (u12 % 12) + 1;
+  const groot = m === 0 ? "De grote wijzer staat recht omhoog, bij de 12."
+    : m === 30 ? "De grote wijzer staat recht omlaag, bij de 6."
+    : m % 5 === 0 ? `De grote wijzer staat bij de ${m / 5}.`
+    : `De grote wijzer staat ${m} streepjes na de 12.`;
+  const klein = m === 0 ? `De kleine wijzer wijst precies naar de ${u12}.`
+    : m === 30 ? `De kleine wijzer staat precies tussen de ${u12} en de ${volgend}.`
+    : `De kleine wijzer staat tussen de ${u12} en de ${volgend}, dichter bij de ${m < 30 ? u12 : volgend}.`;
+  const middag = is24() && u >= 12 ? ` Let op: ${twee(u)} uur is ${u12} uur 's middags of 's avonds.` : "";
+  return groot + " " + klein + middag;
+}
+$("hintKnop").addEventListener("click", () => { $("hint").textContent = "💡 " + hintTekst(); $("hint").classList.remove("uit"); });
+function feest() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const vak = $("opdrachtVak"), kleuren = ["#22c55e", "#f6b93b", "#4f46e5", "#0e9f9e", "#e45b5b", "#f29bb8"];
+  for (let i = 0; i < 28; i++) {
+    const c = document.createElement("i");
+    c.className = "confetti";
+    const hoek = Math.random() * Math.PI * 2, afstand = 90 + Math.random() * 130;
+    c.style.setProperty("--x", Math.cos(hoek) * afstand + "px");
+    c.style.setProperty("--y", Math.sin(hoek) * afstand * 0.8 - 30 + "px");
+    c.style.setProperty("--r", (Math.random() * 720 - 360) + "deg");
+    c.style.background = kleuren[i % kleuren.length];
+    c.style.animationDelay = Math.random() * 0.12 + "s";
+    vak.appendChild(c);
+    setTimeout(() => c.remove(), 1400);
+  }
+  const kv = document.querySelector(".klokvak");
+  kv.classList.add("gloed"); setTimeout(() => kv.classList.remove("gloed"), 1300);
+}
+function schud() {
+  const vak = $("opdrachtVak");
+  vak.classList.remove("schud"); void vak.offsetWidth; vak.classList.add("schud");
+}
+function klaarMetKlok(goed) {
+  spel.klaar = true;
+  if (goed) feest();
+  $("controleerKnop").classList.add("uit"); $("hintKnop").classList.add("uit");
+  $("nieuweKnop").textContent = spel.ronde >= RONDES ? "Bekijk je score →" : "Volgende klok →";
+  $("nieuweKnop").classList.remove("uit");
+  toon();
+}
 $("controleerKnop").addEventListener("click", () => {
-  if (staat.doel === null) return;
+  if (staat.doel === null || spel.klaar) return;
   const goed = staat.minuten % 720 === staat.doel % 720;
   const vak = $("uitslag");
-  vak.className = "uitslag " + (goed ? "goed" : "fout");
-  vak.textContent = goed ? "Goed zo! De klok staat precies goed." : "Nog niet. Kijk eerst naar de kleine wijzer: welk uur is het?";
+  if (spel.pogingen === 0) spel.uitslagen[spel.ronde - 1] = goed ? "goed" : "fout";
+  spel.pogingen++;
+  if (goed) {
+    vak.className = "uitslag goed";
+    vak.textContent = spel.pogingen === 1 ? "Goed zo! In één keer goed." : "Goed zo! Nu staat hij precies goed.";
+    klaarMetKlok(true);
+  } else if (spel.pogingen < 3) {
+    schud();
+    vak.className = "uitslag fout";
+    const nu = ((staat.minuten % 720) + 720) % 720, doel = staat.doel % 720;
+    const minGoed = nu % 60 === doel % 60, uurGoed = Math.floor(nu / 60) === Math.floor(doel / 60);
+    vak.textContent = minGoed ? "De grote wijzer staat goed! Kijk nog eens naar de kleine wijzer: welk uur is het?"
+      : uurGoed ? "De kleine wijzer staat goed! Kijk nog eens naar de grote wijzer: hoeveel minuten?"
+      : spel.pogingen === 1 ? "Nog niet. Begin bij de kleine wijzer: welk uur is het?"
+      : "Nog niet goed. Gebruik de hint-knop als je het lastig vindt.";
+  } else {
+    staat.loopt = false; staat.minuten = staat.doel; toon();
+    vak.className = "uitslag fout";
+    vak.textContent = "Zo staat de klok goed. Kijk goed waar de wijzers nu staan.";
+    klaarMetKlok(false);
+  }
+  toon();
 });
+$("nieuweKnop").addEventListener("click", () => {
+  if (spel.ronde >= RONDES) return toonEind();
+  spel.ronde++;
+  nieuweOpdracht();
+});
+function toonEind() {
+  spel.eind = true;
+  const n = spel.uitslagen.filter((x) => x === "goed").length;
+  const st = n >= 9 ? 3 : n >= 6 ? 2 : 1;
+  $("sterren").innerHTML = [1, 2, 3].map((i) => `<span class="${i <= st ? "" : "leeg"}">⭐</span>`).join("");
+  if (st === 3) setTimeout(feest, 400);
+  $("eindTekst").textContent = `${n} van de ${RONDES} klokken in één keer goed!`;
+  $("opdrachtLopend").classList.add("uit"); $("eind").classList.remove("uit");
+  toon();
+}
+$("opnieuwKnop").addEventListener("click", startSpel);
+const stopSpel = () => { staat.oefen = "uit"; staat.doel = null; spel.eind = false; toon(); };
+$("stopKnop").addEventListener("click", stopSpel);
+$("stopje").addEventListener("click", stopSpel);
+document.querySelectorAll("[data-start]").forEach((b) => b.addEventListener("click", () => {
+  staat.oefen = b.dataset.start;
+  startSpel();
+  document.querySelector(".vlak").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  toonUitlegEenKeer();
+}));
+
+/* ---------- zo werkt het (één keer) ---------- */
+function toonUitlegEenKeer() {
+  try { if (localStorage.getItem("blink-klok-uitleg")) return; localStorage.setItem("blink-klok-uitleg", "1"); } catch (e) {}
+  $("uitlegScherm").classList.remove("uit");
+  $("uitlegOke").focus();
+}
+$("uitlegOke").addEventListener("click", () => $("uitlegScherm").classList.add("uit"));
+$("uitlegScherm").addEventListener("click", (e) => { if (e.target.id === "uitlegScherm") $("uitlegScherm").classList.add("uit"); });
 
 /* ---------- digibord en volledig scherm ---------- */
 $("digibordKnop").addEventListener("click", () => {
