@@ -106,6 +106,21 @@ ICONEN = {
 "leesflitser": boek() + f'<path d="M50 2l-7 15h6l-4 13 11-17h-6l4-11z" fill="{Y}" stroke-width="2.2"/>',
 "leesflitser3": f'''<rect x="6" y="14" width="38" height="38" rx="7" fill="{W}"/><text x="25" y="41" {F} font-size="22" fill="{I}">aa</text>
 <path d="M50 6l-9 21h8l-5 19 14-24h-8l6-16z" fill="{Y}"/>''',
+"woordbouwer": f'''<rect x="4" y="30" width="17" height="19" rx="4" fill="{Y}"/><rect x="23.5" y="30" width="17" height="19" rx="4" fill="{G}"/>
+<rect x="43" y="30" width="17" height="19" rx="4" fill="{B}"/><text x="12.5" y="44.5" {F} font-size="14" fill="#2b2d5c">k</text>
+<text x="32" y="44.5" {F} font-size="14" fill="#2b2d5c">a</text><text x="51.5" y="44.5" {F} font-size="14" fill="#2b2d5c">t</text>
+<path d="M10 56h44" stroke="{L}" stroke-width="2.4"/><path d="M26 10c3-4 9-4 12 0 2 3 1 7-2 9h-8c-3-2-4-6-2-9z" fill="{O}"/><path d="M28 19v4h8v-4" fill="{W}"/>''',
+"dehet": f'''<path d="M4 12h28a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H16l-7 7v-7H4z" fill="{B}"/><text x="19" y="28" {F} font-size="14" fill="{W}">de</text>
+<path d="M60 26H32a4 4 0 0 0-4 4v14a4 4 0 0 0 4 4h16l7 7v-7h5z" fill="{O}"/><text x="44" y="42" {F} font-size="13" fill="{W}">het</text>''',
+"meervoud": f'''<circle cx="13" cy="34" r="8" fill="{R}"/><path d="M13 26c0-3 2-5 5-5" stroke-width="2"/>
+<path d="M25 34h8M30 30l4 4-4 4" stroke-width="2.4"/><circle cx="45" cy="25" r="7" fill="{R}"/><circle cx="54" cy="38" r="7" fill="{R}"/>
+<circle cx="42" cy="44" r="7" fill="{R}"/><path d="M45 18c0-2 1-4 3-4M54 31c0-2 1-4 3-4M42 37c0-2 1-4 3-4" stroke-width="1.8"/>''',
+"spellingdetective": f'''<rect x="4" y="10" width="40" height="34" rx="5" fill="{W}"/><path d="M10 20h18M10 28h12M10 36h22" stroke="{L}" stroke-width="2.2"/>
+<path d="M26 28c1.5-2 3-2 4.5 0s3 2 4.5 0 3-2 4.5 0" stroke="{R}" stroke-width="2.2"/>
+<circle cx="40" cy="38" r="11" fill="{B}" fill-opacity=".35"/><circle cx="40" cy="38" r="11"/><path d="M48 46l9 9" stroke-width="5"/>''',
+"werkwoorden": f'''<rect x="6" y="18" width="22" height="26" rx="5" fill="{P}"/><text x="17" y="37" {F} font-size="18" fill="{W}">d</text>
+<rect x="36" y="18" width="22" height="26" rx="5" fill="{G}"/><text x="47" y="37" {F} font-size="18" fill="{W}">t</text>
+<path d="M32 8l-5 12h6l-4 12 10-15h-6l4-9z" fill="{Y}"/><path d="M14 52h36" stroke="{L}" stroke-width="2.4"/>''',
 "klankenspel": f'''<path d="M8 12h48a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H26l-10 10V42H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z" fill="{W}"/>
 <g {F} font-size="13" fill="{P}"><text x="17" y="32">b</text><text x="32" y="32" fill="{O}">a</text><text x="47" y="32" fill="{G}">l</text></g>
 <path d="M23 28h2M38 28h2" stroke="{L}"/>''',

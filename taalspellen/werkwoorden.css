@@ -1,0 +1,8 @@
+  .wwzin{font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:clamp(2rem,4.8vw,3.8rem); line-height:1.35; max-width:1100px; margin-top:10px;}
+  .wwzin .gat{display:inline-block; min-width:3.2em; color:#b4bad0; border-bottom:6px dashed #cfd3e3; text-align:center; margin:0 .15em; line-height:1.1;}
+  .wwzin .gat.ingevuld{color:var(--goed); border-bottom-color:transparent; min-width:0;}
+  .inf{color:var(--accent); font-size:1.15em;}
+  .keuzes.ww .keuze{min-width:min(250px,28vw); font-size:clamp(28px,4vw,44px);}
+  body.digibord .wwzin .gat{color:#5d6799; border-bottom-color:#3a4170;} body.digibord .wwzin .gat.ingevuld{color:#4ade80; border-bottom-color:transparent;}
+  body.digibord .inf{color:#a5b4fc;}
+  @media (max-width:640px){ .keuzes.ww .keuze{flex:1 1 100%;} }
