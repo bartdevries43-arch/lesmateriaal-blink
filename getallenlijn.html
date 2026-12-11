@@ -312,9 +312,9 @@ const NS = "http://www.w3.org/2000/svg";
 let W = 1000, L = 70, R = 930;       // breedte van de tekening, linker- en rechterkant van de lijn
 const Y = 110;                        // hoogte van de lijn
 // op een smal scherm tekenen we op een kleiner vlak: dan worden getallen en streepjes groter
-function maatLijn(smal) {
+function maatLijn(smal, hoog) {
   W = smal ? 620 : 1000; L = smal ? 46 : 70; R = W - (smal ? 56 : 70);
-  $("lijn").setAttribute("viewBox", "0 0 " + W + " 228");
+  $("lijn").setAttribute("viewBox", "0 0 " + W + " " + hoog);
 }
 const BEWAAR = "blink-getallenlijn";
 const RONDES = 10;
@@ -481,7 +481,8 @@ const huidigeModus = () => spel.aan ? spel.soort : staat.modus;
 /* ---------- tekenen ---------- */
 function teken() {
   const svg = $("lijn"), k = KLEUR(), s = S(), m = huidigeModus();
-  maatLijn($("lijnvak").clientWidth < 600);
+  // zo hoog als nodig: sprongen hebben getallen onder de lijn, zoeken een haakje voor de afstand
+  maatLijn($("lijnvak").clientWidth < 600, m === "som" ? 228 : m === "zoek" ? 196 : 172);
   svg.innerHTML = "";
   tekenLijn(svg, s, labelStand(), k);
 
