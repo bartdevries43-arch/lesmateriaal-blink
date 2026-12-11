@@ -83,12 +83,12 @@
   .rondknop{font:inherit; font-size:15px; font-weight:800; color:var(--muted); background:#fff; border:1px solid var(--line-2); border-radius:999px; padding:9px 16px; cursor:pointer; min-width:120px;}
   .rondknop:hover{color:var(--ink);}
   #spelInhoud{flex:1; display:flex; flex-direction:column;}
-  .speelveld{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:18px 0 6px;}
+  .speelveld{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:min(18px,1.4vh) 0 4px;}
   .speelveld.in{animation:in .35s ease;}
   @keyframes in{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
   .speelveld.schud{animation:schud .4s;}
   @keyframes schud{20%{transform:translateX(-8px);} 40%{transform:translateX(7px);} 60%{transform:translateX(-4px);} 80%{transform:translateX(2px);}}
-  .onder{display:flex; flex-direction:column; align-items:center; gap:12px; padding-top:6px;}
+  .onder{display:flex; flex-direction:column; align-items:center; gap:min(12px,1.2vh); padding-top:4px;}
   .melding{font-weight:800; font-size:clamp(17px,2.2vw,24px); min-height:1.4em; text-align:center; max-width:900px; line-height:1.35;}
   .melding.goed{color:var(--goed);} .melding.fout{color:var(--fout);}
   .melding small{display:block; font-size:.75em; font-weight:700; color:#4b5570; margin-top:4px;}
@@ -102,7 +102,7 @@
   .plaatje{font-size:clamp(100px,17vh,190px); line-height:1.08; filter:drop-shadow(0 10px 16px rgba(31,41,90,.16)); user-select:none;}
   .plaatjes{display:flex; gap:.1em; justify-content:center; font-size:clamp(70px,12vh,130px); line-height:1.1; filter:drop-shadow(0 8px 12px rgba(31,41,90,.14)); user-select:none;}
   .woordgroot{font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:clamp(2.6rem,7vw,5.2rem); line-height:1.05; letter-spacing:.5px;}
-  .keuzes{display:flex; flex-wrap:wrap; gap:16px; justify-content:center; margin-top:22px; width:100%;}
+  .keuzes{display:flex; flex-wrap:wrap; gap:16px; justify-content:center; margin-top:clamp(12px,2.6vh,22px); width:100%;}
   .keuze{font:inherit; font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:clamp(26px,4.2vw,46px); min-width:min(210px,40vw); min-height:clamp(78px,11vh,120px);
     padding:10px 26px 6px; border-radius:24px; border:3px solid var(--line-2); background:#fff; color:var(--ink); cursor:pointer;
     box-shadow:0 7px 0 rgba(79,70,229,.2); transition:transform .1s ease, background .15s ease;}
@@ -488,12 +488,12 @@ const MEERVOUD = {
     ["kikker", "kikkers", "🐸", "kikkeren", "kikkerren"], ["lepel", "lepels", "🥄", "lepel's", "lepells"], ["sleutel", "sleutels", "🔑", "sleutel's", "sleutells"],
     ["varken", "varkens", "🐷", "varkenen", "varkennen"], ["tijger", "tijgers", "🐯", "tijgeren", "tijgerren"], ["vlinder", "vlinders", "🦋", "vlinderen", "vlinderren"],
     ["meisje", "meisjes", "👧", "meisjen", "meisjens"], ["bezem", "bezems", "🧹", "bezemen", "bezemmen"], ["deken", "dekens", "", "dekenen", "dekennen"],
-    ["wortel", "wortels", "🥕", "wortel's", "wortells"], ["emmer", "emmers", "🪣", "emmeren", "emmerren"],
+    ["wortel", "wortels", "🥕", "wortel's", "wortells"], ["emmer", "emmers", "", "emmeren", "emmerren"],
   ],
   twee: [
     ["bal", "ballen", "⚽", "balen", "bals"], ["kat", "katten", "🐱", "katen", "kats"], ["pen", "pennen", "🖊️", "penen", "pens"],
     ["pet", "petten", "🧢", "peten", "pets"], ["vis", "vissen", "🐟", "visen", "viszen"], ["kip", "kippen", "🐔", "kipen", "kips"],
-    ["bus", "bussen", "🚌", "busen", "buzen"], ["pan", "pannen", "🍳", "panen", "pans"], ["pop", "poppen", "🪆", "popen", "pops"],
+    ["bus", "bussen", "🚌", "busen", "buzen"], ["pan", "pannen", "🍳", "panen", "pans"], ["pop", "poppen", "", "popen", "pops"],
     ["mug", "muggen", "🦟", "mugen", "mugs"], ["bel", "bellen", "🔔", "belen", "bels"], ["sok", "sokken", "🧦", "soken", "soks"],
     ["slak", "slakken", "🐌", "slaken", "slaks"], ["ster", "sterren", "⭐", "steren", "sters"], ["bed", "bedden", "🛏️", "beden", "beds"],
     ["boom", "bomen", "🌳", "boomen", "bommen"], ["maan", "manen", "🌙", "maanen", "mannen"], ["boot", "boten", "⛵", "booten", "botten"],

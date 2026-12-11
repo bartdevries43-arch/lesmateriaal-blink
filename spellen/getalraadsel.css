@@ -1,0 +1,13 @@
+  .aanw{list-style:none; counter-reset:a; display:flex; flex-direction:column; gap:min(10px,1.2vh); max-width:820px; width:100%; margin:4px 0 4px; text-align:left;}
+  .aanw li{counter-increment:a; position:relative; background:#fff; border:3px solid #ece6d8; border-radius:20px; padding:min(12px,1.4vh) 18px min(10px,1.2vh) 66px;
+    font-family:"Baloo 2",system-ui,sans-serif; font-weight:700; font-size:clamp(20px,min(2.8vw,4.2vh),36px); line-height:1.2; box-shadow:0 5px 0 #e3dccd;}
+  .aanw li::before{content:counter(a); position:absolute; left:14px; top:50%; translate:0 -50%; width:38px; height:38px; border-radius:50%; background:var(--accent);
+    color:#fff; font-size:22px; display:flex; align-items:center; justify-content:center; line-height:1;}
+  .aanw li.klopt{border-color:#86efac; background:#f0fdf4;}
+  .aanw li.klopt::before{content:"✓"; background:#22c55e;}
+  .aanw li.botst{animation:botst .6s ease; border-color:#fdba74;}
+  @keyframes botst{0%,100%{transform:none;} 20%{transform:translateX(-8px);} 40%{transform:translateX(7px);} 60%{transform:translateX(-4px);}}
+  .keuzes.getallen .keuze{min-width:min(170px,22vw); font-size:clamp(36px,5vw,58px);}
+  body.digibord .aanw li{background:#1e2650; border-color:#3a4170; box-shadow:0 5px 0 #0b1029;}
+  body.digibord .aanw li.klopt{background:#14532d; border-color:#22c55e;}
+  @media (max-width:640px){ .aanw li{font-size:19px; padding:10px 12px 8px 52px;} .aanw li::before{width:30px; height:30px; font-size:17px; left:11px;} .keuzes.getallen .keuze{flex:1 1 40%;} }

@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krokodil · Lesmateriaal Blink</title>
+<meta name="description" content="Welke kant is meer? De krokodil hapt altijd naar het grootste. Vergelijken met plaatjes, getallen, sommen en kommagetallen. Een spel voor op het digibord.">
+<meta property="og:title" content="Krokodil · Lesmateriaal Blink">
+<meta property="og:description" content="Welke kant is meer? De krokodil hapt altijd naar het grootste. Vergelijken met plaatjes, getallen, sommen en kommagetallen. Een spel voor op het digibord.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0; padding:0; box-sizing:border-box;}
+  :root{
+    --ink:#1c2433; --muted:#6b7590; --accent:#4f46e5; --accent2:#0e9f9e; --roze:#db2777;
+    --line:rgba(79,70,229,.13); --line-2:rgba(79,70,229,.26);
+    --kaart:#fff; --schaduw:0 10px 30px rgba(31,41,90,.07); --radius:24px;
+    --goed:#16a34a; --fout:#c2410c; --veld:#fbf8f2;
+  }
+  body{font-family:-apple-system,system-ui,"Segoe UI",sans-serif; color:var(--ink); min-height:100vh;
+    background:
+      radial-gradient(circle at 6% 0%, rgba(14,159,158,.12), transparent 460px),
+      radial-gradient(circle at 96% 4%, rgba(79,70,229,.14), transparent 520px),
+      #f4f6fc;}
+  h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif; line-height:1.1;}
+  .app{max-width:1180px; margin:0 auto; padding:22px 18px 80px;}
+
+  .kop{position:relative; overflow:hidden; border-radius:26px; padding:20px 24px; color:#fff;
+    background:linear-gradient(125deg,#4f46e5,#3b5bdb 48%,#0e9f9e); box-shadow:0 18px 40px rgba(59,91,219,.24);
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;}
+  .kop::before{content:""; position:absolute; width:280px; height:280px; right:-80px; top:-120px; border-radius:50%; background:rgba(255,255,255,.08);}
+  .kop .logo{position:relative; width:58px; height:58px; border-radius:19px; display:flex; align-items:center; justify-content:center; flex:0 0 auto;
+    background:#fff; box-shadow:0 4px 0 rgba(30,27,110,.2), 0 10px 22px rgba(20,24,80,.18);}
+  .kop .logo svg{width:72%; height:72%; display:block;}
+  .kop .tekst{position:relative; min-width:0;}
+  .kop .eyebrow{font-size:11.5px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; opacity:.86;}
+  .kop h1{font-size:clamp(1.7rem,3.4vw,2.5rem); margin-top:2px;}
+  .kop .kopknoppen{position:relative; margin-left:auto; display:flex; gap:8px; flex-wrap:wrap;}
+  .kop .kopknoppen button, .kop .kopknoppen a{font:inherit; font-size:14.5px; font-weight:800; color:#fff; text-decoration:none;
+    background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.3); border-radius:14px; padding:10px 15px; cursor:pointer;}
+  .kop .kopknoppen button:hover, .kop .kopknoppen a:hover{background:rgba(255,255,255,.27);}
+
+  .kaart{background:var(--kaart); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--schaduw); padding:20px; margin-top:18px;}
+  .seg{display:inline-flex; padding:5px; gap:4px; background:#fff; border:1px solid var(--line-2); border-radius:17px; flex-wrap:wrap;}
+  .seg button{border:none; background:transparent; color:var(--ink); font:inherit; font-weight:800; font-size:15px; padding:10px 15px; border-radius:13px; cursor:pointer; line-height:1.15; text-align:center;}
+  .seg button small{display:block; font-size:11.5px; font-weight:700; opacity:.72; margin-top:2px;}
+  .seg button:hover{background:rgba(79,70,229,.07);}
+  .seg button.aan{background:var(--accent); color:#fff;}
+  .knop{font:inherit; font-size:15px; font-weight:800; color:var(--ink); background:#fff; border:1px solid var(--line-2);
+    border-radius:15px; padding:11px 16px; cursor:pointer; transition:transform .1s ease;}
+  .knop:hover{transform:translateY(-2px); box-shadow:var(--schaduw);}
+  .knop.primair{background:linear-gradient(120deg,var(--accent),#3b5bdb); color:#fff; border-color:transparent; box-shadow:0 4px 0 #3730a3;}
+
+  /* startkaart */
+  .startkaart{display:grid; grid-template-columns:auto 1fr; gap:10px 26px; align-items:center; padding:28px;}
+  .startkaart .groot-ic{width:150px; height:150px; border-radius:36px; background:linear-gradient(160deg,#fff,#eef1fb); display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--line); box-shadow:0 6px 0 rgba(79,70,229,.12); grid-row:span 2;}
+  .startkaart .groot-ic svg{width:78%; height:78%;}
+  .startkaart h2{font-size:clamp(1.7rem,3.4vw,2.4rem);}
+  .startkaart .intro{font-size:17px; color:#3b4560; margin-top:4px; max-width:620px; line-height:1.45;}
+  .startkaart .kiezen{grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px; margin-top:12px;
+    padding-top:18px; border-top:1px dashed var(--line-2);}
+  .startkaart .kiezen h3{font-size:13px; font-family:inherit; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.8px; margin-bottom:7px;}
+  .startkaart .niveauUitleg{font-size:14px; color:var(--muted); margin-top:8px; max-width:560px;}
+  .knop.start{font-family:"Baloo 2",system-ui,sans-serif; font-size:clamp(22px,3vw,28px); padding:14px 34px 11px; border-radius:20px; color:#fff;
+    background:linear-gradient(120deg,#0e9f9e,#0f8f8e); border-color:transparent; box-shadow:0 6px 0 #0a6e6d;}
+  .knop.start:hover{box-shadow:0 8px 0 #0a6e6d, var(--schaduw);}
+  .knop.start:active{transform:translateY(3px); box-shadow:0 3px 0 #0a6e6d;}
+
+  /* spelkaart: in spelstand vult hij het scherm */
+  .spelkaart{position:relative; overflow:hidden; padding:22px 24px 22px; background:var(--veld);}
+  body.spelt .kop, body.spelt .startkaart, body.spelt details.uitleg, body.spelt .voet{display:none;}
+  body.spelt .app{max-width:1280px; padding-top:14px; padding-bottom:14px;}
+  body.spelt .spelkaart{margin-top:0; min-height:calc(100vh - 28px); display:flex; flex-direction:column;}
+  .spelbalk{display:flex; align-items:center; justify-content:space-between; gap:10px; position:relative;}
+  .spelbalk .midden{display:flex; flex-direction:column; align-items:center; gap:7px;}
+  .spelbalk .ronde{font-weight:800; font-size:14px; letter-spacing:.6px; text-transform:uppercase; color:var(--accent2);}
+  .puntjes{display:flex; gap:7px;}
+  .puntjes i{width:15px; height:15px; border-radius:50%; background:#e3e0d8; display:block;}
+  .puntjes i.nu{background:#fff; box-shadow:0 0 0 3px var(--accent2);}
+  .puntjes i.goed{background:#22c55e;} .puntjes i.fout{background:#f59e0b;}
+  .rondknop{font:inherit; font-size:15px; font-weight:800; color:var(--muted); background:#fff; border:1px solid var(--line-2); border-radius:999px; padding:9px 16px; cursor:pointer; min-width:120px;}
+  .rondknop:hover{color:var(--ink);}
+  #spelInhoud{flex:1; display:flex; flex-direction:column;}
+  .speelveld{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:min(18px,1.4vh) 0 4px;}
+  .speelveld.in{animation:in .35s ease;}
+  @keyframes in{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+  .speelveld.schud{animation:schud .4s;}
+  @keyframes schud{20%{transform:translateX(-8px);} 40%{transform:translateX(7px);} 60%{transform:translateX(-4px);} 80%{transform:translateX(2px);}}
+  .onder{display:flex; flex-direction:column; align-items:center; gap:min(12px,1.2vh); padding-top:4px;}
+  .melding{font-weight:800; font-size:clamp(17px,2.2vw,24px); min-height:1.4em; text-align:center; max-width:900px; line-height:1.35;}
+  .melding.goed{color:var(--goed);} .melding.fout{color:var(--fout);}
+  .melding small{display:block; font-size:.75em; font-weight:700; color:#4b5570; margin-top:4px;}
+  .knop.volgende{font-family:"Baloo 2",system-ui,sans-serif; font-size:clamp(22px,2.8vw,30px); padding:12px 40px 9px; border-radius:20px; color:#fff;
+    background:linear-gradient(120deg,var(--accent),#3b5bdb); border-color:transparent; box-shadow:0 6px 0 #3730a3;}
+  .knop.volgende.onzichtbaar{visibility:hidden;}
+
+  /* bouwstenen voor de spellen */
+  .vraagtekst{font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:clamp(1.5rem,3.4vw,2.6rem); line-height:1.15; margin-bottom:10px;}
+  .vraagtekst.klein{font-size:clamp(1.2rem,2.4vw,1.8rem); color:#3b4560;}
+  .plaatje{font-size:clamp(100px,17vh,190px); line-height:1.08; filter:drop-shadow(0 10px 16px rgba(31,41,90,.16)); user-select:none;}
+  .plaatjes{display:flex; gap:.1em; justify-content:center; font-size:clamp(70px,12vh,130px); line-height:1.1; filter:drop-shadow(0 8px 12px rgba(31,41,90,.14)); user-select:none;}
+  .woordgroot{font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:clamp(2.6rem,7vw,5.2rem); line-height:1.05; letter-spacing:.5px;}
+  .keuzes{display:flex; flex-wrap:wrap; gap:16px; justify-content:center; margin-top:clamp(12px,2.6vh,22px); width:100%;}
+  .keuze{font:inherit; font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:clamp(26px,4.2vw,46px); min-width:min(210px,40vw); min-height:clamp(78px,11vh,120px);
+    padding:10px 26px 6px; border-radius:24px; border:3px solid var(--line-2); background:#fff; color:var(--ink); cursor:pointer;
+    box-shadow:0 7px 0 rgba(79,70,229,.2); transition:transform .1s ease, background .15s ease;}
+  .keuze:hover{transform:translateY(-3px); border-color:var(--accent);}
+  .keuze:active{transform:translateY(4px); box-shadow:0 2px 0 rgba(79,70,229,.2);}
+  .keuze.weg{opacity:.35; text-decoration:line-through; pointer-events:none; box-shadow:none;}
+  .keuze.juist{background:#22c55e; border-color:#16a34a; color:#fff; box-shadow:0 7px 0 #15803d; animation:plop .4s cubic-bezier(.3,1.6,.5,1);}
+  .keuze.rest{opacity:.5; pointer-events:none;}
+  .keuzes.twee .keuze{min-width:min(280px,40vw); font-size:clamp(34px,6vw,64px);}
+  .spreek{font-size:clamp(26px,3vw,36px); background:#fff; border:2px solid var(--line-2); border-radius:50%; width:1.9em; height:1.9em; cursor:pointer; display:none; vertical-align:middle; box-shadow:0 4px 0 rgba(79,70,229,.16);}
+  body.metstem .spreek{display:inline-flex; align-items:center; justify-content:center;}
+  .tip{display:inline-block; margin-top:6px; background:#fff7e0; border:1px solid #f4d98b; color:#6b4b00; border-radius:14px; padding:6px 14px; font-weight:700; font-size:.8em;}
+  @keyframes plop{0%{transform:scale(.8);} 100%{transform:scale(1);}}
+
+  .eind{text-align:center; margin:auto 0; padding:26px 10px 14px;}
+  .eind .sterren{font-size:clamp(56px,9vw,90px); letter-spacing:8px;}
+  .eind .sterren span{display:inline-block; animation:ster .5s cubic-bezier(.3,1.6,.5,1) both;}
+  .eind .sterren span:nth-child(2){animation-delay:.18s;} .eind .sterren span:nth-child(3){animation-delay:.36s;}
+  .eind .sterren span.leeg{filter:grayscale(1); opacity:.3;}
+  .eind h2{font-size:clamp(1.6rem,3.6vw,2.6rem); margin:10px 0 18px;}
+  .eind .knoppen{display:flex; gap:12px; justify-content:center; flex-wrap:wrap;}
+  .eind .knoppen .knop{font-size:19px; padding:13px 24px;}
+  @keyframes ster{0%{transform:scale(0) rotate(-30deg);} 100%{transform:scale(1) rotate(0);}}
+  .confetti{position:absolute; left:50%; top:42%; width:11px; height:15px; border-radius:3px; pointer-events:none; z-index:5;
+    animation:knal 1.1s cubic-bezier(.2,.7,.3,1) forwards;}
+  @keyframes knal{0%{transform:translate(-50%,-50%) rotate(0); opacity:1;}
+    100%{transform:translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r)); opacity:0;}}
+  .uitlegScherm{position:fixed; inset:0; background:rgba(28,36,51,.45); display:flex; align-items:center; justify-content:center; z-index:50; padding:20px;}
+  .uitlegScherm .doos{background:#fff; color:#1c2433; border-radius:28px; padding:28px 30px 24px; max-width:480px; text-align:center; box-shadow:0 30px 60px rgba(0,0,0,.25);}
+  .uitlegScherm h3{font-size:30px; color:var(--accent); margin:6px 0 8px;}
+  .uitlegScherm p{font-size:18px; line-height:1.5; color:#3b4560; margin-bottom:18px;}
+  .uitlegScherm .ic{width:76px; height:76px; margin:0 auto;}
+  .uitlegScherm .knop{font-size:20px; padding:12px 40px;}
+  .uit{display:none !important;}
+
+  details.uitleg{margin-top:18px;}
+  details.uitleg summary{cursor:pointer; font-weight:800; font-size:16px; color:var(--accent); padding:12px 0;}
+  details.uitleg h3{font-size:17px; margin:14px 0 4px;}
+  details.uitleg p, details.uitleg li{font-size:15px; line-height:1.55; color:#39435a;}
+  details.uitleg ul{margin:6px 0 0 20px;}
+  .bron{font-size:13.5px; line-height:1.5; color:#4b5563; padding-left:22px; text-indent:-22px; margin-top:6px;}
+  .bron a{color:var(--accent); word-break:break-word;}
+  .voet{text-align:center; color:var(--muted); font-size:13.5px; margin-top:28px;}
+  .voet a{color:var(--accent); font-weight:700; text-decoration:none;}
+  a:focus-visible, button:focus-visible, summary:focus-visible{outline:3px solid rgba(79,70,229,.45); outline-offset:3px;}
+
+  @media (max-width:640px){
+    .startkaart{grid-template-columns:1fr; text-align:center; padding:22px 16px;}
+    .startkaart .groot-ic{grid-row:auto; margin:0 auto; width:110px; height:110px;}
+    .startkaart .kiezen{justify-content:center;} .seg{justify-content:center;}
+    .knop.start{width:100%;}
+    .kaart{padding:18px 14px;} .spelkaart{padding:16px 12px;}
+    .rondknop{min-width:0; padding:8px 12px; font-size:13px; white-space:nowrap;}
+    #spelSchermKnop{display:none;} .spelbalk{justify-content:flex-start; gap:12px;} .spelbalk .midden{flex:1;}
+    .puntjes{gap:4px;} .puntjes i{width:11px; height:11px;}
+    .keuzes{gap:10px;} .keuze{min-width:0; flex:1 1 40%; padding:10px 8px 6px;}
+  }
+
+  body.digibord{background:#0f1430; --ink:#eef1ff; --veld:#161c3d;}
+  body.digibord .kaart{background:#161c3d; border-color:rgba(255,255,255,.1); color:#eef1ff;}
+  body.digibord .knop, body.digibord .seg, body.digibord .keuze, body.digibord .rondknop, body.digibord .spreek{background:#1e2650; color:#eef1ff; border-color:rgba(255,255,255,.22);}
+  body.digibord .seg button{color:#eef1ff;} body.digibord .seg button.aan{background:#6366f1; color:#fff;}
+  body.digibord .knop.primair, body.digibord .knop.volgende{background:linear-gradient(120deg,#6366f1,#4f46e5); color:#fff; border-color:transparent;}
+  body.digibord .knop.start{background:linear-gradient(120deg,#0e9f9e,#0f8f8e); color:#fff; border-color:transparent;}
+  body.digibord .keuze.juist{background:#16a34a; border-color:#22c55e; color:#fff;}
+  body.digibord .startkaart .groot-ic{background:#fff;}
+  body.digibord .startkaart .intro, body.digibord .uitlegScherm p{color:#c7cdea;}
+  body.digibord .uitlegScherm p{color:#3b4560;}
+  body.digibord .melding.goed{color:#4ade80;} body.digibord .melding.fout{color:#fbbf24;} body.digibord .melding small{color:#c7cdea;}
+  body.digibord .vraagtekst.klein{color:#c7cdea;}
+  body.digibord .tip{background:#3a3214; border-color:#7a6420; color:#fde68a;}
+  body.digibord .puntjes i{background:#2b3466;} body.digibord .puntjes i.goed{background:#22c55e;}
+  body.digibord .puntjes i.fout{background:#f59e0b;} body.digibord .puntjes i.nu{background:#1e2650;}
+  body.digibord .rondknop, body.digibord .startkaart .niveauUitleg, body.digibord .startkaart .kiezen h3, body.digibord .voet{color:#a9b2d6;}
+  body.digibord details.uitleg p, body.digibord details.uitleg li{color:#dbe2ff;}
+  body.digibord details.uitleg summary, body.digibord .voet a, body.digibord .bron a{color:#a5b4fc;}
+  body.digibord .bron{color:#c7cdea;}
+
+  @media (prefers-reduced-motion:reduce){
+    .speelveld.in, .speelveld.schud, .confetti, .eind .sterren span, .keuze.juist, .tegel.schud{animation:none !important;} .confetti{display:none;} .keuze:hover, .knop:hover{transform:none;}
+  }
+  @media print{ .kop .kopknoppen, .startkaart .kiezen, .spelkaart, .uitlegScherm{display:none !important;} details.uitleg{display:block;} }
+  .krokrij{display:flex; align-items:center; justify-content:center; gap:clamp(12px,3vw,40px); width:100%; margin-top:10px;}
+  .kant{flex:1 1 0; max-width:420px; min-height:clamp(150px,26vh,260px); border-radius:28px; border:4px solid var(--line-2); background:#fff; cursor:pointer;
+    font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:clamp(40px,6.4vw,84px); color:var(--ink); padding:14px; line-height:1.05;
+    box-shadow:0 9px 0 rgba(79,70,229,.18); transition:transform .1s ease;}
+  .kant:hover{transform:translateY(-3px); border-color:var(--accent);}
+  .kant:active{transform:translateY(5px); box-shadow:0 3px 0 rgba(79,70,229,.18);}
+  .kant.weg{opacity:.35; pointer-events:none; box-shadow:none;}
+  .kant.juist{border-color:#22c55e; background:#dcfce7; box-shadow:0 9px 0 #86efac;}
+  .groepje{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 6px; max-width:300px; margin:0 auto; font-size:clamp(30px,6.5vh,64px); line-height:1.1;}
+  .bek{display:flex; flex-direction:column; align-items:center; min-width:clamp(80px,10vw,140px);}
+  .kroko{width:clamp(70px,10vw,130px); height:auto; opacity:0; transform:scale(.3); transition:transform .35s cubic-bezier(.3,1.6,.5,1), opacity .2s ease;}
+  .bek.hap .kroko{opacity:1; transform:scale(1);} .bek.hap.links .kroko{transform:scaleX(-1);} .bek.hap.gelijk .kroko{opacity:.35;}
+  .teken{font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:clamp(70px,12vw,150px); line-height:1; color:#c9cede;}
+  .bek.hap .teken{color:#16a34a; animation:hap .5s cubic-bezier(.3,1.6,.5,1);}
+  @keyframes hap{0%{transform:scale(.4);} 60%{transform:scale(1.25);} 100%{transform:scale(1);}}
+  .gelijkknop{margin-top:22px; font-size:clamp(20px,2.6vw,28px); padding:12px 30px; border-radius:18px;}
+  .gelijkknop.weg{opacity:.35; text-decoration:line-through; pointer-events:none;}
+  .gelijkknop.juist{background:#22c55e; color:#fff; border-color:#16a34a;}
+  body.digibord .kant{background:#1e2650; color:#eef1ff; border-color:rgba(255,255,255,.22);}
+  body.digibord .kant.juist{background:#14532d; border-color:#22c55e;}
+  body.digibord .teken{color:#3a4170;} body.digibord .bek.hap .teken{color:#4ade80;}
+  @media (max-width:640px){ .krokrij{gap:6px;} .kant{min-height:120px; font-size:30px; padding:8px; border-radius:20px;} .bek{min-width:50px;} .teken{font-size:56px;} .groepje{font-size:22px;} }
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="kop">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=5#krokodil"/></svg></span>
+    <div class="tekst">
+      <div class="eyebrow">Lesmateriaal Blink · rekenen · groep 1-2 tot en met 8</div>
+      <h1>Krokodil</h1>
+    </div>
+    <div class="kopknoppen">
+      <button id="digibordKnop" type="button">🌙 Digibord</button>
+      <button id="schermKnop" type="button">⛶ Volledig scherm</button>
+      <a href="index.html">← Lesmateriaal</a>
+    </div>
+  </header>
+
+  <section class="kaart startkaart" aria-label="Start">
+    <div class="groot-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=5#krokodil"/></svg></div>
+    <div><h2>Krokodil</h2><p class="intro">De krokodil heeft honger en hapt altijd naar het grootste! Welke kant is meer?</p></div>
+    <div class="kiezen">
+      <div><h3>Niveau</h3><div class="seg" id="niveauSeg"></div><p class="niveauUitleg" id="niveauUitleg"></p></div>
+      <button class="knop start" id="startKnop" type="button">▶ Start</button>
+    </div>
+  </section>
+
+  <section class="kaart spelkaart uit" id="spelkaart" aria-label="Krokodil">
+    <div class="spelbalk">
+      <button class="rondknop" id="stopje" type="button">✕ Stoppen</button>
+      <div class="midden"><span class="ronde" id="rondeTekst">Vraag 1 van 10</span><div class="puntjes" id="puntjes" aria-hidden="true"></div></div>
+      <button class="rondknop" id="spelSchermKnop" type="button">⛶ Groot</button>
+    </div>
+    <div class="eind uit" id="eind">
+      <div class="sterren" id="sterren"></div>
+      <h2 id="eindTekst"></h2>
+      <div class="knoppen"><button class="knop primair" id="opnieuwKnop" type="button">Nog een keer</button>
+      <button class="knop" id="stopKnop" type="button">Klaar</button></div>
+    </div>
+    <div id="spelInhoud">
+      <div class="speelveld" id="speelveld" aria-live="polite"></div>
+      <div class="onder">
+        <div class="melding" id="melding" aria-live="polite"></div>
+        <button class="knop volgende onzichtbaar" id="volgendeKnop" type="button">Volgende →</button>
+      </div>
+    </div>
+  </section>
+
+  <details class="uitleg">
+    <summary>Over dit spel (voor de leerkracht)</summary>
+    <p>Getallen vergelijken gaat over getalbegrip: weten wat een getal waard is. De krokodil die naar het grootste hapt is een bekend ezelsbruggetje voor de tekens &gt; en &lt;. Kinderen tikken op de kant die meer is, of op "Even veel". Daarna verschijnt het goede teken tussen de twee.</p>
+    <h3>De niveaus</h3>
+    <ul>
+      <li><b>Plaatjes</b> (groep 1-2): twee groepjes tot 10. Soms zijn het er even veel.</li>
+      <li><b>Tot 20</b> (groep 3): getallen die dicht bij elkaar liggen, en soms 12 tegen 21.</li>
+      <li><b>Tot 100</b> (groep 4): vaak de omdraaiers (47 en 74) en getallen die 1 of 10 verschillen.</li>
+      <li><b>Sommen</b> (groep 4-5): eerst uitrekenen. Sommen uit het rekenmuurtje: over het tiental tot 20, en tot 100 met tientallen en eenheden.</li>
+      <li><b>Grote getallen</b> (groep 6-7): tot 100.000, bijna gelijk (45.099 of 45.909), en de valkuil 9.999 tegen 10.500.</li>
+      <li><b>Kommagetallen</b> (groep 7-8): de bekende misvatting "langer is meer" (0,5 tegen 0,47) en 2,3 tegen 2,30.</li>
+    </ul>
+    <h3>Zo gebruik je het</h3>
+    <ul>
+      <li>Zet het spel op het digibord en klik op <b>Start</b>. Het spel vult dan het hele scherm.</li>
+      <li>Laat de klas eerst met een duim omhoog (links) of omlaag (rechts) kiezen, en laat dan één kind tikken.</li>
+      <li>Na 10 rondes krijgt de klas sterren. Groen is in één keer goed.</li>
+    </ul>
+    <p>Het spel bewaart niets over de kinderen. Er is geen account nodig.</p>
+  </details>
+
+  <footer class="voet">Krokodil · onderdeel van <a href="index.html">Lesmateriaal Blink</a> · hap naar het grootste</footer>
+</div>
+
+<div class="uitlegScherm uit" id="uitlegScherm" role="dialog" aria-modal="true" aria-labelledby="uitlegKop">
+  <div class="doos"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=5#krokodil"/></svg><h3 id="uitlegKop">Zo speel je het</h3>
+  <p>Kijk naar de twee kanten. <b>Tik op de kant die meer is.</b><br><br>Zijn ze precies even veel? Tik dan op <b>= Even veel</b>.</p>
+  <button class="knop primair" id="uitlegOke" type="button">Oké!</button></div>
+</div>
+<script>
+/* Gezamenlijke basis voor de taalspellen: 10 vragen, puntjes, sterren, spelstand voor het digibord. */
+const $ = (id) => document.getElementById(id);
+const RONDES = 10;
+const hussel = (l) => { const u = [...l]; for (let i = u.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [u[i], u[j]] = [u[j], u[i]]; } return u; };
+const kies = (l) => l[Math.floor(Math.random() * l.length)];
+const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+const E = {
+  cfg: null, niveau: null, digibord: false, groot: false,
+  spel: { aan: false, uitslagen: [], mis: false, eind: false, klaar: false },
+  vraag: null, recent: [], stem: null,
+
+  init(cfg) {
+    this.cfg = cfg;
+    let st = {};
+    try { st = JSON.parse(localStorage.getItem("blink-" + cfg.id) || "{}"); } catch (e) {}
+    this.digibord = !!st.digibord;
+    if (st.niveau in cfg.niveaus) this.niveau = st.niveau;
+    else {
+      let g = ""; try { g = JSON.parse(localStorage.getItem("blink-groep") || '""'); } catch (e) {}
+      this.niveau = (cfg.groepNaarNiveau || {})[g] || cfg.standaard;
+    }
+    $("niveauSeg").innerHTML = Object.entries(cfg.niveaus).map(([k, n]) =>
+      '<button type="button" data-niveau="' + k + '">' + n.naam + "<small>" + n.klein + "</small></button>").join("");
+    $("niveauSeg").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-niveau]"); if (!b) return;
+      this.niveau = b.dataset.niveau; this.recent = []; this.bewaar(); this.zetNiveau();
+    });
+    this.zetNiveau();
+    if (this.digibord) document.body.classList.add("digibord");
+    this.zetDigibordKnop();
+    $("digibordKnop").addEventListener("click", () => { this.digibord = !this.digibord; document.body.classList.toggle("digibord", this.digibord); this.zetDigibordKnop(); this.bewaar(); });
+    $("schermKnop").addEventListener("click", () => this.volledig());
+    $("startKnop").addEventListener("click", () => this.start());
+    $("stopje").addEventListener("click", () => this.stop());
+    $("stopKnop").addEventListener("click", () => this.stop());
+    $("opnieuwKnop").addEventListener("click", () => this.start());
+    $("volgendeKnop").addEventListener("click", () => this.volgende());
+    $("spelSchermKnop").addEventListener("click", () => this.volledig());
+    $("uitlegOke").addEventListener("click", () => this.sluitUitleg());
+    $("uitlegScherm").addEventListener("click", (e) => { if (e.target.id === "uitlegScherm") this.sluitUitleg(); });
+    $("speelveld").addEventListener("click", (e) => { const s = e.target.closest("[data-spreek]"); if (s) this.spreek(s.dataset.spreek); });
+    document.addEventListener("keydown", (e) => {
+      if (!$("uitlegScherm").classList.contains("uit") && (e.key === "Enter" || e.key === "Escape")) { e.preventDefault(); this.sluitUitleg(); return; }
+      if (e.key === "Escape" && this.spel.aan) { this.stop(); return; }
+      if ((e.key === "Enter" || e.code === "Space") && this.spel.aan && this.spel.klaar && !e.target.closest("input")) { e.preventDefault(); this.volgende(); }
+    });
+    // Nederlandse voorleesstem, als de computer er een heeft
+    const zoekStem = () => {
+      try { const v = speechSynthesis.getVoices().filter((s) => /^nl/i.test(s.lang)); this.stem = v.find((s) => /nl-NL/i.test(s.lang)) || v[0] || null; } catch (e) { this.stem = null; }
+      document.body.classList.toggle("metstem", !!this.stem);
+    };
+    if ("speechSynthesis" in window) { zoekStem(); speechSynthesis.onvoiceschanged = zoekStem; }
+  },
+  bewaar() { try { localStorage.setItem("blink-" + this.cfg.id, JSON.stringify({ niveau: this.niveau, digibord: this.digibord })); } catch (e) {} },
+  zetNiveau() {
+    document.querySelectorAll("#niveauSeg button").forEach((b) => b.classList.toggle("aan", b.dataset.niveau === this.niveau));
+    $("niveauUitleg").textContent = this.cfg.niveaus[this.niveau].tekst;
+  },
+  zetDigibordKnop() { $("digibordKnop").textContent = this.digibord ? "☀️ Gewoon" : "🌙 Digibord"; },
+  volledig() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); },
+  spreek(t) {
+    if (!this.stem) return;
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.voice = this.stem; u.lang = this.stem.lang; u.rate = .85; speechSynthesis.speak(u); } catch (e) {}
+  },
+  spreekKnop(t) { return '<button class="spreek" type="button" data-spreek="' + esc(t) + '" aria-label="Lees voor">🔊</button>'; },
+
+  start() {
+    this.spel = { aan: true, uitslagen: [], mis: false, eind: false, klaar: false };
+    document.body.classList.add("spelt");
+    $("spelkaart").classList.remove("uit");
+    window.scrollTo(0, 0);
+    this.nieuweVraag();
+    this.toonUitlegEenKeer();
+  },
+  stop() {
+    this.spel.aan = false;
+    document.body.classList.remove("spelt");
+    $("spelkaart").classList.add("uit");
+    $("uitlegScherm").classList.add("uit");
+  },
+  nieuweVraag() {
+    let v;
+    for (let p = 0; p < 40; p++) { v = this.cfg.vraag(this.niveau); if (!this.recent.includes(v.id)) break; }
+    this.recent.push(v.id); if (this.recent.length > (this.cfg.onthoud || 15)) this.recent.shift();
+    this.vraag = v; this.spel.mis = false; this.spel.klaar = false;
+    this.melding("", "");
+    const veld = $("speelveld");
+    veld.innerHTML = ""; veld.classList.remove("in"); void veld.offsetWidth; veld.classList.add("in");
+    this.cfg.teken(v, veld);
+    this.toonSpel();
+  },
+  goed(tekst) {
+    if (this.spel.klaar) return;
+    this.spel.klaar = true;
+    this.spel.uitslagen.push(this.spel.mis ? "fout" : "goed");
+    this.melding(tekst || (this.spel.mis ? "Goed zo, nu heb je hem!" : kies(["Goed zo!", "Super!", "Knap gedaan!", "Helemaal goed!", "Top!"])), "goed");
+    this.piep(true); if (!this.spel.mis) this.feest();
+    this.toonSpel();
+    setTimeout(() => $("volgendeKnop").focus({ preventScroll: true }), 50);
+  },
+  fout(tekst) {
+    if (this.spel.klaar) return;
+    this.spel.mis = true;
+    this.melding(tekst || "Nog niet. Probeer het nog eens!", "fout");
+    this.piep(false); this.schud();
+    this.toonSpel();
+  },
+  volgende() {
+    if (!this.spel.aan || !this.spel.klaar) return;
+    if (this.spel.uitslagen.length >= RONDES) this.toonEind(); else this.nieuweVraag();
+  },
+  melding(t, soort) { $("melding").className = "melding " + soort; $("melding").innerHTML = t; },
+  toonSpel() {
+    const s = this.spel;
+    $("eind").classList.toggle("uit", !s.eind);
+    $("spelInhoud").classList.toggle("uit", s.eind);
+    const nr = Math.min(s.uitslagen.length + (s.klaar ? 0 : 1), RONDES);
+    $("rondeTekst").textContent = s.eind ? "Klaar!" : "Vraag " + nr + " van " + RONDES;
+    let p = "";
+    for (let i = 0; i < RONDES; i++) p += '<i class="' + (s.uitslagen[i] || (!s.eind && i === s.uitslagen.length ? "nu" : "")) + '"></i>';
+    $("puntjes").innerHTML = p;
+    $("volgendeKnop").classList.toggle("onzichtbaar", !s.klaar);
+    $("volgendeKnop").textContent = s.uitslagen.length >= RONDES ? "⭐ Bekijk je sterren" : "Volgende →";
+  },
+  toonEind() {
+    this.spel.eind = true;
+    const n = this.spel.uitslagen.filter((u) => u === "goed").length;
+    const sterren = n >= 9 ? 3 : n >= 6 ? 2 : 1;
+    $("sterren").innerHTML = [1, 2, 3].map((i) => '<span class="' + (i <= sterren ? "" : "leeg") + '">⭐</span>').join("");
+    $("eindTekst").textContent = n === RONDES ? "Wauw! Alle 10 in één keer goed!"
+      : n >= 9 ? n + " van de 10 in één keer goed. Topper!"
+      : n >= 6 ? n + " van de 10 in één keer goed. Goed bezig!"
+      : n + " van de 10 in één keer goed. Oefen nog een rondje!";
+    this.toonSpel();
+    if (sterren === 3) setTimeout(() => this.feest(), 250);
+    this.piep(true);
+  },
+  toonUitlegEenKeer() {
+    const sleutel = "blink-" + this.cfg.id + "-uitleg";
+    try { if (localStorage.getItem(sleutel)) return; localStorage.setItem(sleutel, "1"); } catch (e) {}
+    $("uitlegScherm").classList.remove("uit"); $("uitlegOke").focus();
+  },
+  sluitUitleg() { $("uitlegScherm").classList.add("uit"); },
+  feest() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const vak = $("spelkaart"), kleuren = ["#22c55e", "#f6b93b", "#4f46e5", "#0e9f9e", "#e45b5b", "#f29bb8"];
+    for (let i = 0; i < 30; i++) {
+      const c = document.createElement("i");
+      c.className = "confetti";
+      const hoek = Math.random() * Math.PI * 2, afstand = 110 + Math.random() * 180;
+      c.style.setProperty("--x", Math.cos(hoek) * afstand + "px");
+      c.style.setProperty("--y", Math.sin(hoek) * afstand * .8 - 30 + "px");
+      c.style.setProperty("--r", (Math.random() * 720 - 360) + "deg");
+      c.style.background = kleuren[i % kleuren.length];
+      c.style.animationDelay = Math.random() * .12 + "s";
+      vak.appendChild(c);
+      setTimeout(() => c.remove(), 1400);
+    }
+  },
+  schud(el) { const v = el || $("speelveld"); v.classList.remove("schud"); void v.offsetWidth; v.classList.add("schud"); },
+  piep(hoog) {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = "sine"; osc.frequency.value = hoog ? 700 : 250;
+      gain.gain.setValueAtTime(0, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(.1, ctx.currentTime + .015);
+      gain.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + (hoog ? .18 : .26));
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + .3);
+      setTimeout(() => ctx.close(), 700);
+    } catch (e) {}
+  },
+};
+
+/* Veelgebruikt: keuzeknoppen. opties = [{tekst, goed, uitleg?}] */
+function keuzeKnoppen(opties, opGoed, opFout, klasse) {
+  const div = document.createElement("div");
+  div.className = "keuzes " + (klasse || "");
+  opties.forEach((o) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "keuze"; b.innerHTML = o.html || esc(o.tekst);
+    b.addEventListener("click", () => {
+      if (E.spel.klaar) return;
+      if (o.goed) { b.classList.add("juist"); div.querySelectorAll(".keuze").forEach((x) => { if (x !== b) x.classList.add("rest"); }); opGoed(o); }
+      else { b.classList.add("weg"); opFout(o); }
+    });
+    div.appendChild(b);
+  });
+  return div;
+}
+/* Krokodil: welke kant is meer? De krokodil hapt altijd naar het grootste. */
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const fmtG = (n) => (Math.abs(n) >= 10000 ? n.toLocaleString("nl-NL") : String(n));
+const fmtK = (n, d) => n.toFixed(d).replace(".", ",");
+const STIPDING = ["🍎", "🐟", "⭐", "🍓", "🐞", "🎈"];
+
+// geeft { a: {waarde, html, tekst}, b: {...}, uitleg }
+function zijde(waarde, html, tekst) { return { waarde, html, tekst: tekst || html }; }
+
+function vraagKrokodil(niveau) {
+  const gelijk = Math.random() < .2;
+  if (niveau === "stippen") {
+    const a = rnd(1, 9), b = gelijk ? a : kies([a + rnd(1, 3), Math.max(1, a - rnd(1, 3))].filter((x) => x !== a && x <= 10)) || a + 1;
+    const ding = kies(STIPDING);
+    const groepje = (n) => '<div class="groepje">' + Array(n).fill("<span>" + ding + "</span>").join("") + "</div>";
+    return { id: "s" + a + "-" + b, a: zijde(a, groepje(a), String(a)), b: zijde(b, groepje(b), String(b)), soort: "stippen" };
+  }
+  if (niveau === "twintig") {
+    let a = rnd(0, 20), b;
+    if (gelijk) b = a;
+    else if (Math.random() < .15) { a = 12; b = 21; }                       // de bekende omdraaier
+    else { b = a + kies([-3, -2, -1, 1, 2, 3]); if (b < 0 || b > 20) b = a + (a > 10 ? -1 : 1); }
+    if (Math.random() < .5) [a, b] = [b, a];
+    return { id: "t" + a + "-" + b, a: zijde(a, fmtG(a)), b: zijde(b, fmtG(b)), soort: "getal" };
+  }
+  if (niveau === "honderd") {
+    let a = rnd(12, 98), b;
+    const om = (a % 10) * 10 + Math.floor(a / 10);
+    if (gelijk) b = a;
+    else if (a % 10 !== 0 && om !== a && Math.random() < .5) b = om;          // 47 en 74
+    else { b = a + kies([-10, 10, -1, 1, -9, 9]); if (b < 1 || b > 100) b = a - 10; }
+    return { id: "h" + a + "-" + b, a: zijde(a, fmtG(a)), b: zijde(b, fmtG(b)), soort: "getal" };
+  }
+  if (niveau === "sommen") {
+    // een som tegen een getal, of twee sommen; sommen uit het rekenmuurtje (tot 20 en tot 100)
+    const som = () => {
+      const t = kies(["plus20", "min20", "plus100", "min100"]);
+      if (t === "plus20") { const x = rnd(5, 9), y = rnd(11 - x, 9); return { w: x + y, s: x + " + " + y }; }
+      if (t === "min20") { const x = rnd(11, 18), y = rnd(x - 9, 9); return { w: x - y, s: x + " − " + y }; }
+      if (t === "plus100") { const x = rnd(2, 7) * 10 + rnd(1, 9), y = Math.random() < .5 ? 10 * rnd(1, Math.floor((99 - x) / 10)) : rnd(2, 9); return { w: x + y, s: x + " + " + y }; }
+      const x = rnd(5, 9) * 10 + rnd(1, 9), y = Math.random() < .5 ? rnd(1, 4) * 10 : rnd(2, 9); return { w: x - y, s: x + " − " + y };
+    };
+    const s1 = som();
+    let b;
+    if (Math.random() < .5) {
+      const w = gelijk ? s1.w : s1.w + kies([-2, -1, 1, 2]);
+      b = zijde(w, String(w));
+    } else {
+      let s2 = som(), p = 0;
+      while (gelijk ? s2.w !== s1.w : (s2.w === s1.w || Math.abs(s2.w - s1.w) > 6)) { s2 = som(); if (++p > 300) break; }
+      if (gelijk && s2.w !== s1.w) { b = zijde(s1.w, String(s1.w)); } else b = zijde(s2.w, s2.s);
+    }
+    const a = zijde(s1.w, s1.s);
+    return Math.random() < .5 ? { id: a.tekst + "|" + b.tekst, a, b, soort: "som" } : { id: b.tekst + "|" + a.tekst, a: b, b: a, soort: "som" };
+  }
+  if (niveau === "groot") {
+    // getallen tot 100.000 die op één cijfer na gelijk zijn, of een cijfer minder hebben
+    let a = rnd(10000, 99999), b;
+    if (gelijk) b = a;
+    else if (Math.random() < .25) { a = rnd(10000, 12999); b = rnd(9000, 9999); }   // minder cijfers, maar wel grote cijfers
+    else {
+      const pos = 10 ** rnd(1, 3), cijfer = Math.floor(a / pos) % 10, nieuw = (cijfer + rnd(1, 9)) % 10;
+      b = a + (nieuw - cijfer) * pos;
+    }
+    if (b === a && !gelijk) b = a + 100;
+    if (Math.random() < .5) [a, b] = [b, a];
+    const f = (n) => n.toLocaleString("nl-NL");
+    return { id: "g" + a + "-" + b, a: zijde(a, f(a)), b: zijde(b, f(b)), soort: "getal" };
+  }
+  // kommagetallen: de valkuil "langer is meer" (0,5 tegen 0,45) en gelijk met een nul (2,3 en 2,30)
+  const t = kies(["lang", "lang", "gewoon"]);
+  let a, b;
+  if (gelijk) { const x = rnd(1, 9) + rnd(1, 9) / 10; return { id: "kn" + x, a: zijde(x, fmtK(x, 1)), b: zijde(x, fmtK(x, 2)), soort: "komma" }; }
+  if (t === "lang") { const g = rnd(0, 5), x = rnd(2, 8); a = g + x / 10; b = g + (x - 1) / 10 + rnd(1, 9) / 100; return Math.random() < .5
+    ? { id: "kl" + a + "-" + b, a: zijde(a, fmtK(a, 1)), b: zijde(b, fmtK(b, 2)), soort: "komma" } : { id: "kl" + b + "-" + a, a: zijde(b, fmtK(b, 2)), b: zijde(a, fmtK(a, 1)), soort: "komma" }; }
+  a = rnd(1, 99) / 10; b = Math.round((a + kies([-.3, -.2, -.1, .1, .2, .3])) * 10) / 10; if (b <= 0) b = a + .2;
+  return { id: "kg" + a + "-" + b, a: zijde(a, fmtK(a, 1)), b: zijde(b, fmtK(b, 1)), soort: "komma" };
+}
+
+function uitlegKrok(v) {
+  const A = v.a, B = v.b, d = Math.round((A.waarde - B.waarde) * 100) / 100;
+  if (v.soort === "som") {
+    const w = (z) => (/[+−]/.test(z.tekst) ? z.tekst + " = " + fmtG(z.waarde) : fmtG(z.waarde));
+    return w(A) + " en " + w(B) + ".";
+  }
+  if (v.soort === "komma") {
+    if (d === 0) return fmtK(A.waarde, 2) + " is hetzelfde als " + fmtK(B.waarde, 1) + ": een nul achteraan verandert niets.";
+    return "Maak ze even lang: " + fmtK(A.waarde, 2) + " en " + fmtK(B.waarde, 2) + ".";
+  }
+  return "";
+}
+
+let kantGekozen = null;
+function tekenKrokodil(v, veld) {
+  const rel = v.a.waarde > v.b.waarde ? ">" : v.a.waarde < v.b.waarde ? "<" : "=";
+  veld.innerHTML = '<div class="vraagtekst klein">' + (v.soort === "stippen" ? "Waar zijn er meer?" : "Welke is meer?") + " De krokodil hapt naar het grootste!</div>"
+    + '<div class="krokrij">'
+    + '<button type="button" class="kant">' + v.a.html + "</button>"
+    + '<div class="bek" id="bek"><svg class="kroko" viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=5#krokodil"/></svg><span class="teken" id="teken">?</span></div>'
+    + '<button type="button" class="kant">' + v.b.html + "</button></div>"
+    + '<button type="button" class="knop gelijkknop">= Even veel</button>';
+  const kies_ = (el) => {
+    if (E.spel.klaar || el.classList.contains("weg")) return;
+    // links kiezen betekent: links is meer, dus ">"
+    const gekozen = el.classList.contains("gelijkknop") ? "=" : el === veld.querySelectorAll(".kant")[0] ? ">" : "<";
+    if (gekozen === rel) {
+      $("teken").textContent = rel; $("bek").classList.add("hap", rel === ">" ? "links" : rel === "<" ? "rechts" : "gelijk");
+      el.classList.add("juist");
+      const u = uitlegKrok(v);
+      E.goed((E.spel.mis ? "Ja! " : "Hap! Goed zo! ") + "<b>" + v.a.tekst + " " + rel + " " + v.b.tekst + "</b>" + (u ? "<small>" + u + "</small>" : ""));
+    } else {
+      el.classList.add("weg");
+      E.fout(gekozen === "=" ? "Ze zijn niet even veel. Kijk nog eens goed." : "Nee, die kant is niet de grootste." + (v.soort === "komma" ? "<small>Tip: maak de getallen even lang.</small>" : v.soort === "som" ? "<small>Reken de som eerst uit.</small>" : ""));
+    }
+  };
+  veld.querySelectorAll(".kant, .gelijkknop").forEach((el) => el.addEventListener("click", () => kies_(el)));
+}
+
+E.init({
+  id: "krokodil",
+  niveaus: {
+    stippen: { naam: "Plaatjes", klein: "groep 1-2", tekst: "Twee groepjes plaatjes tot 10. Waar zijn er meer? Of zijn het er even veel?" },
+    twintig: { naam: "Tot 20", klein: "groep 3", tekst: "Getallen tot 20 die dicht bij elkaar liggen. En soms de strikvraag: 12 of 21?" },
+    honderd: { naam: "Tot 100", klein: "groep 4", tekst: "Getallen tot 100. Pas op voor 47 en 74!" },
+    sommen: { naam: "Sommen", klein: "groep 4-5", tekst: "Eerst uitrekenen: 6 + 8 of 15? 35 + 20 of 53 − 4?" },
+    groot: { naam: "Grote getallen", klein: "groep 6-7", tekst: "Getallen tot 100.000 die bijna hetzelfde zijn: 45.099 of 45.909?" },
+    komma: { naam: "Kommagetallen", klein: "groep 7-8", tekst: "0,5 of 0,45? En is 2,3 evenveel als 2,30?" },
+  },
+  standaard: "honderd",
+  groepNaarNiveau: { "12": "stippen", "3": "twintig", "4": "honderd", "5": "sommen", "6": "groot", "7": "komma", "8": "komma" },
+  vraag: vraagKrokodil,
+  teken: tekenKrokodil,
+  onthoud: 15,
+});
+</script>
+</body>
+</html>

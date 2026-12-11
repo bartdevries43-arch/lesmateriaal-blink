@@ -1,6 +1,6 @@
-# Bouwt de taalspellen (woordbouwer.html, dehet.html, ...) uit taalspellen/sjabloon.html,
-# taalspellen/basis.js en per spel <id>.js, <id>.css (mag ontbreken) en <id>.uitleg.html.
-# Gebruik: python3 taalspellen_bouwen.py
+# Bouwt de taal- en rekenspellen (woordbouwer.html, krokodil.html, ...) uit spellen/sjabloon.html,
+# spellen/basis.js en per spel <id>.js, <id>.css (mag ontbreken) en <id>.uitleg.html.
+# Gebruik: python3 spellen_bouwen.py
 import os
 
 SPELLEN = {
@@ -34,6 +34,36 @@ SPELLEN = {
         intro="Hij <b>wordt</b> of hij <b>word</b>? Kies steeds de goede vorm van het werkwoord.",
         zo="In de zin mist een werkwoord. Tussen haakjes staat welk werkwoord. <b>Tik op de goede vorm.</b><br><br>Twijfel je? Zet <b>ik</b> in de zin en kijk wat je hoort.",
         voet="kraak de d, de t en de dt"),
+    "telmaar": dict(
+        titel="Tel maar!", eyebrow="rekenen · groep 1-2 en 3", icoon="telmaar",
+        omschrijving="Hoeveel zie je? Tellen met stippen, losse plaatjes en rijen van 10. Een spel voor op het digibord, voor groep 1-2 en 3.",
+        intro="Hoeveel zie je? Tik op elk plaatje als je telt, en kies dan het goede getal.",
+        zo="Tel de plaatjes. <b>Tik op elk plaatje</b> als je het telt: dan krijgt het een nummer.<br><br>Weet je hoeveel het er zijn? Tik op het goede getal.",
+        voet="tik, tel en kies"),
+    "getallentrein": dict(
+        titel="Getallentrein", eyebrow="rekenen · groep 1-2 tot en met 6", icoon="getallentrein",
+        omschrijving="Welk getal hoort in de lege wagon? Getallenrijen tot 10, 20, 100 en 1000, met sprongen en tafelrijen. Een spel voor op het digibord.",
+        intro="Tjoek tjoek! Er rijdt een trein met getallen binnen. Welk getal hoort in de lege wagon?",
+        zo="Kijk naar de getallen op de wagons. <b>Hoeveel komt er steeds bij?</b> Of gaat er steeds iets af?<br><br>Tik dan op het getal dat in de lege wagon hoort.",
+        voet="tel verder, tel terug, spring"),
+    "krokodil": dict(
+        titel="Krokodil", eyebrow="rekenen · groep 1-2 tot en met 8", icoon="krokodil",
+        omschrijving="Welke kant is meer? De krokodil hapt altijd naar het grootste. Vergelijken met plaatjes, getallen, sommen en kommagetallen. Een spel voor op het digibord.",
+        intro="De krokodil heeft honger en hapt altijd naar het grootste! Welke kant is meer?",
+        zo="Kijk naar de twee kanten. <b>Tik op de kant die meer is.</b><br><br>Zijn ze precies even veel? Tik dan op <b>= Even veel</b>.",
+        voet="hap naar het grootste"),
+    "tafelvisser": dict(
+        titel="Tafelvisser", eyebrow="rekenen · groep 4 tot en met 8", icoon="tafelvisser",
+        omschrijving="Vang alle vissen uit de tafel van 7. Tafels andersom oefenen: zit 42 in de tafel van 7? Een spel voor op het digibord.",
+        intro="In de vijver zwemmen vissen met getallen. Vang alleen de vissen die in de tafel horen!",
+        zo="Bovenaan staat welke tafel. <b>Tik op alle vissen</b> die in die tafel horen.<br><br>Pas op: sommige vissen liggen er net naast!",
+        voet="vang de goede vissen"),
+    "getalraadsel": dict(
+        titel="Wie ben ik?", eyebrow="rekenen · groep 3 tot en met 8", icoon="getalraadsel",
+        omschrijving="Een getalraadsel met aanwijzingen: even of oneven, meer dan, tafels en afronden. Er past precies één getal. Een spel voor op het digibord.",
+        intro="Ik ben een getal. Lees de aanwijzingen goed: welk getal ben ik?",
+        zo="Lees <b>alle aanwijzingen</b>. Er is maar één getal dat bij allemaal past.<br><br>Kies je een getal dat niet past? Dan schudt de aanwijzing die niet klopt.",
+        voet="raad het getal"),
 }
 
 def lees(pad, standaard=None):
@@ -42,16 +72,16 @@ def lees(pad, standaard=None):
     raise FileNotFoundError(pad)
 
 def bouw():
-    sjabloon = lees("taalspellen/sjabloon.html")
-    basis = lees("taalspellen/basis.js")
+    sjabloon = lees("spellen/sjabloon.html")
+    basis = lees("spellen/basis.js")
     for sid, m in SPELLEN.items():
-        if not os.path.exists(f"taalspellen/{sid}.js"): continue
+        if not os.path.exists(f"spellen/{sid}.js"): continue
         html = sjabloon
         for sleutel, waarde in [("{{TITEL}}", m["titel"]), ("{{EYEBROW}}", m["eyebrow"]), ("{{ICOON}}", m["icoon"]),
                                 ("{{OMSCHRIJVING}}", m["omschrijving"]), ("{{INTRO}}", m["intro"]), ("{{ZOSPEELJE}}", m["zo"]),
-                                ("{{VOET}}", m["voet"]), ("{{CSS}}", lees(f"taalspellen/{sid}.css", "")),
-                                ("{{UITLEG}}", lees(f"taalspellen/{sid}.uitleg.html", "").rstrip()),
-                                ("{{BASIS}}", basis.rstrip()), ("{{JS}}", lees(f"taalspellen/{sid}.js").rstrip())]:
+                                ("{{VOET}}", m["voet"]), ("{{CSS}}", lees(f"spellen/{sid}.css", "")),
+                                ("{{UITLEG}}", lees(f"spellen/{sid}.uitleg.html", "").rstrip()),
+                                ("{{BASIS}}", basis.rstrip()), ("{{JS}}", lees(f"spellen/{sid}.js").rstrip())]:
             html = html.replace(sleutel, waarde)
         assert "{{" not in html, sid
         open(f"{sid}.html", "w", encoding="utf-8").write(html)

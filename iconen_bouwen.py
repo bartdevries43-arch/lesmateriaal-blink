@@ -121,6 +121,25 @@ ICONEN = {
 "werkwoorden": f'''<rect x="6" y="18" width="22" height="26" rx="5" fill="{P}"/><text x="17" y="37" {F} font-size="18" fill="{W}">d</text>
 <rect x="36" y="18" width="22" height="26" rx="5" fill="{G}"/><text x="47" y="37" {F} font-size="18" fill="{W}">t</text>
 <path d="M32 8l-5 12h6l-4 12 10-15h-6l4-9z" fill="{Y}"/><path d="M14 52h36" stroke="{L}" stroke-width="2.4"/>''',
+"telmaar": f'''<rect x="6" y="14" width="30" height="30" rx="7" fill="{W}"/><circle cx="14" cy="22" r="3.2" fill="{R}"/><circle cx="21" cy="29" r="3.2" fill="{R}"/>
+<circle cx="28" cy="36" r="3.2" fill="{R}"/><circle cx="28" cy="22" r="3.2" fill="{R}"/><circle cx="14" cy="36" r="3.2" fill="{R}"/>
+<circle cx="46" cy="40" r="13" fill="{Y}"/><text x="46" y="47" {F} font-size="20" fill="#2b2d5c">5</text>''',
+"getallentrein": f'''<rect x="4" y="22" width="18" height="20" rx="3" fill="{R}"/><rect x="8" y="14" width="8" height="8" fill="{R}"/><rect x="7" y="26" width="9" height="7" rx="1.5" fill="{W}"/>
+<rect x="25" y="26" width="16" height="16" rx="3" fill="{Y}"/><text x="33" y="38.5" {F} font-size="11" fill="#2b2d5c">3</text>
+<rect x="44" y="26" width="16" height="16" rx="3" fill="{B}"/><text x="52" y="38.5" {F} font-size="11" fill="#2b2d5c">4</text>
+<path d="M22 37h3M41 37h3"/><circle cx="10" cy="46" r="4" fill="{W}"/><circle cx="18" cy="46" r="4" fill="{W}"/><circle cx="33" cy="46" r="4" fill="{W}"/><circle cx="52" cy="46" r="4" fill="{W}"/>
+<path d="M2 52h60" stroke="{L}" stroke-width="2.4"/>''',
+"krokodil": f'''<path d="M4 44c0-4 3-6 7-6h47c2 4-1 10-8 10H9c-3 0-5-2-5-4z" fill="{G}"/>
+<path d="M30 38l2.5-5 2.5 5zM39 38l2.5-5 2.5 5zM48 38l2.5-5 2.5 5z" fill="{W}" stroke-width="1.6"/>
+<path d="M8 38c0-9 6-15 15-15l34-12c3 5 0 10-5 12L28 38z" fill="{G}"/>
+<path d="M33 31.5l1-5.5 3.5 4.2zM42 28.2l1-5.5 3.5 4.2z" fill="{W}" stroke-width="1.6"/>
+<circle cx="19" cy="22" r="5" fill="{W}"/><circle cx="20" cy="22" r="2" fill="#2b2d5c" stroke="none"/>
+<path d="M12 48v6M22 48v6" stroke-width="3"/>''',
+"tafelvisser": f'''<path d="M6 32c8-11 24-12 34 0-10 12-26 11-34 0z" fill="{O}"/><path d="M40 32l12-9v18z" fill="{O}"/>
+<circle cx="15" cy="29" r="2" fill="#2b2d5c" stroke="none"/><text x="26" y="37" {F} font-size="13" fill="{W}">12</text>
+<path d="M4 52c5-3 9-3 14 0s9 3 14 0 9-3 14 0 9 3 14 0" stroke="{B}"/><path d="M54 6v14c0 3-4 3-4 0" stroke-width="2.2"/>''',
+"getalraadsel": f'''<path d="M8 8h40a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H26l-10 10V44H8a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" fill="{P}"/>
+<text x="28" y="34" {F} font-size="22" fill="{W}">?</text><circle cx="52" cy="50" r="10" fill="{Y}"/><text x="52" y="55" {F} font-size="12" fill="#2b2d5c">44</text>''',
 "klankenspel": f'''<path d="M8 12h48a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H26l-10 10V42H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z" fill="{W}"/>
 <g {F} font-size="13" fill="{P}"><text x="17" y="32">b</text><text x="32" y="32" fill="{O}">a</text><text x="47" y="32" fill="{G}">l</text></g>
 <path d="M23 28h2M38 28h2" stroke="{L}"/>''',

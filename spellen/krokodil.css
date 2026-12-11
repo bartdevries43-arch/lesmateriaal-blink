@@ -1,0 +1,22 @@
+  .krokrij{display:flex; align-items:center; justify-content:center; gap:clamp(12px,3vw,40px); width:100%; margin-top:10px;}
+  .kant{flex:1 1 0; max-width:420px; min-height:clamp(150px,26vh,260px); border-radius:28px; border:4px solid var(--line-2); background:#fff; cursor:pointer;
+    font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:clamp(40px,6.4vw,84px); color:var(--ink); padding:14px; line-height:1.05;
+    box-shadow:0 9px 0 rgba(79,70,229,.18); transition:transform .1s ease;}
+  .kant:hover{transform:translateY(-3px); border-color:var(--accent);}
+  .kant:active{transform:translateY(5px); box-shadow:0 3px 0 rgba(79,70,229,.18);}
+  .kant.weg{opacity:.35; pointer-events:none; box-shadow:none;}
+  .kant.juist{border-color:#22c55e; background:#dcfce7; box-shadow:0 9px 0 #86efac;}
+  .groepje{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 6px; max-width:300px; margin:0 auto; font-size:clamp(30px,6.5vh,64px); line-height:1.1;}
+  .bek{display:flex; flex-direction:column; align-items:center; min-width:clamp(80px,10vw,140px);}
+  .kroko{width:clamp(70px,10vw,130px); height:auto; opacity:0; transform:scale(.3); transition:transform .35s cubic-bezier(.3,1.6,.5,1), opacity .2s ease;}
+  .bek.hap .kroko{opacity:1; transform:scale(1);} .bek.hap.links .kroko{transform:scaleX(-1);} .bek.hap.gelijk .kroko{opacity:.35;}
+  .teken{font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:clamp(70px,12vw,150px); line-height:1; color:#c9cede;}
+  .bek.hap .teken{color:#16a34a; animation:hap .5s cubic-bezier(.3,1.6,.5,1);}
+  @keyframes hap{0%{transform:scale(.4);} 60%{transform:scale(1.25);} 100%{transform:scale(1);}}
+  .gelijkknop{margin-top:22px; font-size:clamp(20px,2.6vw,28px); padding:12px 30px; border-radius:18px;}
+  .gelijkknop.weg{opacity:.35; text-decoration:line-through; pointer-events:none;}
+  .gelijkknop.juist{background:#22c55e; color:#fff; border-color:#16a34a;}
+  body.digibord .kant{background:#1e2650; color:#eef1ff; border-color:rgba(255,255,255,.22);}
+  body.digibord .kant.juist{background:#14532d; border-color:#22c55e;}
+  body.digibord .teken{color:#3a4170;} body.digibord .bek.hap .teken{color:#4ade80;}
+  @media (max-width:640px){ .krokrij{gap:6px;} .kant{min-height:120px; font-size:30px; padding:8px; border-radius:20px;} .bek{min-width:50px;} .teken{font-size:56px;} .groepje{font-size:22px;} }
