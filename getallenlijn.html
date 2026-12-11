@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Getallenlijn · Lesmateriaal Blink</title>
-<meta name="description" content="Getallenlijn voor op het digibord: lege of gevulde lijn, zelf getallen plaatsen, sprongen maken bij plus en min, en een werkblad printen.">
+<meta name="description" content="Getallenlijn voor groep 3 tot en met 8: getallen zoeken en aflezen, sprongen bij plus en min, oefenen met 10 vragen en een werkblad printen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   *{margin:0; padding:0; box-sizing:border-box;}
   :root{
-    --ink:#1c2433; --muted:#6b7590; --accent:#4f46e5; --accent2:#0e9f9e;
+    --ink:#1c2433; --muted:#6b7590; --accent:#4f46e5; --accent2:#0e9f9e; --roze:#db2777;
     --line:rgba(79,70,229,.13); --line-2:rgba(79,70,229,.26);
     --kaart:#fff; --schaduw:0 10px 30px rgba(31,41,90,.07); --radius:24px;
-    --goed:#16a34a; --fout:#e2534a;
+    --goed:#16a34a; --fout:#c2410c;
   }
   body{font-family:-apple-system,system-ui,"Segoe UI",sans-serif; color:var(--ink); min-height:100vh;
     background:
@@ -28,8 +28,9 @@
     background:linear-gradient(125deg,#4f46e5,#3b5bdb 48%,#0e9f9e); box-shadow:0 18px 40px rgba(59,91,219,.24);
     display:flex; align-items:center; gap:16px; flex-wrap:wrap;}
   .kop::before{content:""; position:absolute; width:280px; height:280px; right:-80px; top:-120px; border-radius:50%; background:rgba(255,255,255,.08);}
-  .kop .logo{position:relative; width:58px; height:58px; border-radius:19px; display:flex; align-items:center; justify-content:center;
-    font-size:29px; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.3); flex:0 0 auto;}
+  .kop .logo{position:relative; width:58px; height:58px; border-radius:19px; display:flex; align-items:center; justify-content:center; flex:0 0 auto;
+    background:#fff; box-shadow:0 4px 0 rgba(30,27,110,.2), 0 10px 22px rgba(20,24,80,.18);}
+  .kop .logo svg{width:72%; height:72%; display:block;}
   .kop .tekst{position:relative; min-width:0;}
   .kop .eyebrow{font-size:11.5px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; opacity:.86;}
   .kop h1{font-size:clamp(1.7rem,3.4vw,2.5rem); margin-top:2px;}
@@ -39,30 +40,87 @@
   .kop .kopknoppen button:hover, .kop .kopknoppen a:hover{background:rgba(255,255,255,.27);}
 
   .kaart{background:var(--kaart); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--schaduw); padding:20px; margin-top:18px;}
-  svg.lijn{width:100%; height:auto; display:block; touch-action:manipulation;}
-
-  .opdrachtbalk{display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:12px;}
-  .opdracht{font-family:"Baloo 2",system-ui,sans-serif; font-size:clamp(1.3rem,3.2vw,2rem);}
-  .melding{font-weight:800; font-size:16px; min-height:24px; text-align:center; margin-top:10px;}
-  .melding.goed{color:var(--goed);} .melding.fout{color:var(--fout);}
-
-  .rij-instel{display:flex; flex-wrap:wrap; gap:10px; align-items:center;}
-  .seg{display:inline-flex; padding:5px; gap:4px; background:#fff; border:1px solid var(--line-2); border-radius:17px; flex-wrap:wrap;}
-  .seg button{border:none; background:transparent; color:var(--ink); font:inherit; font-weight:800; font-size:14.5px; padding:9px 13px; border-radius:13px; cursor:pointer;}
-  .seg button.aan{background:var(--accent); color:#fff;}
-  .chip{font:inherit; font-size:14.5px; font-weight:700; background:#fff; border:1px solid var(--line-2); color:var(--ink);
-    border-radius:999px; padding:9px 15px; cursor:pointer; display:inline-flex; align-items:center; gap:9px;}
-  .chip .bol{width:11px; height:11px; border-radius:50%; background:#d7dbe8;}
-  .chip.aan{border-color:var(--accent); background:rgba(79,70,229,.07);}
-  .chip.aan .bol{background:var(--accent);}
-  .knop{font:inherit; font-size:15px; font-weight:800; color:var(--ink); background:#fff; border:1px solid var(--line-2);
-    border-radius:15px; padding:11px 16px; cursor:pointer;}
-  .knop:hover{transform:translateY(-2px); box-shadow:var(--schaduw);}
-  .knop.primair{background:linear-gradient(120deg,var(--accent),#3b5bdb); color:#fff; border-color:transparent;}
   .titelrij{display:flex; align-items:baseline; gap:10px; margin-bottom:12px; flex-wrap:wrap;}
   .titelrij h2{font-size:18px;} .titelrij .klein{font-size:13.5px; color:var(--muted);}
+
+  .seg{display:inline-flex; padding:5px; gap:4px; background:#fff; border:1px solid var(--line-2); border-radius:17px; flex-wrap:wrap;}
+  .seg button{border:none; background:transparent; color:var(--ink); font:inherit; font-weight:800; font-size:14.5px; padding:9px 13px; border-radius:13px; cursor:pointer;}
+  .seg button:hover{background:rgba(79,70,229,.07);}
+  .seg button.aan{background:var(--accent); color:#fff;}
+  .knop{font:inherit; font-size:15px; font-weight:800; color:var(--ink); background:#fff; border:1px solid var(--line-2);
+    border-radius:15px; padding:11px 16px; cursor:pointer; transition:transform .1s ease;}
+  .knop:hover{transform:translateY(-2px); box-shadow:var(--schaduw);}
+  .knop:disabled{opacity:.4; pointer-events:none;}
+  .knop.primair{background:linear-gradient(120deg,var(--accent),#3b5bdb); color:#fff; border-color:transparent; box-shadow:0 4px 0 #3730a3;}
+  .knop.primair:active{transform:translateY(2px); box-shadow:0 2px 0 #3730a3;}
   .veld{display:inline-flex; align-items:center; gap:8px; font-size:14.5px; font-weight:700;}
-  .veld input{width:92px; font:inherit; font-size:15px; padding:9px 11px; border:1px solid var(--line-2); border-radius:13px;}
+  .veld input{width:96px; font:inherit; font-size:15px; padding:9px 11px; border:1px solid var(--line-2); border-radius:13px; background:#fff; color:var(--ink);}
+
+  /* niveau en starten */
+  .niveaukaart .binnen{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap;}
+  .seg.niveaus button{line-height:1.15; text-align:center;}
+  .seg.niveaus button small{display:block; font-size:11.5px; font-weight:700; opacity:.72; margin-top:2px;}
+  .startrij{display:flex; gap:10px; flex-wrap:wrap;}
+  .knop.start{font-family:"Baloo 2",system-ui,sans-serif; font-size:17px; padding:11px 18px 9px; border-radius:16px; color:#fff;
+    background:linear-gradient(120deg,#0e9f9e,#0f8f8e); border-color:transparent; box-shadow:0 4px 0 #0a6e6d;}
+  .knop.start.roze{background:linear-gradient(120deg,#e04f93,#db2777); box-shadow:0 4px 0 #9d174d;}
+  .knop.start:hover{box-shadow:0 6px 0 #0a6e6d, var(--schaduw);} .knop.start.roze:hover{box-shadow:0 6px 0 #9d174d, var(--schaduw);}
+  .knop.start:active{transform:translateY(2px); box-shadow:0 2px 0 #0a6e6d;}
+
+  /* de lijn */
+  .spelkaart{position:relative; overflow:hidden; scroll-margin:16px; padding:22px 22px 18px;}
+  .opdracht{font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:clamp(1.6rem,4.2vw,2.7rem); text-align:center; line-height:1.15; min-height:1.2em;}
+  .opdracht .getal{display:inline-block; color:#fff; background:var(--accent); border-radius:14px; padding:0 .32em; box-shadow:0 4px 0 #3730a3;}
+  .opdracht .vraagteken{display:inline-block; min-width:1.6em; color:var(--roze); border-bottom:4px dashed rgba(219,39,119,.45); line-height:1;}
+  .lijnvak{position:relative; margin:4px -6px 0;}
+  svg.lijn{width:100%; height:auto; display:block; touch-action:manipulation; cursor:crosshair; user-select:none;}
+  .lijnvak.schud{animation:schud .4s;}
+  @keyframes schud{20%{transform:translateX(-7px);} 40%{transform:translateX(6px);} 60%{transform:translateX(-4px);} 80%{transform:translateX(2px);}}
+  .keuzes{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:4px; min-height:0;}
+  .keuzes:empty{display:none;}
+  .keuze{font:inherit; font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:clamp(19px,4vw,26px);
+    min-width:86px; padding:12px 16px; border-radius:16px; border:2px solid var(--line-2); background:#fff; color:var(--ink);
+    cursor:pointer; box-shadow:0 4px 0 rgba(79,70,229,.18); transition:transform .1s ease;}
+  .keuze:hover{transform:translateY(-2px); border-color:var(--accent);}
+  .keuze:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(79,70,229,.18);}
+  .keuze.weg{opacity:.38; text-decoration:line-through; pointer-events:none; box-shadow:none;}
+  .melding{font-weight:800; font-size:16.5px; min-height:26px; text-align:center; margin-top:12px;}
+  .melding.goed{color:var(--goed);} .melding.fout{color:var(--fout);}
+  .onderrij{display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:12px;}
+  .somKnoppen{display:flex; gap:10px; flex-wrap:wrap;}
+
+  .spelbalk{display:flex; flex-direction:column; align-items:center; gap:7px; margin:-6px 0 12px; position:relative;}
+  .spelbalk .ronde{font-weight:800; font-size:13px; letter-spacing:.6px; text-transform:uppercase; color:var(--accent2);}
+  .puntjes{display:flex; gap:6px;}
+  .puntjes i{width:12px; height:12px; border-radius:50%; background:#dfe4ef; display:block;}
+  .puntjes i.nu{background:#fff; box-shadow:0 0 0 2.5px var(--accent2);}
+  .puntjes i.goed{background:#22c55e;} .puntjes i.fout{background:#f59e0b;}
+  .stopje{position:absolute; top:-6px; right:0; font:inherit; font-size:12.5px; font-weight:800; color:var(--muted);
+    background:#fff; border:1px solid var(--line-2); border-radius:999px; padding:4px 10px; cursor:pointer;}
+  .eind{text-align:center; padding:26px 10px 14px;}
+  .eind .sterren{font-size:52px; letter-spacing:6px;}
+  .eind .sterren span{display:inline-block; animation:plop .5s cubic-bezier(.3,1.6,.5,1) both;}
+  .eind .sterren span:nth-child(2){animation-delay:.18s;} .eind .sterren span:nth-child(3){animation-delay:.36s;}
+  .eind .sterren span.leeg{filter:grayscale(1); opacity:.3;}
+  .eind h2{font-size:clamp(1.5rem,3.4vw,2.2rem); margin:8px 0 6px;}
+  .eind p{color:var(--muted); font-size:15.5px; margin-bottom:18px;}
+  .eind .knoppen{display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+  @keyframes plop{0%{transform:scale(0) rotate(-30deg);} 100%{transform:scale(1) rotate(0);}}
+  .confetti{position:absolute; left:50%; top:40%; width:10px; height:14px; border-radius:3px; pointer-events:none; z-index:5;
+    animation:knal 1.1s cubic-bezier(.2,.7,.3,1) forwards;}
+  @keyframes knal{0%{transform:translate(-50%,-50%) rotate(0); opacity:1;}
+    100%{transform:translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r)); opacity:0;}}
+  .uitlegScherm{position:fixed; inset:0; background:rgba(28,36,51,.45); display:flex; align-items:center; justify-content:center; z-index:50; padding:20px;}
+  .uitlegScherm .doos{background:#fff; color:#1c2433; border-radius:26px; padding:26px 26px 22px; max-width:430px; text-align:center; box-shadow:0 30px 60px rgba(0,0,0,.25);}
+  .uitlegScherm h3{font-size:26px; color:var(--accent); margin:6px 0 6px;}
+  .uitlegScherm p{font-size:15.5px; line-height:1.5; color:#3b4560; margin-bottom:16px;}
+  .uitlegScherm .ic{width:64px; height:64px; margin:0 auto;}
+  .uit{display:none !important;}
+
+  /* instellingen */
+  .instellingen .rij{display:flex; flex-wrap:wrap; gap:12px 28px; align-items:flex-start;}
+  .instellingen .groep h3{font-size:14px; font-family:inherit; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.8px; margin-bottom:7px;}
+  .instellingen .eigen{display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
 
   details.uitleg{margin-top:18px;}
   details.uitleg summary{cursor:pointer; font-weight:800; font-size:16px; color:var(--accent); padding:12px 0;}
@@ -75,50 +133,67 @@
   .voet a{color:var(--accent); font-weight:700; text-decoration:none;}
   a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible{outline:3px solid rgba(79,70,229,.45); outline-offset:3px;}
 
-  body.digibord{background:#0f1430;}
-  body.digibord .kaart{background:#161c3d; border-color:rgba(255,255,255,.1); color:#eef1ff;}
-  body.digibord .knop, body.digibord .chip, body.digibord .seg, body.digibord .veld input{background:#1e2650; color:#eef1ff; border-color:rgba(255,255,255,.18);}
-  body.digibord .chip.aan{background:rgba(129,140,248,.25); border-color:#a5b4fc;}
-  body.digibord .titelrij .klein, body.digibord .voet{color:#a9b2d6;}
-  body.digibord details.uitleg p, body.digibord details.uitleg li{color:#dbe2ff;}
+  @media (max-width:560px){
+    .seg.niveaus{display:grid; grid-template-columns:repeat(3,1fr); width:100%;}
+    .seg.niveaus button{padding:8px 4px;}
+    .startrij{width:100%;} .startrij .knop.start{flex:1 1 100%;}
+    .spelbalk{padding-top:34px;} .stopje{top:-4px;}
+    .kaart{padding:18px 14px;} .spelkaart{padding:18px 12px 14px;}
+    .keuzes{flex-wrap:nowrap; gap:8px;} .keuze{min-width:0; flex:1 1 0; padding:12px 4px;}
+    .seg#modusSeg{display:grid; grid-template-columns:1fr 1fr; width:100%;}
+  }
 
-  /* Printen: alleen het materiaal zelf, met een regel voor naam en datum */
-  .printkop{display:none;}
+  body.digibord{background:#0f1430; --ink:#eef1ff;}
+  body.digibord .kaart{background:#161c3d; border-color:rgba(255,255,255,.1); color:#eef1ff;}
+  body.digibord .knop, body.digibord .seg, body.digibord .keuze, body.digibord .veld input{background:#1e2650; color:#eef1ff; border-color:rgba(255,255,255,.22);}
+  body.digibord .seg button{color:#eef1ff;} body.digibord .seg button:hover{background:rgba(255,255,255,.06);}
+  body.digibord .seg button.aan{background:#6366f1; color:#fff;}
+  body.digibord .knop.primair{background:linear-gradient(120deg,#6366f1,#4f46e5); color:#fff; border-color:transparent;}
+  body.digibord .knop.start{background:linear-gradient(120deg,#0e9f9e,#0f8f8e); color:#fff; border-color:transparent;}
+  body.digibord .knop.start.roze{background:linear-gradient(120deg,#e04f93,#db2777);}
+  body.digibord .opdracht .getal{background:#6366f1; box-shadow:0 4px 0 #3730a3;}
+  body.digibord .opdracht .vraagteken{color:#f9a8d4; border-color:rgba(249,168,212,.5);}
+  body.digibord .melding.goed{color:#4ade80;} body.digibord .melding.fout{color:#fbbf24;}
+  body.digibord .puntjes i{background:#2b3466;} body.digibord .puntjes i.goed{background:#22c55e;}
+  body.digibord .puntjes i.fout{background:#f59e0b;} body.digibord .puntjes i.nu{background:#1e2650;}
+  body.digibord .stopje{background:#1e2650; color:#a9b2d6;} body.digibord .eind p{color:#a9b2d6;}
+  body.digibord .titelrij .klein, body.digibord .voet, body.digibord .instellingen .groep h3{color:#a9b2d6;}
+  body.digibord details.uitleg p, body.digibord details.uitleg li{color:#dbe2ff;}
+  body.digibord details.uitleg summary, body.digibord .voet a, body.digibord .bron a{color:#a5b4fc;}
+  body.digibord .bron{color:#c7cdea;}
+
+  body.alleenlijn .niveaukaart, body.alleenlijn .instellingen, body.alleenlijn details.uitleg, body.alleenlijn .voet, body.alleenlijn .kop{display:none;}
+  body.alleenlijn .app{padding-top:3vh;}
+
+  .printkop{display:none;} .printblad{display:none;}
   @media print{
     html, body{min-height:0 !important;}
-    body{background:#fff !important;}
-    body.digibord{background:#fff !important; --ink:#1c2433; --ringbaan:#e7eaf7;}
-    body.digibord .kaart, body.digibord .card{background:#fff !important; color:#1c2433 !important; border-color:#dfe3f0 !important;}
+    body{background:#fff !important;} body.digibord{background:#fff !important; --ink:#1c2433;}
     .app{max-width:none; padding:0;}
-    .kop, details.uitleg, .voet, section[aria-label="Instellingen"]{display:none !important;}
-    .printkop{display:flex !important; align-items:flex-end; gap:16px; flex-wrap:wrap;
-      border-bottom:2px solid #d9dded; padding-bottom:10px; margin-bottom:16px;}
+    .kop, .niveaukaart, .instellingen, details.uitleg, .voet, .spelkaart, .uitlegScherm{display:none !important;}
+    .printblad{display:block !important;}
+    .printitem{border:1px solid #dfe3f0; border-radius:12px; padding:8px 12px 6px; margin-bottom:8px; break-inside:avoid;}
+    .printitem svg{display:block; width:100%; height:auto;}
+    .pvraag{font-size:14.5px; color:#1c2433;} .pvraag b{color:#4f46e5; margin-right:4px;}
+    .pantw{display:flex; justify-content:center; gap:40px; font-size:15px; color:#1c2433; margin:2px 0 4px;}
+    .printkop{display:flex !important; align-items:flex-end; gap:16px; border-bottom:2px solid #d9dded; padding-bottom:10px; margin-bottom:14px;}
     .printkop h2{font-family:"Baloo 2",system-ui,sans-serif; font-size:22px; color:#1c2433;}
     .printkop .regels{margin-left:auto; display:flex; gap:20px; font-size:13px; color:#5b647f;}
     .printkop .regels span{display:inline-block; min-width:135px; border-bottom:1.5px dotted #b8c0d8;}
-    .kaart, .card{box-shadow:none !important; border:1px solid #dfe3f0 !important; break-inside:avoid;}
-    .vlak{display:block !important;}
     @page{size:A4 portrait; margin:14mm;}
   }
-
-  /* logo: eigen icoon in een wit tegeltje, net als op de startpagina */
-  .kop .logo{background:#fff !important; border:none !important; box-shadow:0 4px 0 rgba(30,27,110,.2), 0 10px 22px rgba(20,24,80,.18);}
-  .kop .logo svg{width:72%; height:72%; display:block;}
-
-  /* digibord: knoppen en links goed leesbaar op de donkere achtergrond */
-  @media screen{
-    body.digibord .seg button, body.digibord .chip{color:#eef1ff;}
-    body.digibord .seg button.aan{color:#fff;}
-    body.digibord .voet a, body.digibord footer a{color:#a5b4fc;}
+  @media (prefers-reduced-motion:reduce){
+    .lijnvak.schud, .confetti, .eind .sterren span{animation:none !important;} .confetti{display:none;} .keuze:hover, .knop:hover{transform:none;}
   }
 </style>
 </head>
 <body>
 <div class="app">
   <div class="printkop" aria-hidden="true">
-    <h2>Getallenlijn</h2>
+    <h2 id="printTitel">Getallenlijn</h2>
     <div class="regels"><div>Naam <span></span></div><div>Datum <span></span></div></div>
   </div>
+  <div class="printblad" id="printblad"></div>
 
   <header class="kop">
     <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=4#getallenlijn"/></svg></span>
@@ -128,50 +203,82 @@
     </div>
     <div class="kopknoppen">
       <button id="digibordKnop" type="button">🌙 Digibord</button>
+      <button id="alleenKnop" type="button">🔍 Alleen de lijn</button>
       <button id="schermKnop" type="button">⛶ Volledig scherm</button>
-      <button id="printKnop" type="button">🖨 Afdrukken</button>
+      <button id="printKnop" type="button">🖨 Werkblad</button>
       <a href="index.html">← Lesmateriaal</a>
     </div>
   </header>
 
-  <section class="kaart" aria-label="Getallenlijn">
-    <div class="opdrachtbalk">
-      <div class="opdracht" id="opdracht">Klik op de lijn om een getal te plaatsen.</div>
-      <div class="rij-instel">
-        <button class="knop" id="nieuwKnop" type="button">↻ Volgende</button>
-        <button class="knop" id="wisKnop" type="button">🧹 Leegmaken</button>
+  <section class="kaart niveaukaart" aria-label="Niveau">
+    <div class="titelrij"><h2>Niveau</h2><span class="klein" id="niveauUitleg"></span></div>
+    <div class="binnen">
+      <div class="seg niveaus" id="niveauSeg">
+        <button type="button" data-niveau="3">Groep 3<small>tot 20</small></button>
+        <button type="button" data-niveau="4">Groep 4<small>tot 100</small></button>
+        <button type="button" data-niveau="5">Groep 5<small>tot 1000</small></button>
+        <button type="button" data-niveau="6">Groep 6<small>tot 10.000</small></button>
+        <button type="button" data-niveau="78">Groep 7-8<small>kommagetallen</small></button>
+      </div>
+      <div class="startrij">
+        <button class="knop start" type="button" data-start="zoek">▶ Zoek 10 getallen</button>
+        <button class="knop start roze" type="button" data-start="welk">▶ Lees 10 getallen af</button>
       </div>
     </div>
-    <svg class="lijn" id="lijn" viewBox="0 0 1000 260" role="img" aria-label="Getallenlijn"></svg>
-    <div class="melding" id="melding"></div>
   </section>
 
-  <section class="kaart" aria-label="Instellingen">
-    <div class="titelrij"><h2>De lijn</h2><span class="klein">Van welk getal tot welk getal, en hoe vol.</span></div>
-    <div class="rij-instel">
-      <div class="seg" id="bereikSeg">
-        <button type="button" data-van="0" data-tot="10">0 tot 10</button>
-        <button type="button" data-van="0" data-tot="20" class="aan">0 tot 20</button>
-        <button type="button" data-van="0" data-tot="100">0 tot 100</button>
-        <button type="button" data-van="0" data-tot="1000">0 tot 1000</button>
-      </div>
-      <span class="veld">eigen: <input id="van" type="number" value="0" step="1"> tot <input id="tot" type="number" value="20" step="1"></span>
-      <button class="knop" id="eigenKnop" type="button">Gebruik</button>
+  <section class="kaart spelkaart" id="spelkaart" aria-label="De getallenlijn">
+    <div class="spelbalk uit" id="spelbalk">
+      <span class="ronde" id="rondeTekst">Vraag 1 van 10</span>
+      <div class="puntjes" id="puntjes" aria-hidden="true"></div>
+      <button class="stopje" id="stopje" type="button">✕ Stoppen</button>
     </div>
-    <div class="rij-instel" style="margin-top:10px;">
-      <div class="seg" id="volSeg">
-        <button type="button" data-vol="leeg">Lege lijn</button>
-        <button type="button" data-vol="streepjes" class="aan">Alleen streepjes</button>
-        <button type="button" data-vol="getallen">Met getallen</button>
-      </div>
-      <button class="chip aan" type="button" id="sprongChip"><span class="bol"></span>Sprongen laten zien</button>
+    <div class="eind uit" id="eind">
+      <div class="sterren" id="sterren"></div>
+      <h2 id="eindTekst"></h2>
+      <p id="eindSub"></p>
+      <div class="knoppen"><button class="knop primair" id="opnieuwKnop" type="button">Nog 10 vragen</button>
+      <button class="knop" id="stopKnop" type="button">Stoppen</button></div>
     </div>
+    <div id="spelInhoud">
+      <div class="opdracht" id="opdracht" aria-live="polite"></div>
+      <div class="lijnvak" id="lijnvak">
+        <svg class="lijn" id="lijn" viewBox="0 0 1000 228" role="img" aria-label="Getallenlijn"></svg>
+      </div>
+      <div class="keuzes" id="keuzes"></div>
+      <div class="melding" id="melding" aria-live="polite"></div>
+      <div class="onderrij">
+        <div class="somKnoppen uit" id="somKnoppen">
+          <button class="knop primair" id="sprongKnop" type="button">↷ Volgende sprong</button>
+          <button class="knop" id="allesKnop" type="button">Alle sprongen</button>
+        </div>
+        <button class="knop" id="nieuwKnop" type="button">↻ Nieuw getal</button>
+        <button class="knop uit" id="wisKnop" type="button">🧹 Leegmaken</button>
+      </div>
+    </div>
+  </section>
 
-    <div class="titelrij" style="margin-top:20px;"><h2>Wat doen we?</h2><span class="klein">Kies een opdracht voor de klas.</span></div>
-    <div class="seg" id="modusSeg">
-      <button type="button" data-modus="vrij" class="aan">Vrij plaatsen</button>
-      <button type="button" data-modus="zoek">Zoek het getal</button>
-      <button type="button" data-modus="som">Sprongen bij een som</button>
+  <section class="kaart instellingen" aria-label="Instellingen">
+    <div class="rij">
+      <div class="groep"><h3>Wat doen we?</h3>
+        <div class="seg" id="modusSeg">
+          <button type="button" data-modus="zoek">Zoek het getal</button>
+          <button type="button" data-modus="welk">Welk getal?</button>
+          <button type="button" data-modus="som">Sprongen bij een som</button>
+          <button type="button" data-modus="vrij">Vrij plaatsen</button>
+        </div>
+      </div>
+      <div class="groep"><h3>De lijn</h3>
+        <div class="seg" id="volSeg">
+          <button type="button" data-vol="leeg">Leeg</button>
+          <button type="button" data-vol="streepjes">Streepjes</button>
+          <button type="button" data-vol="getallen">Met getallen</button>
+        </div>
+      </div>
+      <div class="groep"><h3>Eigen lijn</h3>
+        <div class="eigen"><span class="veld">van <input id="van" type="number" step="1" aria-label="Begingetal"> tot <input id="tot" type="number" step="1" aria-label="Eindgetal"></span>
+        <button class="knop" id="eigenKnop" type="button">Gebruik</button></div>
+      </div>
     </div>
   </section>
 
@@ -180,215 +287,538 @@
     <p>De getallenlijn helpt kinderen om te zien waar een getal ligt en hoe groot de afstand tussen twee getallen is. De lege getallenlijn is een bekend model bij de rijgstrategie: je houdt het eerste getal heel en springt vanaf daar verder, bijvoorbeeld 47 + 25 als 47, 57, 67, 72 (Hickendorff, 2023).</p>
     <h3>De keuzes in deze lijn</h3>
     <ul>
-      <li><b>Leeg, streepjes of met getallen.</b> Hoe leger de lijn, hoe meer een kind zelf moet nadenken. Begin vol en maak hem daarna leger.</li>
-      <li><b>Zelf getallen plaatsen.</b> Klik op de lijn en er komt een label. Zo bespreek je samen of 38 dichter bij 40 of bij 30 ligt.</li>
-      <li><b>Zoek het getal.</b> De app vraagt een getal, een kind klikt op de plek. De app laat zien hoe dicht het bij was.</li>
-      <li><b>Sprongen bij een som.</b> De app tekent de sprongen van de rijgstrategie, in stappen van tien en daarna de rest.</li>
-      <li><b>Elk bereik.</b> Van 0 tot 10 tot en met 0 tot 1000, of een eigen begin- en eindgetal.</li>
+      <li><b>Niveau per groep.</b> Groep 3 tot 20, groep 4 tot 100, groep 5 tot 1000 in tientallen, groep 6 tot 10.000 in honderdtallen en groep 7-8 kommagetallen in tienden. Een eigen begin- en eindgetal kan ook.</li>
+      <li><b>Leeg, streepjes of met getallen.</b> Hoe leger de lijn, hoe meer een kind zelf moet nadenken. Begin vol en maak hem daarna leger. Op een lege lijn mag een kind bij het zoeken iets verder naast zitten.</li>
+      <li><b>Zoek het getal en Welk getal?</b> Twee kanten van hetzelfde: een getal op de goede plek zetten, en een plek op de lijn aflezen. Bij een fout laat de app zien hoe ver je ernaast zat.</li>
+      <li><b>Oefenen met 10.</b> Een kind of de klas doet 10 vragen achter elkaar, met puntjes en sterren aan het eind. Groen is in één keer goed.</li>
+      <li><b>Sprongen bij een som.</b> Sprong voor sprong de rijgstrategie: eerst de tientallen, dan de rest. Zo bespreek je eerst wat de volgende sprong wordt.</li>
+      <li><b>Werkblad.</b> De printknop maakt een A4 met getallenlijnen op het gekozen niveau: getallen aflezen en zelf pijltjes zetten.</li>
     </ul>
     <h3>Bronnen</h3>
     <p class="bron">Hickendorff, M. (2023, 4 april). <i>Aanvankelijk en gevorderd rekenen in groep 3, 4 en 5</i>. Onderwijskennis.nl. Geraadpleegd op 23 september 2026, van <a href="https://www.onderwijskennis.nl/kennisbank/aanvankelijk-en-gevorderd-rekenen-in-groep-3-4-en-5">https://www.onderwijskennis.nl/kennisbank/aanvankelijk-en-gevorderd-rekenen-in-groep-3-4-en-5</a></p>
     <p class="bron">Punt, R., &amp; Schoevers, E. (2023, 17 april). <i>Wat werkt in het rekenonderwijs om leerlingen het automatiseren en memoriseren van basisbewerkingen aan te leren?</i> (VRAAG-808). Kennisrotonde. Geraadpleegd op 23 september 2026, van <a href="https://www.kennisrotonde.nl/vraag-en-antwoord/rekenen-op-de-basisschool">https://www.kennisrotonde.nl/vraag-en-antwoord/rekenen-op-de-basisschool</a></p>
   </details>
-
-  <footer class="voet">Getallenlijn · onderdeel van <a href="index.html">Lesmateriaal Blink</a> · klik op de lijn</footer>
+  <footer class="voet">Getallenlijn · onderdeel van <a href="index.html">Lesmateriaal Blink</a> · elk getal heeft zijn eigen plek</footer>
 </div>
 
+<div class="uitlegScherm uit" id="uitlegScherm" role="dialog" aria-modal="true" aria-labelledby="uitlegKop">
+  <div class="doos"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#getallenlijn"/></svg><h3 id="uitlegKop">Zo werkt het</h3>
+  <p id="uitlegTekst"></p>
+  <button class="knop primair" id="uitlegOke" type="button">Oké</button></div>
+</div>
 <script>
 const $ = (id) => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
-const L = 70, R = 930, Y = 150;       // linker- en rechterkant van de lijn, hoogte
+let W = 1000, L = 70, R = 930;       // breedte van de tekening, linker- en rechterkant van de lijn
+const Y = 110;                        // hoogte van de lijn
+// op een smal scherm tekenen we op een kleiner vlak: dan worden getallen en streepjes groter
+function maatLijn(smal) {
+  W = smal ? 620 : 1000; L = smal ? 46 : 70; R = W - (smal ? 56 : 70);
+  $("lijn").setAttribute("viewBox", "0 0 " + W + " 228");
+}
 const BEWAAR = "blink-getallenlijn";
+const RONDES = 10;
 
-let staat = { van: 0, tot: 20, vol: "streepjes", sprongen: true, modus: "vrij", digibord: false };
+/* Niveaus per groep. Alle getallen zijn hele "eenheden"; bij kommagetallen is 1 eenheid 0,1 (deler 10). */
+const NIVEAUS = {
+  3:  { van: 0, tot: 20,    groot: 10,   mid: 5,   klein: 1,   rond: 1,   marge: 0,   deler: 1,  tekst: "Tot 20: tellen in stapjes van 1, met de 5 en de 10 als houvast." },
+  4:  { van: 0, tot: 100,   groot: 10,   mid: 5,   klein: 1,   rond: 1,   marge: 1,   deler: 1,  tekst: "Tot 100: tientallen en eenheden, sprongen van 10." },
+  5:  { van: 0, tot: 1000,  groot: 100,  mid: 50,  klein: 10,  rond: 10,  marge: 10,  deler: 1,  tekst: "Tot 1000 in tientallen: 350 ligt precies tussen 300 en 400." },
+  6:  { van: 0, tot: 10000, groot: 1000, mid: 500, klein: 100, rond: 100, marge: 100, deler: 1,  tekst: "Tot 10.000 in honderdtallen." },
+  78: { van: 0, tot: 100,   groot: 10,   mid: 5,   klein: 1,   rond: 1,   marge: 1,   deler: 10, tekst: "Kommagetallen van 0 tot 10, in tienden: waar ligt 3,7?" },
+};
+
+let staat = { niveau: 4, van: 0, tot: 100, vol: "streepjes", modus: "zoek", digibord: false };
 try {
   const b = JSON.parse(localStorage.getItem(BEWAAR) || "{}");
-  ["van", "tot", "vol", "sprongen", "modus", "digibord"].forEach((k) => { if (k in b) staat[k] = b[k]; });
+  ["van", "tot", "vol", "modus", "digibord", "niveau"].forEach((k) => { if (k in b) staat[k] = b[k]; });
+  if (!("niveau" in b)) {
+    const g = JSON.parse(localStorage.getItem("blink-groep") || '""');
+    const naarNiveau = { "12": 3, "3": 3, "4": 4, "5": 5, "6": 6, "7": 78, "8": 78 };
+    staat.niveau = naarNiveau[g] || ({ 20: 3, 100: 4, 1000: 5 }[b.tot] || 4);
+  }
 } catch (e) {}
+if (staat.niveau !== null && !NIVEAUS[staat.niveau]) staat.niveau = 4;
+if (!["vrij", "zoek", "welk", "som"].includes(staat.modus)) staat.modus = "zoek";
+if (!["leeg", "streepjes", "getallen"].includes(staat.vol)) staat.vol = "streepjes";
 const bewaar = () => { try { localStorage.setItem(BEWAAR, JSON.stringify(staat)); } catch (e) {} };
 
-let merken = [];        // zelf geplaatste getallen
-let doel = null;        // bij "zoek het getal"
-let som = null;         // bij "sprongen bij een som"
-
-const maak = (tag, k) => { const e = document.createElementNS(NS, tag); Object.entries(k).forEach(([a, v]) => e.setAttribute(a, v)); return e; };
-const naarX = (getal) => L + (getal - staat.van) / (staat.tot - staat.van) * (R - L);
-const naarGetal = (x) => staat.van + (x - L) / (R - L) * (staat.tot - staat.van);
-
-function stapGrootte() {
-  const spanne = staat.tot - staat.van;
-  if (spanne <= 10) return 1;
-  if (spanne <= 20) return 1;
-  if (spanne <= 100) return 5;
-  if (spanne <= 200) return 10;
-  return 50;
+/* ---------- de schaal van de lijn ---------- */
+function schaal() {
+  if (NIVEAUS[staat.niveau]) return NIVEAUS[staat.niveau];
+  // eigen lijn: kies zelf mooie streepjes
+  const van = staat.van, tot = staat.tot, spanne = tot - van;
+  const mooi = [1, 5, 10, 50, 100, 500, 1000, 5000, 10000, 50000, 100000, 500000, 1000000];
+  const groot = mooi.find((n) => spanne / n <= 10) || 1000000;
+  const px = (k) => (R - L) * k / spanne;
+  const klein = [groot / 10, groot / 5, groot / 2, groot].find((k) => Number.isInteger(k) && px(k) >= 7) || groot;
+  const mid = (Number.isInteger(groot / 2) && (groot / 2) % klein === 0 && groot / 2 !== klein) ? groot / 2 : null;
+  return { van, tot, groot, mid, klein, rond: klein, marge: klein, deler: 1, tekst: "Eigen lijn van " + van + " tot " + tot + "." };
 }
+const S = () => schaal();
+const fmt = (u) => fmtMet(u, S());
+const naarX = (u) => L + (u - S().van) / (S().tot - S().van) * (R - L);
+const naarU = (x) => S().van + (x - L) / (R - L) * (S().tot - S().van);
+const tussen = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const rondAf = (u) => Math.round(u / S().rond) * S().rond;
+const isVeelvoud = (u, k) => k && Math.abs(u / k - Math.round(u / k)) < 1e-9;
+function hussel(l) { const u = [...l]; for (let i = u.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [u[i], u[j]] = [u[j], u[i]]; } return u; }
 
-function teken() {
-  const svg = $("lijn");
-  svg.innerHTML = "";
-  const spanne = staat.tot - staat.van;
+/* ---------- kleuren (licht en digibord) ---------- */
+const KLEUR = () => staat.digibord
+  ? { lijn: "#c7cdf0", groot: "#e3e7ff", mid: "#9aa3d6", klein: "#5d6799", tekst: "#e3e7ff", rand: "#a5b4fc", accent: "#a5b4fc", groen: "#4ade80", oranje: "#fbbf24", rood: "#f87171", pijl: "#f472b6", spook: "rgba(255,255,255,.35)", sprong: "#5eead4" }
+  : { lijn: "#28324c", groot: "#28324c", mid: "#6b7493", klein: "#b4bbd2", tekst: "#28324c", rand: "#4f46e5", accent: "#4f46e5", groen: "#16a34a", oranje: "#e48a12", rood: "#e2534a", pijl: "#db2777", spook: "rgba(79,70,229,.35)", sprong: "#0e9f9e" };
 
-  svg.appendChild(maak("line", { x1: L - 30, y1: Y, x2: R + 30, y2: Y, stroke: "#28324c", "stroke-width": 5, "stroke-linecap": "round" }));
-  svg.appendChild(maak("polygon", { points: `${R + 44},${Y} ${R + 24},${Y - 10} ${R + 24},${Y + 10}`, fill: "#28324c" }));
+/* ---------- toestand van de opdracht ---------- */
+let merken = [];          // vrij geplaatste getallen
+let doel = null;          // zoek: het getal; welk: de plek van de pijl
+let klik = null;          // zoek: waar geklikt is
+let opties = [], weg = [];
+let som = null, somStap = 0;
+let klaar = false, spook = null;
+let spel = { aan: false, soort: "zoek", uitslagen: [], mis: false, eind: false };
 
-  if (staat.vol !== "leeg") {
-    const stap = stapGrootte();
-    const klein = spanne <= 20 ? 1 : stap / 5;
-    const merkStap = spanne <= 10 ? 1 : spanne <= 20 ? 5 : stap;
-    for (let g = staat.van; g <= staat.tot + 0.001; g += klein) {
-      const groot = Math.abs(g / merkStap - Math.round(g / merkStap)) < 0.001;
-      const x = naarX(g);
-      svg.appendChild(maak("line", { x1: x, y1: Y - (groot ? 18 : 9), x2: x, y2: Y + (groot ? 18 : 9),
-        stroke: groot ? "#28324c" : "#aab2cc", "stroke-width": groot ? 4 : 2, "stroke-linecap": "round" }));
-      if ((spanne <= 20 || groot) && staat.vol === "getallen") {
-        const t = maak("text", { x, y: Y + 46, "text-anchor": "middle", "font-family": "Baloo 2, system-ui, sans-serif",
-          "font-size": spanne <= 20 ? 19 : 22, "font-weight": 800, fill: "#28324c" });
-        t.textContent = Math.round(g);
-        svg.appendChild(t);
-      }
+const maak = (tag, k, tekst) => {
+  const e = document.createElementNS(NS, tag);
+  Object.entries(k).forEach(([a, v]) => e.setAttribute(a, v));
+  if (tekst !== undefined) e.textContent = tekst;
+  return e;
+};
+const tekstEl = (x, y, t, maat, kleur, extra = {}) => maak("text", Object.assign({ x, y, "text-anchor": "middle",
+  "font-family": "Baloo 2, system-ui, sans-serif", "font-size": maat, "font-weight": 800, fill: kleur }, extra), t);
+
+/* Teken een getallenlijn in een svg. opties: {labels: "rand"|"groot"|"alle", kleuren} */
+function tekenLijn(svg, s, labels, k, y = Y) {
+  const spanne = s.tot - s.van;
+  const nx = (u) => L + (u - s.van) / spanne * (R - L);
+  svg.appendChild(maak("line", { x1: L - 34, y1: y, x2: R + 30, y2: y, stroke: k.lijn, "stroke-width": 5, "stroke-linecap": "round" }));
+  svg.appendChild(maak("path", { d: `M${R + 26} ${y - 11} L${R + 44} ${y} L${R + 26} ${y + 11}`, fill: "none", stroke: k.lijn, "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+  // passen de getallen niet naast elkaar? dan alleen om de andere een getal
+  const labelW = 12 * Math.max(fmtMet(s.tot, s).length, fmtMet(s.van, s).length);
+  const tussenruimte = (R - L) * (labels === "alle" ? s.klein : s.groot) / spanne;
+  const om = tussenruimte < labelW + 8 ? 2 : 1;
+  if (labels !== "leeg") {
+    const n = Math.round(spanne / s.klein);
+    for (let i = 0; i <= n; i++) {
+      const u = s.van + i * s.klein, x = nx(u);
+      const soort = isVeelvoud(u, s.groot) ? "groot" : (s.mid && isVeelvoud(u, s.mid)) ? "mid" : "klein";
+      const h = soort === "groot" ? 20 : soort === "mid" ? 14 : 8;
+      svg.appendChild(maak("line", { x1: x, y1: y - h, x2: x, y2: y + h, stroke: k[soort],
+        "stroke-width": soort === "groot" ? 4 : soort === "mid" ? 3 : 2, "stroke-linecap": "round" }));
+      const metLabel = labels === "alle" || (labels === "groot" && soort === "groot");
+      const nr = Math.round((u - s.van) / (labels === "alle" ? s.klein : s.groot));
+      const vrij = nx(s.tot) - x > labelW + 6 && x - nx(s.van) > labelW / 2 + 10;
+      if (metLabel && u !== s.van && u !== s.tot && nr % om === 0 && vrij) svg.appendChild(tekstEl(x, y + 48, fmtMet(u, s), 21, k.tekst));
     }
   }
-  // begin en eind altijd met getal
-  [staat.van, staat.tot].forEach((g) => {
-    const t = maak("text", { x: naarX(g), y: Y + 46, "text-anchor": "middle", "font-family": "Baloo 2, system-ui, sans-serif",
-      "font-size": 24, "font-weight": 800, fill: "#4f46e5" });
-    t.textContent = g;
-    svg.appendChild(t);
-  });
-
-  // sprongen bij een som
-  if (som && staat.sprongen) {
-    let positie = som.start;
-    som.stappen.forEach((s) => {
-      const x1 = naarX(positie), x2 = naarX(positie + s);
-      const hoogte = Math.min(70, 26 + Math.abs(x2 - x1) * .35);
-      svg.appendChild(maak("path", { d: `M ${x1} ${Y - 6} Q ${(x1 + x2) / 2} ${Y - hoogte} ${x2} ${Y - 6}`,
-        fill: "none", stroke: s >= 0 ? "#0e9f9e" : "#e2534a", "stroke-width": 4, "stroke-linecap": "round" }));
-      const label = maak("text", { x: (x1 + x2) / 2, y: Y - hoogte - 6, "text-anchor": "middle",
-        "font-family": "Baloo 2, system-ui, sans-serif", "font-size": 20, "font-weight": 800, fill: s >= 0 ? "#0b7c7b" : "#b3322b" });
-      label.textContent = (s >= 0 ? "+" : "−") + Math.abs(s);
-      svg.appendChild(label);
-      positie += s;
-    });
-    [som.start, positie].forEach((g, i) => {
-      svg.appendChild(maak("circle", { cx: naarX(g), cy: Y, r: 8, fill: i === 0 ? "#4f46e5" : "#0e9f9e" }));
-      const t = maak("text", { x: naarX(g), y: Y + 78, "text-anchor": "middle", "font-family": "Baloo 2, system-ui, sans-serif",
-        "font-size": 21, "font-weight": 800, fill: i === 0 ? "#4f46e5" : "#0b7c7b" });
-      t.textContent = g;
-      svg.appendChild(t);
-    });
-  }
-
-  // zelf geplaatste getallen
-  merken.forEach((m) => {
-    const x = naarX(m.getal);
-    svg.appendChild(maak("line", { x1: x, y1: Y - 34, x2: x, y2: Y + 34, stroke: m.kleur || "#4f46e5", "stroke-width": 3 }));
-    svg.appendChild(maak("circle", { cx: x, cy: Y, r: 9, fill: m.kleur || "#4f46e5" }));
-    const t = maak("text", { x, y: Y - 44, "text-anchor": "middle", "font-family": "Baloo 2, system-ui, sans-serif",
-      "font-size": 24, "font-weight": 800, fill: m.kleur || "#4f46e5" });
-    t.textContent = m.label ?? Math.round(m.getal);
-    svg.appendChild(t);
-  });
+  [s.van, s.tot].forEach((u) => svg.appendChild(tekstEl(nx(u), y + 48, fmtMet(u, s), 25, k.rand)));
 }
+const fmtMet = (u, s) => s.deler === 1 ? (Math.abs(u) >= 10000 ? u.toLocaleString("nl-NL") : String(u)) : Number.isInteger(u / s.deler) ? String(u / s.deler) : (u / s.deler).toFixed(1).replace(".", ",");
+const alleLabels = () => staat.vol === "getallen" && staat.niveau === 3 && ["vrij", "som"].includes(huidigeModus());
+// bij "welk getal?" is een lijn zonder streepjes niet te lezen: dan toch streepjes
+const labelStand = () => staat.vol === "leeg" ? (huidigeModus() === "welk" ? "rand" : "leeg") : staat.vol === "getallen" ? (alleLabels() ? "alle" : "groot") : "rand";
+// bij een lege lijn mag je bij "zoek" iets verder naast zitten
+const marge = () => staat.vol === "leeg" ? Math.max(S().marge, rondAf((S().tot - S().van) * .05)) : S().marge;
 
-$("lijn").addEventListener("click", (e) => {
-  const vak = $("lijn").getBoundingClientRect();
-  const x = (e.clientX - vak.left) / vak.width * 1000;
-  if (x < L - 40 || x > R + 40) return;
-  const ruw = naarGetal(Math.max(L, Math.min(R, x)));
-  const spanne = staat.tot - staat.van;
-  const rond = spanne <= 20 ? 1 : spanne <= 100 ? 1 : 5;
-  const getal = Math.round(ruw / rond) * rond;
-
-  if (staat.modus === "zoek" && doel !== null) {
-    const verschil = Math.abs(getal - doel);
-    const marge = Math.max(1, Math.round(spanne * 0.02));
-    $("melding").className = "melding " + (verschil <= marge ? "goed" : "fout");
-    $("melding").textContent = verschil <= marge
-      ? `Goed zo! Dat is ${doel}.`
-      : `Je klikte bij ${getal}. ${doel} ligt ${getal < doel ? "verderop" : "eerder"}.`;
-    merken = [{ getal, kleur: verschil <= marge ? "#16a34a" : "#e2534a" }, { getal: doel, kleur: "#4f46e5", label: doel }];
-    teken();
-    return;
+/* ---------- de opdrachten ---------- */
+function kiesGetal() {
+  // een getal op de lijn, niet op het begin of eind, en niet op een getal dat er al staat
+  const s = S();
+  for (let p = 0; p < 60; p++) {
+    const u = rondAf(tussen(s.van + s.rond, s.tot - s.rond));
+    if (u <= s.van || u >= s.tot) continue;
+    if (labelStand() === "groot" && isVeelvoud(u, s.groot)) continue;
+    if (staat.vol !== "getallen" && isVeelvoud(u, s.groot) && Math.random() < .7) continue;
+    return u;
   }
-  merken.push({ getal });
-  teken();
-});
+  return rondAf((s.van + s.tot) / 2 + s.rond);
+}
+function maakOpties(g) {
+  const s = S();
+  const kand = hussel([g + s.rond, g - s.rond, g + s.groot, g - s.groot, g + (s.mid || 2 * s.rond), g - (s.mid || 2 * s.rond), g + 2 * s.rond, g - 2 * s.rond])
+    .concat([3, -3, 4, -4].map((d) => g + d * s.rond));
+  const lijst = [g];
+  for (const c of kand) { if (lijst.length >= 4) break; if (c > s.van && c < s.tot && !lijst.includes(c)) lijst.push(c); }
+  return lijst.sort((a, b) => a - b);
+}
+function maakSom() {
+  const s = S(), spanne = s.tot - s.van;
+  const erbij = Math.random() < .65;
+  if (staat.niveau === 3) {
+    // via het tiental: 8 + 5 = 8 + 2 + 3
+    let a, b;
+    do { a = tussen(3, 9); b = tussen(3, 9); } while (a + b < 11 || a + b > 18);
+    if (erbij) return { start: a, teken: "+", getal: b, stappen: [10 - a, b - (10 - a)] };
+    const c = a + b; return { start: c, teken: "−", getal: b, stappen: [-(c - 10), -(b - (c - 10))] };
+  }
+  const r = (lo, hi) => Math.round(tussen(Math.ceil(lo / s.rond), Math.floor(hi / s.rond))) * s.rond;
+  let a, b;
+  for (let p = 0; p < 100; p++) {
+    a = r(s.van + spanne * .1, s.van + spanne * .6);
+    b = r(s.groot + s.rond, spanne * .38);
+    if (a + b <= s.tot - s.rond && !isVeelvoud(b, s.groot) && !isVeelvoud(a, s.groot)) break;
+  }
+  // eerst de sprongen van een tiental (of honderdtal ...), daarna de rest in één sprong
+  const stappen = [], aantal = Math.floor(b / s.groot), rest = b - aantal * s.groot;
+  if (aantal <= 4) for (let i = 0; i < aantal; i++) stappen.push(s.groot); else stappen.push(aantal * s.groot);
+  if (rest) stappen.push(rest);
+  if (erbij) return { start: a, teken: "+", getal: b, stappen };
+  return { start: a + b, teken: "−", getal: b, stappen: stappen.map((x) => -x) };
+}
 
 function nieuweOpdracht() {
-  merken = []; som = null; doel = null;
-  $("melding").textContent = ""; $("melding").className = "melding";
-  const spanne = staat.tot - staat.van;
-  if (staat.modus === "zoek") {
-    const rond = spanne <= 20 ? 1 : spanne <= 100 ? 1 : 5;
-    doel = Math.round((staat.van + Math.random() * spanne) / rond) * rond;
-    $("opdracht").textContent = `Waar ligt ${doel}? Klik op de lijn.`;
-  } else if (staat.modus === "som") {
-    const start = Math.round(staat.van + Math.random() * spanne * .5);
-    const rest = Math.max(2, Math.round(Math.random() * Math.min(spanne - (start - staat.van), spanne * .45)));
-    const erbij = Math.random() < .75;
-    const stappen = [];
-    let over = rest;
-    const tienen = Math.floor(over / 10);
-    if (tienen > 0) { stappen.push((erbij ? 1 : -1) * tienen * 10); over -= tienen * 10; }
-    if (over > 0) stappen.push((erbij ? 1 : -1) * over);
-    som = { start: erbij ? start : start + rest, stappen };
-    const eind = som.stappen.reduce((a, b) => a + b, som.start);
-    $("opdracht").textContent = `${som.start} ${erbij ? "+" : "−"} ${rest} = ${eind}`;
-  } else {
-    $("opdracht").textContent = "Klik op de lijn om een getal te plaatsen.";
-  }
+  merken = []; doel = null; klik = null; opties = []; weg = []; som = null; somStap = 0; klaar = false; spook = null;
+  spel.mis = false;
+  melding("", "");
+  const m = huidigeModus();
+  if (m === "zoek") doel = kiesGetal();
+  if (m === "welk") { doel = kiesGetal(); opties = maakOpties(doel); }
+  if (m === "som") som = maakSom();
   teken();
 }
+const huidigeModus = () => spel.aan ? spel.soort : staat.modus;
 
-$("bereikSeg").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-tot]"); if (!b) return;
-  staat.van = Number(b.dataset.van); staat.tot = Number(b.dataset.tot);
-  $("van").value = staat.van; $("tot").value = staat.tot;
-  [...document.querySelectorAll("#bereikSeg button")].forEach((x) => x.classList.toggle("aan", Number(x.dataset.tot) === staat.tot && Number(x.dataset.van) === staat.van));
-  bewaar(); nieuweOpdracht();
+/* ---------- tekenen ---------- */
+function teken() {
+  const svg = $("lijn"), k = KLEUR(), s = S(), m = huidigeModus();
+  maatLijn($("lijnvak").clientWidth < 600);
+  svg.innerHTML = "";
+  tekenLijn(svg, s, labelStand(), k);
+
+  // spookstreepje onder de muis
+  if (spook !== null && !klaar && (m === "zoek" || m === "vrij")) {
+    const x = naarX(spook);
+    svg.appendChild(maak("line", { x1: x, y1: Y - 30, x2: x, y2: Y + 30, stroke: k.spook, "stroke-width": 4, "stroke-linecap": "round" }));
+    if (m === "vrij") svg.appendChild(tekstEl(x, Y - 40, fmt(spook), 22, k.spook));
+  }
+
+  if (m === "vrij") merken.forEach((u) => vlag(svg, u, fmt(u), k.accent));
+
+  if (m === "zoek" && klik !== null) {
+    const goed = Math.abs(klik - doel) <= marge();
+    if (!goed) {
+      // laat de afstand zien
+      const x1 = naarX(klik), x2 = naarX(doel);
+      svg.appendChild(maak("path", { d: `M${x1} ${Y + 66} V${Y + 74} H${x2} V${Y + 66}`, fill: "none", stroke: k.oranje, "stroke-width": 3, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+      // labels uit elkaar schuiven als ze elkaar raken
+      const bw = (u) => 18 + 12.5 * fmt(u).length;
+      const nodig = (bw(doel) + bw(klik)) / 2 + 8, afstand = Math.abs(x2 - x1);
+      const schuif = afstand < nodig ? (nodig - afstand) / 2 : 0, rechts = x2 > x1 ? 1 : -1;
+      vlag(svg, doel, fmt(doel), k.groen, false, schuif * rechts);
+      vlag(svg, klik, fmt(klik), k.oranje, false, -schuif * rechts);
+    } else vlag(svg, doel, fmt(doel), k.groen);
+  }
+
+  if (m === "welk" && doel !== null) {
+    const x = naarX(doel);
+    svg.appendChild(maak("path", { d: `M${x} ${Y - 10} l-13 -22 h26 z`, fill: klaar ? k.groen : k.pijl }));
+    const t = klaar ? fmt(doel) : "?", w = Math.max(56, 24 + 15 * t.length);
+    svg.appendChild(maak("rect", { x: x - w / 2, y: Y - 82, width: w, height: 44, rx: 13, fill: klaar ? k.groen : k.pijl }));
+    svg.appendChild(tekstEl(x, Y - 50, t, 27, "#fff"));
+  }
+
+  if (m === "som" && som) {
+    let pos = som.start;
+    const punten = [pos];
+    som.stappen.slice(0, somStap).forEach((st) => {
+      const x1 = naarX(pos), x2 = naarX(pos + st);
+      const hoogte = Math.min(84, 28 + Math.abs(x2 - x1) * .32);
+      const kleur = st > 0 ? k.sprong : k.rood;
+      svg.appendChild(maak("path", { d: `M ${x1} ${Y - 8} Q ${(x1 + x2) / 2} ${Y - hoogte * 1.6} ${x2} ${Y - 8}`, fill: "none", stroke: kleur, "stroke-width": 4.5, "stroke-linecap": "round" }));
+      svg.appendChild(maak("path", { d: `M${x2} ${Y - 8} l${st > 0 ? -12 : 12} -7 M${x2} ${Y - 8} l${st > 0 ? -3 : 3} -14`, stroke: kleur, "stroke-width": 4, "stroke-linecap": "round" }));
+      svg.appendChild(tekstEl((x1 + x2) / 2, Y - hoogte * .8 - 14, (st > 0 ? "+" : "−") + fmt(Math.abs(st)), 20, kleur));
+      pos += st; punten.push(pos);
+    });
+    // getallen onder de lijn; als ze te dicht bij elkaar staan, om en om een rij lager
+    let vorigeX = -999, rij = 0;
+    const laatste = somStap >= som.stappen.length ? punten.length - 1 : -1;
+    punten.forEach((u, i) => {
+      const x = naarX(u), w = 14 + 11 * fmt(u).length;
+      rij = Math.abs(x - vorigeX) < w + 6 ? 1 - rij : 0; vorigeX = x;
+      const kleur = i === 0 ? k.accent : i === laatste ? k.sprong : k.mid;
+      svg.appendChild(maak("circle", { cx: x, cy: Y, r: i === 0 || i === laatste ? 9 : 7, fill: kleur }));
+      svg.appendChild(tekstEl(x, Y + 84 + rij * 24, fmt(u), i === 0 || i === laatste ? 21 : 18, kleur));
+    });
+  }
+
+  // opdrachttekst en knoppen
+  $("opdracht").innerHTML = opdrachtTekst(m);
+  $("keuzes").innerHTML = m === "welk" && !klaar ? opties.map((u) =>
+    '<button class="keuze' + (weg.includes(u) ? " weg" : "") + '" type="button" data-u="' + u + '">' + fmt(u) + "</button>").join("") : "";
+  $("somKnoppen").classList.toggle("uit", m !== "som");
+  if (som) {
+    $("sprongKnop").disabled = somStap >= som.stappen.length;
+    $("allesKnop").disabled = somStap >= som.stappen.length;
+  }
+  $("wisKnop").classList.toggle("uit", m !== "vrij");
+  toonSpel();
+}
+function vlag(svg, u, label, kleur, laag, dx = 0) {
+  const x = naarX(u), top = laag ? Y - 44 : Y - 62, lx = x + dx;
+  svg.appendChild(maak("path", { d: `M${lx} ${top + 10} L${lx} ${top + 22} L${x} ${top + 34} L${x} ${Y + 22}`, fill: "none", stroke: kleur, "stroke-width": 3.5, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+  svg.appendChild(maak("circle", { cx: x, cy: Y, r: 9, fill: kleur }));
+  const w = 18 + 12.5 * String(label).length;
+  svg.appendChild(maak("rect", { x: lx - w / 2, y: top - 22, width: w, height: 34, rx: 11, fill: kleur }));
+  svg.appendChild(tekstEl(lx, top + 3, label, 22, "#fff"));
+}
+function opdrachtTekst(m) {
+  if (m === "vrij") return "Klik op de lijn om een getal te zetten.";
+  if (m === "zoek") return (klaar ? "Hier ligt " : "Waar ligt ") + '<span class="getal">' + fmt(doel) + "</span>" + (klaar ? "" : "?");
+  if (m === "welk") return klaar ? "De pijl staat bij <span class=\"getal\">" + fmt(doel) + "</span>" : "Welk getal hoort bij de pijl?";
+  if (m === "som" && som) {
+    const eind = som.stappen.reduce((a, b) => a + b, som.start);
+    return fmt(som.start) + " " + som.teken + " " + fmt(som.getal) + " = " + (somStap >= som.stappen.length ? '<span class="getal">' + fmt(eind) + "</span>" : '<span class="vraagteken">?</span>');
+  }
+  return "";
+}
+function melding(t, soort) { $("melding").className = "melding " + soort; $("melding").textContent = t; }
+
+/* ---------- klikken op de lijn ---------- */
+function uitEvent(e) {
+  const vak = $("lijn").getBoundingClientRect();
+  const x = (e.clientX - vak.left) / vak.width * W;
+  if (x < L - 40 || x > R + 40) return null;
+  return Math.max(S().van, Math.min(S().tot, rondAf(naarU(Math.max(L, Math.min(R, x))))));
+}
+$("lijn").addEventListener("mousemove", (e) => {
+  const m = huidigeModus(); if (!(m === "zoek" || m === "vrij") || klaar) return;
+  const u = uitEvent(e); if (u === spook) return; spook = u; teken();
 });
-$("eigenKnop").addEventListener("click", () => {
-  const van = Number($("van").value), tot = Number($("tot").value);
-  if (!(tot > van)) { $("melding").className = "melding fout"; $("melding").textContent = "Het eindgetal moet groter zijn dan het begingetal."; return; }
-  staat.van = van; staat.tot = tot;
-  [...document.querySelectorAll("#bereikSeg button")].forEach((x) => x.classList.remove("aan"));
-  bewaar(); nieuweOpdracht();
+$("lijn").addEventListener("mouseleave", () => { if (spook !== null) { spook = null; teken(); } });
+$("lijn").addEventListener("click", (e) => {
+  const u = uitEvent(e); if (u === null) return;
+  const m = huidigeModus(), s = S();
+  if (m === "vrij") { if (!merken.includes(u)) merken.push(u); spook = null; teken(); return; }
+  if (m !== "zoek" || klaar) return;
+  klik = u; klaar = true; spook = null;
+  const verschil = Math.abs(u - doel);
+  const goed = verschil <= marge();
+  if (spel.aan) spel.uitslagen.push(goed ? "goed" : "fout");
+  teken();
+  if (goed) {
+    melding(verschil === 0 ? "Precies goed!" : "Goed! Je zat er maar " + fmt(verschil) + " naast.", "goed");
+    piep(true); if (spel.aan) feest();
+  } else {
+    melding("Je klikte bij " + fmt(u) + ". Dat is " + fmt(verschil) + " " + (u < doel ? "te weinig" : "te veel") + ".", "fout");
+    piep(false); schud();
+  }
+});
+$("keuzes").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-u]"); if (!b || klaar) return;
+  const u = Number(b.dataset.u);
+  if (u === doel) {
+    klaar = true;
+    if (spel.aan) spel.uitslagen.push(spel.mis ? "fout" : "goed");
+    teken(); melding(spel.mis ? "Klopt! Nu heb je hem." : "Goed zo!", "goed"); piep(true);
+    if (spel.aan && !spel.mis) feest();
+  } else {
+    spel.mis = true; weg.push(u); teken(); piep(false); schud();
+    const vanaf = Math.max(S().van, Math.floor(doel / S().groot) * S().groot);
+    const tip = isVeelvoud(doel, S().groot) ? "Tel de lange streepjes vanaf " + fmt(S().van) + "." : "Tel de streepjes vanaf " + fmt(vanaf) + ".";
+    melding("Niet " + fmt(u) + ": de pijl staat verder naar " + (u < doel ? "rechts" : "links") + ". " + tip, "fout");
+  }
+});
+$("sprongKnop").addEventListener("click", () => {
+  if (!som || somStap >= som.stappen.length) return;
+  somStap++; teken();
+  if (somStap >= som.stappen.length) { melding("Zo kom je op het antwoord: elke sprong is een stukje van de som.", "goed"); piep(true); }
+});
+$("allesKnop").addEventListener("click", () => { if (!som) return; somStap = som.stappen.length; teken(); melding("Zo kom je op het antwoord: elke sprong is een stukje van de som.", "goed"); });
+$("wisKnop").addEventListener("click", () => { merken = []; teken(); });
+
+/* ---------- oefenen met 10 ---------- */
+function toonSpel() {
+  $("spelbalk").classList.toggle("uit", !spel.aan);
+  $("eind").classList.toggle("uit", !spel.eind);
+  $("spelInhoud").classList.toggle("uit", spel.eind);
+  $("stopje").classList.toggle("uit", spel.eind);
+  const m = huidigeModus();
+  if (!spel.aan) {
+    $("nieuwKnop").classList.toggle("uit", m === "vrij");
+    $("nieuwKnop").textContent = m === "som" ? "↻ Nieuwe som" : "↻ Nieuw getal";
+    return;
+  }
+  const nr = Math.min(spel.uitslagen.length + (klaar ? 0 : 1), RONDES);
+  $("rondeTekst").textContent = spel.eind ? "Klaar!" : "Vraag " + nr + " van " + RONDES;
+  let p = "";
+  for (let i = 0; i < RONDES; i++) {
+    const u = spel.uitslagen[i];
+    p += '<i class="' + (u || (!spel.eind && i === spel.uitslagen.length ? "nu" : "")) + '"></i>';
+  }
+  $("puntjes").innerHTML = p;
+  $("nieuwKnop").classList.toggle("uit", !klaar);
+  $("nieuwKnop").textContent = spel.uitslagen.length >= RONDES ? "⭐ Bekijk je sterren" : "Volgende →";
+}
+function startSpel(soort) {
+  spel = { aan: true, soort, uitslagen: [], mis: false, eind: false };
+  zetKnoppen(); nieuweOpdracht(); toonUitlegEenKeer();
+  $("spelkaart").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+}
+function stopSpel() { spel = { aan: false, soort: "zoek", uitslagen: [], mis: false, eind: false }; zetKnoppen(); nieuweOpdracht(); }
+function volgende() {
+  if (spel.aan && !klaar) return;
+  if (spel.aan && spel.uitslagen.length >= RONDES) { toonEind(); return; }
+  nieuweOpdracht();
+}
+function toonEind() {
+  spel.eind = true;
+  const n = spel.uitslagen.filter((u) => u === "goed").length;
+  const sterren = n >= 9 ? 3 : n >= 6 ? 2 : 1;
+  $("sterren").innerHTML = [1, 2, 3].map((i) => '<span class="' + (i <= sterren ? "" : "leeg") + '">⭐</span>').join("");
+  $("eindTekst").textContent = n === RONDES ? "Wauw! Alle 10 in één keer goed!"
+    : n >= 9 ? n + " van de 10 in één keer goed. Topper!"
+    : n >= 6 ? n + " van de 10 in één keer goed. Goed bezig!"
+    : n + " van de 10 in één keer goed. Oefen nog een rondje!";
+  $("eindSub").textContent = spel.soort === "zoek"
+    ? "Groen betekent: in één keer op de goede plek geklikt."
+    : "Groen betekent: in één keer het goede getal gekozen.";
+  toonSpel();
+  if (sterren === 3) setTimeout(feest, 250);
+  piep(true);
+}
+function feest() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const vak = $("spelkaart"), kleuren = ["#22c55e", "#f6b93b", "#4f46e5", "#0e9f9e", "#e45b5b", "#f29bb8"];
+  for (let i = 0; i < 28; i++) {
+    const c = document.createElement("i");
+    c.className = "confetti";
+    const hoek = Math.random() * Math.PI * 2, afstand = 90 + Math.random() * 140;
+    c.style.setProperty("--x", Math.cos(hoek) * afstand + "px");
+    c.style.setProperty("--y", Math.sin(hoek) * afstand * 0.8 - 30 + "px");
+    c.style.setProperty("--r", (Math.random() * 720 - 360) + "deg");
+    c.style.background = kleuren[i % kleuren.length];
+    c.style.animationDelay = Math.random() * 0.12 + "s";
+    vak.appendChild(c);
+    setTimeout(() => c.remove(), 1400);
+  }
+}
+function schud() { const v = $("lijnvak"); v.classList.remove("schud"); void v.offsetWidth; v.classList.add("schud"); }
+function piep(hoog) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = "sine"; osc.frequency.value = hoog ? 700 : 250;
+    gain.gain.setValueAtTime(0, ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(.1, ctx.currentTime + .015);
+    gain.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + (hoog ? .18 : .26));
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + .3);
+    setTimeout(() => ctx.close(), 700);
+  } catch (e) {}
+}
+function toonUitlegEenKeer() {
+  const sleutel = "blink-getallenlijn-uitleg-" + spel.soort;
+  try { if (localStorage.getItem(sleutel)) return; localStorage.setItem(sleutel, "1"); } catch (e) {}
+  const s = S(), lang = { 3: "0, 10 en 20", 4: "de tientallen", 5: "de honderdtallen", 6: "de duizendtallen", 78: "de hele getallen" }[staat.niveau];
+  $("uitlegTekst").innerHTML = "Er komen 10 vragen. "
+    + (spel.soort === "zoek" ? "Je ziet een getal. <b>Klik op de lijn</b> waar dat getal hoort." : "Op de lijn staat een <b>roze pijl</b>. Kies het getal dat daar hoort.")
+    + "<br><br>"
+    + (lang ? "Kijk goed naar de streepjes: de lange zijn " + lang + ". " : "Kijk goed naar de streepjes. ")
+    + 'In één keer goed? Dan wordt het puntje <b style="color:#16a34a">groen</b>.';
+  $("uitlegScherm").classList.remove("uit"); $("uitlegOke").focus();
+}
+
+/* ---------- het werkblad ---------- */
+function printLijn(s, items, pijlen) {
+  const k = { lijn: "#28324c", groot: "#28324c", mid: "#6b7493", klein: "#9aa3bd", tekst: "#28324c", rand: "#28324c" };
+  const svg = maak("svg", { viewBox: "0 0 1000 165", "aria-hidden": "true" });
+  tekenLijn(svg, s, "groot", k, 100);
+  if (pijlen) items.forEach((u, i) => {
+    const x = L + (u - s.van) / (s.tot - s.van) * (R - L);
+    svg.appendChild(maak("path", { d: `M${x} 86 l-10 -18 h20 z`, fill: "#28324c" }));
+    svg.appendChild(maak("line", { x1: x, y1: 68, x2: x, y2: 46, stroke: "#28324c", "stroke-width": 3 }));
+    svg.appendChild(tekstEl(x, 36, "abc"[i], 24, "#28324c"));
+  });
+  return svg.outerHTML;
+}
+function vulPrintblad() {
+  const s = S(), oud = [W, L, R];
+  W = 1000; L = 70; R = 930;
+  let html = "";
+  for (let n = 0; n < 6; n++) {
+    const pijlen = n % 2 === 0;
+    const items = [];
+    let p = 0;
+    while (items.length < 3 && p++ < 200) {
+      const u = kiesGetal();
+      if (isVeelvoud(u, s.groot)) continue;
+      if (items.every((v) => Math.abs(v - u) >= 3 * s.klein)) items.push(u);
+    }
+    items.sort((a, b) => a - b);
+    html += '<div class="printitem"><div class="pvraag"><b>' + (n + 1) + ".</b> " + (pijlen
+      ? "Welk getal hoort bij de pijl?"
+      : "Zet een pijltje bij " + items.slice(0, -1).map(fmt).join(s.deler > 1 ? "; " : ", ") + " en " + fmt(items[items.length - 1]) + ".") + "</div>"
+      + printLijn(s, pijlen ? hussel(items) : items, pijlen)
+      + (pijlen ? '<div class="pantw"><span>a = ______</span><span>b = ______</span><span>c = ______</span></div>' : "") + "</div>";
+  }
+  $("printblad").innerHTML = html;
+  [W, L, R] = oud;
+  $("printTitel").textContent = "Getallenlijn" + (staat.niveau ? " · " + ({ 78: "groep 7-8" }[staat.niveau] || "groep " + staat.niveau) : "");
+}
+
+/* ---------- instellingen ---------- */
+function zetKnoppen() {
+  document.querySelectorAll("#niveauSeg button").forEach((x) => x.classList.toggle("aan", Number(x.dataset.niveau) === staat.niveau));
+  document.querySelectorAll("#volSeg button").forEach((x) => x.classList.toggle("aan", x.dataset.vol === staat.vol));
+  document.querySelectorAll("#modusSeg button").forEach((x) => x.classList.toggle("aan", x.dataset.modus === huidigeModus()));
+  $("niveauUitleg").textContent = S().tekst;
+  $("van").value = S().van / S().deler;
+  $("tot").value = S().tot / S().deler;
+}
+$("niveauSeg").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-niveau]"); if (!b) return;
+  staat.niveau = Number(b.dataset.niveau); zetKnoppen(); bewaar();
+  if (spel.aan) startSpel(spel.soort); else nieuweOpdracht();
 });
 $("volSeg").addEventListener("click", (e) => {
   const b = e.target.closest("[data-vol]"); if (!b) return;
-  staat.vol = b.dataset.vol;
-  [...document.querySelectorAll("#volSeg button")].forEach((x) => x.classList.toggle("aan", x.dataset.vol === staat.vol));
-  bewaar(); teken();
+  staat.vol = b.dataset.vol; zetKnoppen(); bewaar();
+  if (spel.aan) startSpel(spel.soort); else nieuweOpdracht();
 });
 $("modusSeg").addEventListener("click", (e) => {
   const b = e.target.closest("[data-modus]"); if (!b) return;
-  staat.modus = b.dataset.modus;
-  [...document.querySelectorAll("#modusSeg button")].forEach((x) => x.classList.toggle("aan", x.dataset.modus === staat.modus));
-  bewaar(); nieuweOpdracht();
+  staat.modus = b.dataset.modus; bewaar();
+  if (spel.aan) spel = { aan: false, soort: "zoek", uitslagen: [], mis: false, eind: false };
+  zetKnoppen(); nieuweOpdracht();
 });
-$("sprongChip").addEventListener("click", () => { staat.sprongen = !staat.sprongen; $("sprongChip").classList.toggle("aan", staat.sprongen); bewaar(); teken(); });
-$("nieuwKnop").addEventListener("click", nieuweOpdracht);
-$("wisKnop").addEventListener("click", () => { merken = []; som = null; $("melding").textContent = ""; teken(); });
+$("eigenKnop").addEventListener("click", () => {
+  const van = Math.round(Number($("van").value)), tot = Math.round(Number($("tot").value));
+  if (!(tot - van >= 5)) { melding("Het eindgetal moet minstens 5 groter zijn dan het begingetal.", "fout"); return; }
+  if (tot - van > 1000000) { melding("Kies een lijn van hooguit 1.000.000 lang.", "fout"); return; }
+  staat.niveau = null; staat.van = van; staat.tot = tot; zetKnoppen(); bewaar();
+  if (spel.aan) startSpel(spel.soort); else nieuweOpdracht();
+});
+document.querySelectorAll("[data-start]").forEach((b) => b.addEventListener("click", () => startSpel(b.dataset.start)));
+$("stopje").addEventListener("click", stopSpel);
+$("stopKnop").addEventListener("click", stopSpel);
+$("opnieuwKnop").addEventListener("click", () => startSpel(spel.soort));
+$("nieuwKnop").addEventListener("click", volgende);
+$("uitlegOke").addEventListener("click", () => $("uitlegScherm").classList.add("uit"));
+$("uitlegScherm").addEventListener("click", (e) => { if (e.target.id === "uitlegScherm") $("uitlegScherm").classList.add("uit"); });
 $("digibordKnop").addEventListener("click", () => {
   staat.digibord = !staat.digibord;
   document.body.classList.toggle("digibord", staat.digibord);
   $("digibordKnop").textContent = staat.digibord ? "☀️ Gewoon" : "🌙 Digibord";
-  bewaar();
+  bewaar(); teken();
 });
+$("alleenKnop").addEventListener("click", () => document.body.classList.toggle("alleenlijn"));
 $("schermKnop").addEventListener("click", () => {
   if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.();
 });
+$("printKnop").addEventListener("click", () => { vulPrintblad(); window.print(); });
+window.addEventListener("beforeprint", vulPrintblad);
+let smalNu = null;
+window.addEventListener("resize", () => { const smal = $("lijnvak").clientWidth < 600; if (smal !== smalNu) { smalNu = smal; teken(); } });
+document.addEventListener("keydown", (e) => {
+  if (e.target.closest && e.target.closest("input")) return;
+  if (e.code === "Space") { e.preventDefault(); if (huidigeModus() === "som" && som && somStap < som.stappen.length) $("sprongKnop").click(); else if (!spel.eind && huidigeModus() !== "vrij") volgende(); }
+  if (e.key === "Escape") { document.body.classList.remove("alleenlijn"); $("uitlegScherm").classList.add("uit"); }
+});
 
-$("van").value = staat.van; $("tot").value = staat.tot;
-[...document.querySelectorAll("#bereikSeg button")].forEach((x) => x.classList.toggle("aan", Number(x.dataset.tot) === staat.tot && Number(x.dataset.van) === staat.van));
-[...document.querySelectorAll("#volSeg button")].forEach((x) => x.classList.toggle("aan", x.dataset.vol === staat.vol));
-[...document.querySelectorAll("#modusSeg button")].forEach((x) => x.classList.toggle("aan", x.dataset.modus === staat.modus));
-$("sprongChip").classList.toggle("aan", staat.sprongen);
+zetKnoppen();
 if (staat.digibord) { document.body.classList.add("digibord"); $("digibordKnop").textContent = "☀️ Gewoon"; }
 nieuweOpdracht();
-$("printKnop").addEventListener("click", () => window.print());
+vulPrintblad();
 </script>
 </body>
 </html>
