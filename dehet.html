@@ -522,7 +522,7 @@ function vraagDeHet(niveau) {
 function tekenDeHet(v, veld) {
   veld.innerHTML = (v.plaatje ? '<div class="plaatje">' + v.plaatje + "</div>" : '<div class="vraagtekst klein">Is het de of het?</div>')
     + '<div class="woordregel"><span class="lw" id="lwVak">?</span> <span class="woordgroot">' + esc(v.woord) + "</span> " + E.spreekKnop(v.woord) + "</div>";
-  const tip = v.verklein ? "Een verkleinwoord krijgt altijd <b>het</b>: het " + v.woord + ", ook al is het <b>" + v.basisLw + "</b> " + v.basis + "."
+  const tip = v.verklein ? "Een verkleinwoord krijgt altijd <b>het</b>: het " + v.woord + (v.basisLw === "de" ? ", ook al is het <b>de</b> " + v.basis : "") + "."
     : v.isBasis ? (v.lw === "de" ? "Pas op: het verkleinwoord is wel <b>het</b> " + v.vk + "." : "En klein: het " + v.vk + ".")
     : "";
   veld.appendChild(keuzeKnoppen([{ tekst: "de", goed: v.lw === "de" }, { tekst: "het", goed: v.lw === "het" }],
