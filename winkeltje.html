@@ -216,6 +216,17 @@
     .lade .geldknop:hover, .toonbank .gelegd:hover, .knop:hover{transform:none;}
     .confetti, .etalage .plaatje, .schud{animation:none !important;} .confetti{display:none;}
   }
+
+  /* logo: eigen icoon in een wit tegeltje, net als op de startpagina */
+  .kop .logo{background:#fff !important; border:none !important; box-shadow:0 4px 0 rgba(30,27,110,.2), 0 10px 22px rgba(20,24,80,.18);}
+  .kop .logo svg{width:72%; height:72%; display:block;}
+
+  /* digibord: knoppen en links goed leesbaar op de donkere achtergrond */
+  @media screen{
+    body.digibord .seg button, body.digibord .chip{color:#eef1ff;}
+    body.digibord .seg button.aan{color:#fff;}
+    body.digibord .voet a, body.digibord footer a{color:#a5b4fc;}
+  }
 </style>
 </head>
 <body>
@@ -226,7 +237,7 @@
   </div>
 
   <header class="kop">
-    <span class="logo" aria-hidden="true">🛒</span>
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=4#winkeltje"/></svg></span>
     <div class="tekst">
       <div class="eyebrow">Lesmateriaal Blink · groep 3 tot en met 6</div>
       <h1>Het winkeltje</h1>

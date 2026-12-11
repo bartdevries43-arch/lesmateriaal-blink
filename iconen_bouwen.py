@@ -130,6 +130,13 @@ ICONEN = {
 "murdokumaken": grid(6, 6, 4, 11) + f'''<circle cx="13" cy="13" r="2.4" fill="{R}" stroke="none"/><circle cx="35" cy="24" r="2.4" fill="{P}" stroke="none"/>
 <circle cx="24" cy="36" r="9" fill="#dfeefe" stroke-width="3"/><path d="M17.5 42.5L10 50" stroke-width="4.5"/>''' + POTLOOD,
 # ---------------- klas en sfeer
+"dagstarter": f'''<rect x="8" y="12" width="48" height="44" rx="7" fill="{W}"/><path d="M8 19a7 7 0 0 1 7-7h34a7 7 0 0 1 7 7v7H8z" fill="{G}"/>
+<path d="M20 6v11M44 6v11" stroke-width="3.2"/><circle cx="32" cy="42" r="7" fill="{Y}"/>
+<path d="M32 30v3M32 51v3M20 42h3M41 42h3M23.5 33.5l2 2M38.5 48.5l2 2M40.5 33.5l-2 2M25.5 48.5l-2 2" stroke="{O}" stroke-width="2.4"/>''',
+"maken": f'''<rect x="8" y="34" width="44" height="14" rx="3" fill="{Y}" transform="rotate(-38 30 41)"/>
+<path d="M16.5 45.5l4 5M23.5 40l2.5 3.2M30 34.5l4 5M37 29l2.5 3.2M43.5 23.5l4 5" stroke-width="2" transform="rotate(0)"/>
+<path d="M14 12l30 30 6 12-12-6-30-30z" fill="{B}"/><path d="M44 42l-6 6M8 18l6-6" /><path d="M14 12l-6 6" stroke-width="2.6"/>
+<path d="M46.5 50.5l3.5 3.5" stroke-width="3"/>''',
 "timer": f'''<path d="M16 8h32M16 56h32"/><path d="M20 8c0 14 10 16 10 24S20 42 20 56h24c0-14-10-16-10-24s10-10 10-24z" fill="{W}"/>
 <path d="M24 50c2-4 6-6 8-6s6 2 8 6z" fill="{Y}" stroke="none"/><path d="M25 18h14c-2 5-5 7-7 9-2-2-5-4-7-9z" fill="{Y}" stroke="none"/>
 <path d="M32 34v8" stroke="{Y}" stroke-width="2" stroke-dasharray="1 3"/>''',

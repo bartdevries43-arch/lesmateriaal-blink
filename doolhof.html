@@ -118,12 +118,16 @@
   @media print{ .doolhof:not(.groot) .doolhofsvg{width:100%; max-width:none; height:10cm;} }
   .velkop{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:6px;}
   .velkop .tel{font-size:13.5px; color:var(--muted);}
+
+  /* logo: eigen icoon in een wit tegeltje, net als op de startpagina */
+  .kop .logo{background:#fff !important; border:none !important; box-shadow:0 4px 0 rgba(30,27,110,.2), 0 10px 22px rgba(20,24,80,.18);}
+  .kop .logo svg{width:72%; height:72%; display:block;}
 </style>
 </head>
 <body>
 <div class="app">
   <header class="kop">
-    <span class="logo" aria-hidden="true">🌀</span>
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=4#doolhof"/></svg></span>
     <div class="tekst">
       <div class="eyebrow">Lesmateriaal Blink · puzzels</div>
       <h1>Doolhof maken</h1>

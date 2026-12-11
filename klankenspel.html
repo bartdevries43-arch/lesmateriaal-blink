@@ -116,6 +116,10 @@
     @page{size:A4 portrait; margin:14mm;}
   }
   a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible{outline:3px solid rgba(79,70,229,.45); outline-offset:3px;}
+
+  /* logo: eigen icoon in een wit tegeltje, net als op de startpagina */
+  .kop .logo{background:#fff !important; border:none !important; box-shadow:0 4px 0 rgba(30,27,110,.2), 0 10px 22px rgba(20,24,80,.18);}
+  .kop .logo svg{width:72%; height:72%; display:block;}
 </style>
 </head>
 <body>
@@ -127,7 +131,7 @@
 
   <header class="kop">
     <div class="kop-merk">
-      <span class="logo">🔤</span>
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=4#klankenspel"/></svg></span>
       <div><div class="eyebrow">Lesmateriaal Blink · groep 1-2 en 3</div><h1>Klankenspel</h1></div>
     </div>
     <div class="lead">Spelen met klanken op het digibord: rijmen, de beginklank horen en woorden hakken en plakken. Zo leggen kleuters en starters in groep 3 de basis voor het leren lezen.</div>

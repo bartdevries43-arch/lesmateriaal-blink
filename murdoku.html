@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Murdoku · Lesmateriaal Blink</title>
+<title>Murdoku maken · Lesmateriaal Blink</title>
 <meta name="description" content="Maak zelf detective-logicapuzzels: los met de aanwijzingen drie kruistabellen op en ontdek wie de dader is. Elke zaak heeft precies één oplossing. Met antwoordblad en herhaalcode.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -144,15 +144,19 @@
   .zaak .dader .ja{color:#16a34a;}
   .zaak .oplossing{font-size:.88em; color:#5b647f; margin-top:3px; line-height:1.5;}
   .zaken{display:flex; flex-direction:column; gap:26px;}
+
+  /* logo: eigen icoon in een wit tegeltje, net als op de startpagina */
+  .kop .logo{background:#fff !important; border:none !important; box-shadow:0 4px 0 rgba(30,27,110,.2), 0 10px 22px rgba(20,24,80,.18);}
+  .kop .logo svg{width:72%; height:72%; display:block;}
 </style>
 </head>
 <body>
 <div class="app">
   <header class="kop">
-    <span class="logo" aria-hidden="true">🔎</span>
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=4#murdokumaken"/></svg></span>
     <div class="tekst">
       <div class="eyebrow">Lesmateriaal Blink · puzzels</div>
-      <h1>Murdoku</h1>
+      <h1>Murdoku maken</h1>
     </div>
     <div class="kopknoppen">
       <button id="printKnop" type="button">🖨 Afdrukken</button>

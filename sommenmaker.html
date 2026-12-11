@@ -108,12 +108,16 @@
     .paginabreak{break-before:page;}
     @page{size:A4 portrait; margin:14mm;}
   }
+
+  /* logo: eigen icoon in een wit tegeltje, net als op de startpagina */
+  .kop .logo{background:#fff !important; border:none !important; box-shadow:0 4px 0 rgba(30,27,110,.2), 0 10px 22px rgba(20,24,80,.18);}
+  .kop .logo svg{width:72%; height:72%; display:block;}
 </style>
 </head>
 <body>
 <div class="app">
   <header class="kop">
-    <span class="logo" aria-hidden="true">➕</span>
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=4#sommenmaker"/></svg></span>
     <div class="tekst">
       <div class="eyebrow">Lesmateriaal Blink · rekenen</div>
       <h1>Sommenmaker</h1>

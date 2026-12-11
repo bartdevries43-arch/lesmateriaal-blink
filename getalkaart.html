@@ -14,7 +14,7 @@
     --ink:#1c2433; --muted:#6b7590; --accent:#4f46e5; --accent2:#0e9f9e;
     --line:rgba(79,70,229,.13); --line-2:rgba(79,70,229,.26);
     --kaart:#fff; --schaduw:0 10px 30px rgba(31,41,90,.07); --radius:24px;
-    --d:#4f46e5; --h:#0e9f9e; --t:#e0a33c; --e:#e2584f;
+    --d:#4f46e5; --h:#0e9f9e; --t:#c27c0e; --e:#e2584f;
     --goed:#16a34a; --fout:#e2534a;
   }
   body{font-family:-apple-system,system-ui,"Segoe UI",sans-serif; color:var(--ink); min-height:100vh;
@@ -119,6 +119,17 @@
     .vlak{display:block !important;}
     @page{size:A4 portrait; margin:14mm;}
   }
+
+  /* logo: eigen icoon in een wit tegeltje, net als op de startpagina */
+  .kop .logo{background:#fff !important; border:none !important; box-shadow:0 4px 0 rgba(30,27,110,.2), 0 10px 22px rgba(20,24,80,.18);}
+  .kop .logo svg{width:72%; height:72%; display:block;}
+
+  /* digibord: knoppen en links goed leesbaar op de donkere achtergrond */
+  @media screen{
+    body.digibord .seg button, body.digibord .chip{color:#eef1ff;}
+    body.digibord .seg button.aan{color:#fff;}
+    body.digibord .voet a, body.digibord footer a{color:#a5b4fc;}
+  }
 </style>
 </head>
 <body>
@@ -129,15 +140,15 @@
   </div>
 
   <header class="kop">
-    <span class="logo" aria-hidden="true">🔢</span>
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=4#getalkaart"/></svg></span>
     <div class="tekst">
       <div class="eyebrow">Lesmateriaal Blink · rekenen</div>
       <h1>Getalkaart</h1>
     </div>
     <div class="kopknoppen">
-      <button id="printKnop" type="button">🖨 Afdrukken</button>
       <button id="digibordKnop" type="button">🌙 Digibord</button>
       <button id="schermKnop" type="button">⛶ Volledig scherm</button>
+      <button id="printKnop" type="button">🖨 Afdrukken</button>
       <a href="index.html">← Lesmateriaal</a>
     </div>
   </header>

@@ -94,6 +94,7 @@
     background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);border-radius:14px;padding:9px 16px;cursor:pointer;}
   .printlijst:hover{background:rgba(255,255,255,.28);}
   a:focus-visible, button:focus-visible, input:focus-visible{outline:3px solid rgba(255,255,255,.7);outline-offset:3px;}
+  .wrap a:focus-visible, .wrap button:focus-visible{outline-color:rgba(79,70,229,.55);}
   .extern{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-top:16px;
     box-shadow:0 6px 20px rgba(31,41,90,.05);}
   .extern h3{font-family:"Baloo 2",system-ui,sans-serif;font-size:17px;margin-bottom:4px;}
@@ -150,13 +151,122 @@
   }
 
   footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:44px;line-height:1.6;}
+  a.kaart .s{display:none;}
+
+  /* ===== Vormgeving: kop, werkbalk, tegels en voet ===== */
+  @media screen{
+    .hero{padding:52px 20px 58px; background:
+        radial-gradient(circle at 18% 120%, rgba(255,255,255,.14), transparent 340px),
+        linear-gradient(125deg,#4338ca 0%,#4f46e5 28%,#3b5bdb 56%,#0e9f9e 100%);}
+    .hero::before{width:420px;height:420px;right:-140px;top:-190px;background:rgba(255,255,255,.07);}
+    .hero::after{width:260px;height:260px;left:-90px;bottom:-150px;background:rgba(255,255,255,.07);}
+    .merk{font-size:clamp(34px,6vw,54px);letter-spacing:.2px;text-shadow:0 3px 0 rgba(30,27,110,.25);}
+    .merk .dot{color:#ffd36b;opacity:1;}
+    .hero > p{font-size:16.5px;}
+    .zoek{max-width:480px;margin-top:24px;}
+    .zoek input{border-radius:16px;padding:16px 18px 16px 50px;font-size:16px;box-shadow:0 12px 30px rgba(20,24,80,.28);}
+    .zoek input:focus{outline:3px solid #ffd36b;outline-offset:2px;}
+    .zoek .lo{left:17px;width:21px;height:21px;opacity:1;fill:none;stroke:#4f46e5;stroke-width:2.6;stroke-linecap:round;}
+    .groepkies{margin-top:18px;}
+    .groepkies button{min-width:46px;padding:9px 13px 7px;}
+    .groepkies button[aria-pressed="true"]{color:#4338ca;}
+    .belofte{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:22px;font-size:13.5px;font-weight:700;opacity:.95;}
+    .belofte li{display:inline-flex;align-items:center;gap:7px;}
+    .belofte li::before{content:"";width:16px;height:16px;border-radius:50%;flex:0 0 auto;
+      background:#ffd36b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.3 2.2 4.7-4.8' fill='none' stroke='%233b2f8f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;}
+    /* zwevende tegels met onze eigen iconen */
+    .deco{position:absolute;inset:0;pointer-events:none;}
+    .deco .tegel{position:absolute;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:24px;
+      box-shadow:0 5px 0 rgba(30,27,110,.18),0 18px 34px rgba(20,24,80,.25);animation:zweef 7s ease-in-out infinite;}
+    .deco .tegel svg{width:68%;height:68%;}
+    .deco .t1{width:92px;height:92px;left:7%;top:40px;--r:-9deg;}
+    .deco .t2{width:70px;height:70px;left:16.5%;top:168px;--r:7deg;animation-delay:-2s;}
+    .deco .t3{width:62px;height:62px;left:5%;top:232px;--r:-4deg;animation-delay:-4s;}
+    .deco .t4{width:88px;height:88px;right:7%;top:46px;--r:8deg;animation-delay:-1s;}
+    .deco .t5{width:66px;height:66px;right:17%;top:176px;--r:-7deg;animation-delay:-3s;}
+    .deco .t6{width:74px;height:74px;right:4.5%;top:236px;--r:5deg;animation-delay:-5s;}
+    @keyframes zweef{0%,100%{transform:rotate(var(--r)) translateY(0);}50%{transform:rotate(var(--r)) translateY(-8px);}}
+    @media (max-width:1150px){ .deco .t2,.deco .t5{display:none;} }
+    @media (max-width:960px){ .deco{display:none;} }
+
+    /* werkbalk onder de kop */
+    .werkbalk{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;}
+    .filtermelding{display:flex !important;margin:0;background:none;border:none;padding:0;font-size:14px;color:#4a5470;}
+    .filtermelding b{color:#1c2433;}
+    .filtermelding button{margin-left:6px;background:#fff;}
+    .filtermelding:not(.aan) button{display:none;}
+    .klapknoppen{margin:0;gap:6px;}
+    .klapknoppen button{font-size:13px;padding:7px 13px;background:#fff;color:#4a5470;}
+    .klapknoppen button:hover{color:#4f46e5;}
+
+    /* secties */
+    .sectie{margin-top:22px;padding:16px 20px 22px;border-radius:28px;}
+    .sectie h2{font-size:21px;gap:11px;margin-bottom:16px;}
+    .sectie h2 .sic{width:40px;height:40px;border-radius:13px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+      background:#fff;box-shadow:0 3px 0 color-mix(in srgb, var(--sc) 22%, #fff);}
+    .sectie h2 .sic svg{width:30px;height:30px;}
+    .sectie h2 .aantal{order:3;background:color-mix(in srgb, var(--sc) 12%, #fff);border:none;
+      color:color-mix(in srgb, var(--sc) 75%, #1c2433);font-size:12.5px;padding:3px 10px;}
+    .sectie h2::after{order:4;}
+    .sectie h2 .pijl{order:5;margin-left:2px;}
+    .sectie h2 .seizoen{order:3;font-family:-apple-system,system-ui,sans-serif;font-size:12.5px;font-weight:700;
+      color:color-mix(in srgb, var(--sc) 70%, #1c2433);opacity:.8;}
+    .subkop{font-size:13.5px;letter-spacing:.7px;margin:20px 0 12px;}
+    .subkop .aantal{font-family:-apple-system,system-ui,sans-serif;font-size:11.5px;color:color-mix(in srgb, var(--sc) 75%, #1c2433);
+      background:color-mix(in srgb, var(--sc) 12%, #fff);border-radius:999px;padding:2px 8px;}
+    .subkop:empty{display:none;}
+
+    /* tegels */
+    .grid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px;}
+    a.kaart{padding:20px 12px 16px;gap:4px;}
+    a.kaart .ic{transition:transform .25s cubic-bezier(.3,1.5,.5,1);}
+    a.kaart:hover .ic{transform:rotate(-5deg) scale(1.07);}
+    a.kaart .t{font-size:17.5px;margin-top:2px;}
+    a.kaart .d{display:none;}
+    a.kaart .t.krap{font-size:15.5px;letter-spacing:-.15px;}
+    a.kaart .s{display:block;font-size:12.5px;line-height:1.38;color:#6b7280;text-wrap:balance;max-width:24ch;}
+    .nieuw{top:10px;right:10px;font-size:9.5px;padding:3px 8px;letter-spacing:.6px;}
+    .nieuw.vern{background:linear-gradient(120deg,#f59e0b,#ef6c2f);}
+
+    /* de voet */
+    footer.voet{margin-top:40px;text-align:left;color:#4a5470;font-size:13.5px;}
+    .voetrij{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;}
+    .vk{display:flex;gap:13px;align-items:flex-start;background:#fff;border:1px solid #ebe7df;border-radius:20px;padding:16px 18px;
+      box-shadow:0 8px 20px rgba(31,41,90,.04);line-height:1.5;}
+    .vk b{display:block;font-family:"Baloo 2",system-ui,sans-serif;font-size:16px;color:#1c2433;margin-bottom:1px;}
+    .vk a{color:#4f46e5;font-weight:700;}
+    .vic{width:40px;height:40px;border-radius:12px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,#eef0ff,#e3f6f5);}
+    .vic svg{width:22px;height:22px;fill:none;stroke:#4f46e5;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+    .voetregel{text-align:center;color:#8a8f9c;font-size:12.5px;margin-top:22px;}
+  }
+  @media screen and (max-width:520px){
+    .hero{padding:38px 16px 40px;}
+    .groepkies{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;max-width:360px;}
+    .groepkies .lbl{grid-column:1/-1;margin-bottom:2px;}
+    .groepkies button{min-width:0;padding:9px 0 7px;font-size:14px;}
+    .belofte{gap:6px 12px;font-size:12.5px;}
+    .werkbalk{justify-content:center;} .filtermelding{justify-content:center;text-align:center;}
+    .sectie{padding:12px 12px 16px;border-radius:22px;}
+    .sectie h2{font-size:19px;} .sectie h2 .sic{width:34px;height:34px;} .sectie h2 .sic svg{width:26px;height:26px;}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+    a.kaart{padding:16px 8px 13px;}
+    a.kaart .ic{width:64px;height:64px;border-radius:19px;} a.kaart .ic svg{width:48px;height:48px;}
+    a.kaart .s{display:block;font-size:11.5px;}
+    a.kaart .t{font-size:15px;}
+    a.kaart .t.krap{font-size:13.5px;letter-spacing:-.2px;}
+    a.kaart{padding-top:24px;} .nieuw{top:7px;right:7px;font-size:8.5px;padding:2px 6px;}
+    .belofte{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:start;}
+  }
+  @media (prefers-reduced-motion:reduce){ .deco .tegel{animation:none;transform:rotate(var(--r));} a.kaart:hover .ic{transform:none;} }
 
   /* Printen: een nette lijst met al het materiaal, om aan een collega te geven */
   @media print{
     body{background:#fff;}
     .hero{background:#fff; color:#1c2433; padding:0 0 12px; box-shadow:none; border-bottom:2px solid #d9dded; margin-bottom:14px;}
     .hero .merk{color:#1c2433;} .hero p{color:#5b647f;}
-    .zoek, .leeg, .niveaus small, .klapknoppen, .groepkies, .filtermelding, .sectie h2 .pijl{display:none !important;}
+    .zoek, .leeg, .niveaus small, .klapknoppen, .groepkies, .filtermelding, .sectie h2 .pijl, .deco, .belofte, .werkbalk, .sectie h2 .sic, .sectie h2 .seizoen{display:none !important;}
+    .voetrij{display:none;} a.kaart .s{display:none !important;} a.kaart .d{display:block !important;}
     .wrap{max-width:none; padding:0;}
     .sectie{break-inside:avoid; margin-top:16px;}
     .sectie h2{font-size:15px;}
@@ -174,9 +284,10 @@
 </head>
 <body>
   <div class="hero">
+    <div class="deco" aria-hidden="true"><span class="tegel t1"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=4#klok"/></svg></span><span class="tegel t2"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=4#winkeltje"/></svg></span><span class="tegel t3"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=4#rekenrek"/></svg></span><span class="tegel t4"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=4#breuken"/></svg></span><span class="tegel t5"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=4#spelling"/></svg></span><span class="tegel t6"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=4#weegschaal"/></svg></span></div>
     <div class="merk">Lesmateriaal Blink<span class="dot">.</span></div>
     <p>Zelfgemaakt oefenmateriaal om te openen en te printen.</p>
-    <div class="zoek"><span class="lo">🔎</span>
+    <div class="zoek"><svg class="lo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
       <input id="zoek" type="search" placeholder="Zoek op materiaal, groep of onderwerp…" autocomplete="off">
     </div>
     <div class="groepkies" id="groepkies" role="group" aria-label="Kies je groep">
@@ -190,15 +301,19 @@
       <button type="button" data-g="7">7</button>
       <button type="button" data-g="8">8</button>
     </div>
-    <button class="printlijst" id="printKnop" type="button">🖨 Print de lijst</button>
+    <ul class="belofte">
+      <li>Gratis</li><li>Geen account</li><li>Geen leerlinggegevens</li><li>Klaar voor het digibord</li>
+    </ul>
   </div>
 
   <div class="wrap">
-    <div class="klapknoppen alleenscherm"><button type="button" id="allesOpen">Alles openklappen</button><button type="button" id="allesDicht">Alles dichtklappen</button></div>
-    <div class="filtermelding" id="filterMelding"><span id="filterTekst"></span><button type="button" id="filterUit">Alle groepen tonen</button></div>
+    <div class="werkbalk">
+      <div class="filtermelding" id="filterMelding"><span id="filterTekst"></span><button type="button" id="filterUit">Alle groepen tonen</button></div>
+      <div class="klapknoppen"><button type="button" id="allesOpen">Alles open</button><button type="button" id="allesDicht">Alles dicht</button><button type="button" id="printKnop">Print de lijst</button></div>
+    </div>
 
-    <div class="sectie" data-sectie style="--sc:#2f7d4f">
-      <h2>📆 Dagstarters</h2>
+    <div class="sectie" data-sectie data-naam="📆 Dagstarters" style="--sc:#2f7d4f">
+      <h2><span class="sic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#dagstarter"/></svg></span>Dagstarters</h2>
       <div class="dagstarter" style="--sc:#2f7d4f" data-tags="dagstarter rekenen taal spelling lezen groep 4 5 6 7 8 automatiseren">
         <div class="d">Elke dag een korte startopdracht: automatiseren, hoofdrekenen, redactiesommen, een wisselopdracht, spelling, klokkijken en technisch lezen. Oplopend in moeilijkheid, met kleurplaat en antwoordenboek. Kies het niveau:</div>
         <div class="niveaus">
@@ -211,65 +326,57 @@
       </div>
     </div>
 
-    <div class="sectie" data-sectie style="--sc:#c62828">
-      <h2>🎅 Sinterklaas</h2>
+    <div class="sectie" data-sectie data-naam="🎅 Sinterklaas" id="sintSectie" style="--sc:#c62828">
+      <h2><span class="sic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#sint-mijter"/></svg></span>Sinterklaas</h2>
       <div class="grid">
-        <a class="kaart" data-groepen="3" data-tags="sinterklaas sint piet werkblad printen groep 3 speurtocht bingo tellen splitsen verliefde harten erbij eraf kleurplaat rekenkleurplaat woorden hakken doolhof" href="sint.html?groep=3">
-          <span class="nieuw">Nieuw</span>
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#sint-schoen"/></svg></span><span class="t">Groep 3</span>
+        <a class="kaart" data-nieuw="2026-11-11" data-groepen="3" data-tags="sinterklaas sint piet werkblad printen groep 3 speurtocht bingo tellen splitsen verliefde harten erbij eraf kleurplaat rekenkleurplaat woorden hakken doolhof" href="sint.html?groep=3">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#sint-schoen"/></svg></span><span class="t">Groep 3</span><span class="s">Speurtocht, bingo en kleurplaat</span>
           <span class="d">Speurtocht met kaartjes, mutsjesbingo, tellen, sommen, een rekenkleurplaat tot 10, woorden hakken en een doolhof.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="4" data-tags="sinterklaas sint piet werkblad printen groep 4 klok klokkijken keersommen tafels groepjes geld winkel woordzoeker sudoku speurtocht verhaalsommen" href="sint.html?groep=4">
-          <span class="nieuw">Nieuw</span>
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#sint-cadeau"/></svg></span><span class="t">Groep 4</span>
+        <a class="kaart" data-nieuw="2026-11-11" data-groepen="4" data-tags="sinterklaas sint piet werkblad printen groep 4 klok klokkijken keersommen tafels groepjes geld winkel woordzoeker sudoku speurtocht verhaalsommen" href="sint.html?groep=4">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#sint-cadeau"/></svg></span><span class="t">Groep 4</span><span class="s">Klok, keersommen en Pietenwinkel</span>
           <span class="d">Klokkijken, keersommen met pakjes, de Pietenwinkel (geld), woordzoeker, sudoku met plaatjes, geheime speurtocht en verhaalsommen.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="5" data-tags="sinterklaas sint piet werkblad printen groep 5 kleurplaat rekenkleurplaat delen met rest tafels deelsommen klok bingo codekraker woordzoeker verhaalsommen" href="sint.html?groep=5">
-          <span class="nieuw">Nieuw</span>
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#sint-mijter"/></svg></span><span class="t">Groep 5</span>
+        <a class="kaart" data-nieuw="2026-11-11" data-groepen="5" data-tags="sinterklaas sint piet werkblad printen groep 5 kleurplaat rekenkleurplaat delen met rest tafels deelsommen klok bingo codekraker woordzoeker verhaalsommen" href="sint.html?groep=5">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#sint-mijter"/></svg></span><span class="t">Groep 5</span><span class="s">Pepernoten verdelen en codekraker</span>
           <span class="d">Rekenkleurplaat, pepernoten verdelen (delen met rest), klok op vijf minuten, bingo met deelsommen, codekraker, woordzoeker en verhaalsommen.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="6" data-tags="sinterklaas sint piet werkblad printen groep 6 breuken geld wisselgeld sudoku kleurplaat klok digitaal vier op een rij tafels verhaalsommen" href="sint.html?groep=6">
-          <span class="nieuw">Nieuw</span>
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#sint-chocolade"/></svg></span><span class="t">Groep 6</span>
+        <a class="kaart" data-nieuw="2026-11-11" data-groepen="6" data-tags="sinterklaas sint piet werkblad printen groep 6 breuken geld wisselgeld sudoku kleurplaat klok digitaal vier op een rij tafels verhaalsommen" href="sint.html?groep=6">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#sint-chocolade"/></svg></span><span class="t">Groep 6</span><span class="s">Chocoladebreuken en wisselgeld</span>
           <span class="d">Chocoladebreuken, rekenen met centen en wisselgeld, sudoku 6 × 6 met een verstopt Sint-woord, Sint-kleurplaat met grote keersommen, digitale klok, vier op een rij en verhaalsommen.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="7" data-tags="sinterklaas sint piet werkblad printen groep 7 coordinaten coördinaten procenten korting surprise breuken logica puzzel gedicht rijmen verhaalsommen" href="sint.html?groep=7">
-          <span class="nieuw">Nieuw</span>
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#sint-boot"/></svg></span><span class="t">Groep 7</span>
+        <a class="kaart" data-nieuw="2026-11-11" data-groepen="7" data-tags="sinterklaas sint piet werkblad printen groep 7 coordinaten coördinaten procenten korting surprise breuken logica puzzel gedicht rijmen verhaalsommen" href="sint.html?groep=7">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#sint-boot"/></svg></span><span class="t">Groep 7</span><span class="s">Coördinaten, procenten en gedicht</span>
           <span class="d">Tekenen met coördinaten, Sint-sale (procenten), surpriseplan, breuken vergelijken, logische puzzel, sinterklaasgedicht en verhaalsommen.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="8" data-tags="sinterklaas sint piet werkblad printen groep 8 grafiek staafdiagram lijndiagram gemiddelde logica puzzel aanbiedingen procenten sudoku woordzoeker codekraker verhaalsommen surprise" href="sint.html?groep=8">
-          <span class="nieuw">Nieuw</span>
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#sint-muts"/></svg></span><span class="t">Groep 8</span>
+        <a class="kaart" data-nieuw="2026-11-11" data-groepen="8" data-tags="sinterklaas sint piet werkblad printen groep 8 grafiek staafdiagram lijndiagram gemiddelde logica puzzel aanbiedingen procenten sudoku woordzoeker codekraker verhaalsommen surprise" href="sint.html?groep=8">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#sint-muts"/></svg></span><span class="t">Groep 8</span><span class="s">Grafieken, logica en aanbiedingen</span>
           <span class="d">Grafieken lezen, wie kreeg welk cadeau (logica), aanbiedingen vergelijken, sudoku 9 × 9 met verstopt woord, woordzoeker, codekraker en verhaalsommen.</span>
           <span class="go">Openen →</span>
         </a>
       </div>
     </div>
 
-    <div class="sectie" data-sectie style="--sc:#f59e0b">
-      <h2>🧸 Groep 1-2 en 3 · digibord</h2>
+    <div class="sectie" data-sectie data-naam="🧸 Groep 1-2 en 3 · digibord" style="--sc:#f59e0b">
+      <h2><span class="sic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#verstoppertje"/></svg></span>Groep 1-2 en 3 · digibord</h2>
       <div class="grid">
-        <a class="kaart" data-groepen="12 3" data-tags="verstoppertje splitsen aanvullen doek verstoppen groep 3 digibord getalbegrip tot 5 10 20" href="verstoppertje.html">
-          <span class="nieuw">Nieuw</span>
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#verstoppertje"/></svg></span><span class="t">Verstoppertje</span>
+        <a class="kaart" data-nieuw="2026-09-24" data-groepen="12 3" data-tags="verstoppertje splitsen aanvullen doek verstoppen groep 3 digibord getalbegrip tot 5 10 20" href="verstoppertje.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#verstoppertje"/></svg></span><span class="t">Verstoppertje</span><span class="s">Hoeveel eendjes zitten onder de doek?</span>
           <span class="d">Er schuift een doek over een paar eendjes. Hoeveel zitten eronder? Til de doek op en zie de splitsing. Samen ontdekken of zelf oefenen, tot 5, 10 of 20, en met steeds hetzelfde getal.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="12 3" data-tags="klankenspel groep 1 2 3 kleuters rijmen beginklank hakken plakken klanken letters fonemisch bewustzijn digibord" href="klankenspel.html">
-          <span class="nieuw">Nieuw</span>
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#klankenspel"/></svg></span><span class="t">Klankenspel</span>
+        <a class="kaart" data-nieuw="2026-09-21" data-groepen="12 3" data-tags="klankenspel groep 1 2 3 kleuters rijmen beginklank hakken plakken klanken letters fonemisch bewustzijn digibord" href="klankenspel.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#klankenspel"/></svg></span><span class="t">Klankenspel</span><span class="s">Rijmen, beginklank, hakken en plakken</span>
           <span class="d">Spelen met klanken op het digibord: rijmen, de beginklank horen en woorden hakken en plakken, met grote plaatjes. Voor groep 1-2 en de start van groep 3.</span>
           <span class="go">Openen →</span>
         </a>
         <a class="kaart" data-groepen="3" data-tags="leesflitser groep 3 letters klanken aanvankelijk lezen flitsen digibord" href="https://bartdevries43-arch.github.io/leesflitser/?lijst=Letters%20%26%20klanken%20%C2%B7%20groep%203" target="_blank" rel="noopener">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#leesflitser3"/></svg></span><span class="t">Leesflitser · groep 3</span>
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#leesflitser3"/></svg></span><span class="t">Leesflitser</span><span class="s">Groep 3: letters en klanken flitsen</span>
           <span class="d">Letters en klankgroepen flitsen (aa, ei, sch …) en daarna de AVI-lijsten Start, M3 en E3. Opent direct op de lijst voor groep 3.</span>
           <span class="go">Openen →</span>
         </a>
@@ -288,251 +395,233 @@
       </div>
     </div>
 
-    <div class="sectie" data-sectie style="--sc:#0e9f9e">
-      <h2>📖 Lezen</h2>
+    <div class="sectie" data-sectie data-naam="✏️ Taal &amp; spelling" style="--sc:#7c3aed">
+      <h2><span class="sic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#spelling"/></svg></span>Taal &amp; lezen</h2>
       <div class="grid">
         <a class="kaart" data-groepen="3 4 5 6 7 8" data-tags="leesflitser technisch lezen flitsen woorden zinnen digibord groep 3 4 5 6 7 8 onderzoek herhaald lezen logboek dmt avi" href="https://bartdevries43-arch.github.io/leesflitser/" target="_blank" rel="noopener">
-          <span class="nieuw">Nieuw</span>
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#leesflitser"/></svg></span><span class="t">Leesflitser</span>
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#leesflitser"/></svg></span><span class="t">Leesflitser</span><span class="s">Letters, woorden en zinnen flitsen</span>
           <span class="d">Technisch lezen: letters, woorden en zinnen flitsen op alle niveaus (groep 3-8), met racelezen en leeskaarten. Nieuw: een onderzoeksmodus voor leesgroepjes, met flitsen, herhaald lezen, een logboek en metingen, en een tab Woordenschat.</span>
           <span class="go">Openen →</span>
         </a>
-      </div>
-    </div>
-
-    <div class="sectie" data-sectie style="--sc:#7c3aed">
-      <h2>✏️ Taal &amp; spelling</h2>
-      <div class="grid">
-        <a class="kaart" data-groepen="5 6 7 8" data-tags="woordsoorten zinsontleding ontleden lidwoord zelfstandig naamwoord werkwoord onderwerp persoonsvorm lijdend voorwerp werkblad printen groep 5 6 7 8" href="woordsoorten.html">
-          <span class="nieuw">Nieuw</span>
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#woordsoorten"/></svg></span><span class="t">Woordsoorten en zinsdelen</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-groepen="5 6 7 8" data-tags="woordsoorten zinsontleding ontleden lidwoord zelfstandig naamwoord werkwoord onderwerp persoonsvorm lijdend voorwerp werkblad printen groep 5 6 7 8" href="woordsoorten.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#woordsoorten"/></svg></span><span class="t">Woordsoorten</span><span class="s">Woordsoorten en zinsdelen benoemen</span>
           <span class="d">Werkblad om woordsoorten te benoemen en zinnen te ontleden. De app bouwt de zinnen zelf op uit losse bouwstenen, dus het antwoord klopt altijd. Met hulpkaart, antwoordblad en herhaalcode.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="4 5 6 7 8" data-tags="woordladder woorden letters veranderen klanken fonemisch bewustzijn puzzel taal digibord werkblad groep 4 5 6 7 8" href="woordladder.html">
-          <span class="nieuw">Nieuw</span>
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#woordladder"/></svg></span><span class="t">Woordladder</span>
+        <a class="kaart" data-nieuw="2026-09-25" data-groepen="4 5 6 7 8" data-tags="woordladder woorden letters veranderen klanken fonemisch bewustzijn puzzel taal digibord werkblad groep 4 5 6 7 8" href="woordladder.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#woordladder"/></svg></span><span class="t">Woordladder</span><span class="s">Van bal naar bus, één letter per stap</span>
           <span class="d">Van bal naar bus: bal, bol, bos, bus. Elke stap verander je één letter en blijft het een woord. Klik je op een lege sport, dan staat het woord erboven er al en verander jij één letter. Ook als werkblad met antwoordblad.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="4 5 6 7 8" data-tags="spelling dictee verdubbelen verlengen d of t verkleinwoord meervoud ei ij au ou werkwoordspelling kofschip werkblad printen groep 4 5 6 7 8" href="spelling.html">
-          <span class="nieuw">Nieuw</span>
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#spelling"/></svg></span><span class="t">Spelling</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-groepen="4 5 6 7 8" data-tags="spelling dictee verdubbelen verlengen d of t verkleinwoord meervoud ei ij au ou werkwoordspelling kofschip werkblad printen groep 4 5 6 7 8" href="spelling.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#spelling"/></svg></span><span class="t">Spelling</span><span class="s">Werkblad per spellingcategorie</span>
           <span class="d">Werkblad met spellingcategorieën: dubbel of niet, d of t aan het eind, verkleinwoorden, meervoud met apostrof, ei of ij, au of ou, en werkwoordspelling met 't kofschip. Met hulpkaart, antwoordblad en herhaalcode.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="5 6 7 8" data-tags="woordenschat snappet taal woorden oefenen oefentoets toets betekenis lastige woorden groep 5 6 7 8 klascode" href="woordenschat/index.html">
-          <span class="nieuw">Nieuw</span>
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#woordenschat"/></svg></span><span class="t">Woordenschat · Snappet Taal</span>
+        <a class="kaart" data-nieuw="2026-09-21" data-groepen="5 6 7 8" data-tags="woordenschat snappet taal woorden oefenen oefentoets toets betekenis lastige woorden groep 5 6 7 8 klascode" href="woordenschat/index.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#woordenschat"/></svg></span><span class="t">Woordenschat</span><span class="s">Snappet Taal per blok oefenen</span>
           <span class="d">De woorden van Snappet Taal oefenen per blok: leren, begrippenquiz, oefentoets en herhaling van lastige woorden. Groep 7 en 8 staan er al in, groep 5 en 6 vult de leerkracht zelf aan. Openen met de klascode.</span>
           <span class="go">Openen →</span>
         </a>
       </div>
     </div>
 
-    <div class="sectie" data-sectie style="--sc:#4f46e5">
-      <h2>🔢 Rekenen</h2>
+    <div class="sectie" data-sectie data-naam="🔢 Rekenen" style="--sc:#4f46e5">
+      <h2><span class="sic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#rekenrek"/></svg></span>Rekenen</h2>
       <div class="subkop" data-groep>Samen op het digibord</div>
       <div class="grid">
         <a class="kaart" data-groepen="3 4 5 6 7 8" data-tags="rekenflitser rekenen sommen flitsen automatiseren tafels plus min grote getallen digibord" href="https://bartdevries43-arch.github.io/rekenflitser/" target="_blank" rel="noopener">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#rekenflitser"/></svg></span><span class="t">Rekenflitser</span>
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#rekenflitser"/></svg></span><span class="t">Rekenflitser</span><span class="s">Sommen en tafels flitsen</span>
           <span class="d">Sommen flitsen om te automatiseren: tafels, plus- en minsommen en een grote-getallen-flitser. Met sprint-timer en printbaar sommenblad.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="3 4 5 6" data-tags="winkeltje geld munten euro cent betalen wisselgeld terugkrijgen gepast niveau oefenen sterren digibord werkblad groep 3 4 5 6" href="winkeltje.html">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#winkeltje"/></svg></span><span class="t">Het winkeltje</span>
+        <a class="kaart" data-nieuw="2026-09-24" data-vernieuwd="2026-12-08" data-groepen="3 4 5 6" data-tags="winkeltje geld munten euro cent betalen wisselgeld terugkrijgen gepast niveau oefenen sterren digibord werkblad groep 3 4 5 6" href="winkeltje.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#winkeltje"/></svg></span><span class="t">Het winkeltje</span><span class="s">Betalen en wisselgeld met 10 klanten</span>
           <span class="d">Help 10 klanten: betaal precies of geef wisselgeld terug. Met een niveau per groep (van hele euro's tot 5 cent) en sterren aan het eind. Ook als werkblad.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="3 4 5 6" data-tags="weegschaal evenwicht gelijk isgelijkteken aanvullen ontbrekend getal niveau oefenen sterren werkblad digibord groep 3 4 5 6" href="weegschaal.html">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#weegschaal"/></svg></span><span class="t">Weegschaal</span>
+        <a class="kaart" data-nieuw="2026-09-24" data-vernieuwd="2026-12-09" data-groepen="3 4 5 6" data-tags="weegschaal evenwicht gelijk isgelijkteken aanvullen ontbrekend getal niveau oefenen sterren werkblad digibord groep 3 4 5 6" href="weegschaal.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#weegschaal"/></svg></span><span class="t">Weegschaal</span><span class="s">Maak beide kanten precies even zwaar</span>
           <span class="d">Welk blokje maakt de weegschaal gelijk? Fout gekozen? Dan zie je hem kantelen. Niveau per groep, 10 wegingen met sterren, ook als werkblad.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="4 5" data-tags="sprongen getallenlijn rijgen kikker springen lege getallenlijn tot 20 100 1000 digibord groep 4 5" href="sprongen.html">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#sprongen"/></svg></span><span class="t">Sprongen op de getallenlijn</span>
+        <a class="kaart" data-nieuw="2026-09-24" data-groepen="4 5" data-tags="sprongen getallenlijn rijgen kikker springen lege getallenlijn tot 20 100 1000 digibord groep 4 5" href="sprongen.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#sprongen"/></svg></span><span class="t">Kikkersprongen</span><span class="s">Springen op de lege getallenlijn</span>
           <span class="d">De kikker staat op 38 en moet naar 65. Laat hem springen van tien en van één, en zie de bogen en het spoor ontstaan. Rijgen zoals groep 4 het leert, tot 20, 100 of 1000, ook met eraf.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="4 5" data-tags="tafelboom tafels keersommen deelsommen groepjes appels plukken digibord groep 4 5" href="tafelboom.html">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#tafelboom"/></svg></span><span class="t">Tafelboom</span>
+        <a class="kaart" data-nieuw="2026-09-24" data-groepen="4 5" data-tags="tafelboom tafels keersommen deelsommen groepjes appels plukken digibord groep 4 5" href="tafelboom.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#tafelboom"/></svg></span><span class="t">Tafelboom</span><span class="s">Pluk de appel met het goede antwoord</span>
           <span class="d">Pluk de appel met het goede antwoord uit de boom. Na een goede pluk verschijnen de mandjes, zodat je ziet dat 3 × 9 drie mandjes van negen zijn. Ook met deelsommen, zonder tijdsdruk.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="3 4 5 6 7 8" data-tags="rekenspel spel tafels automatiseren splitsen verliefde harten plus min sprint digibord groep 3 4 5 6 7 8" href="rekenspel.html">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#rekenspel"/></svg></span><span class="t">Rekenspel</span>
+        <a class="kaart" data-nieuw="2026-09-24" data-groepen="3 4 5 6 7 8" data-tags="rekenspel spel tafels automatiseren splitsen verliefde harten plus min sprint digibord groep 3 4 5 6 7 8" href="rekenspel.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#rekenspel"/></svg></span><span class="t">Rekenspel</span><span class="s">Drie spelletjes om te automatiseren</span>
           <span class="d">Drie spelletjes om te automatiseren: tafelblikken, verliefde harten en raketstart. Kort en fel oefenen met een timer, een reeks die oploopt en een scorekaart om te printen.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="4 5 6 7 8" data-tags="getalkaart positiewaarde duizendtallen honderdtallen tientallen eenheden getalbegrip digibord groep 4 5 6 7 8" href="getalkaart.html">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#getalkaart"/></svg></span><span class="t">Getalkaart</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-groepen="4 5 6 7 8" data-tags="getalkaart positiewaarde duizendtallen honderdtallen tientallen eenheden getalbegrip digibord groep 4 5 6 7 8" href="getalkaart.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#getalkaart"/></svg></span><span class="t">Getalkaart</span><span class="s">Getallen bouwen met D, H, T en E</span>
           <span class="d">Bouw een getal uit duizendtallen, honderdtallen, tientallen en eenheden, elk in een eigen kleur en met blokken erbij. Met het getal in woorden, de som eronder en een stand waarin de kinderen zelf een getal maken.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="3 4" data-tags="rekenrek kralen vijfstructuur getalbegrip digibord groep 3 4 tellen splitsen" href="rekenrek.html">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#rekenrek"/></svg></span><span class="t">Rekenrek</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-groepen="3 4" data-tags="rekenrek kralen vijfstructuur getalbegrip digibord groep 3 4 tellen splitsen" href="rekenrek.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#rekenrek"/></svg></span><span class="t">Rekenrek</span><span class="s">Kralen schuiven met de vijfstructuur</span>
           <span class="d">Schuif de kralen op het digibord, met de vijfstructuur in kleur. Eén, twee of vier rijen, tellers aan of uit, een getal laten zetten en het rek verstoppen om te schatten.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="3 4" data-tags="splitsen splitshuisje getalbegrip tot 10 20 100 digibord groep 3 4 rekenen" href="splitsmachine.html">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#splitsmachine"/></svg></span><span class="t">Splitsmachine</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-groepen="3 4" data-tags="splitsen splitshuisje getalbegrip tot 10 20 100 digibord groep 3 4 rekenen" href="splitsmachine.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#splitsmachine"/></svg></span><span class="t">Splitsmachine</span><span class="s">Splitsen in het splitshuisje</span>
           <span class="d">Splitsen in het splitshuisje, met stippen erbij. Tot 5, 10, 20 of met tientallen tot 100. Links, rechts of door elkaar invullen, of samen vrij splitsen op het digibord.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="3 4 5 6" data-tags="getallenlijn lege getallenlijn rijgen sprongen tellen plaatsen digibord groep 3 4 5 6" href="getallenlijn.html">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#getallenlijn"/></svg></span><span class="t">Getallenlijn</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-groepen="3 4 5 6" data-tags="getallenlijn lege getallenlijn rijgen sprongen tellen plaatsen digibord groep 3 4 5 6" href="getallenlijn.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#getallenlijn"/></svg></span><span class="t">Getallenlijn</span><span class="s">Getallen plaatsen, van 10 tot 1000</span>
           <span class="d">Lege lijn, streepjes of met getallen, van 0 tot 10 tot en met 0 tot 1000. Zelf getallen plaatsen, het juiste getal zoeken of de sprongen van een som laten tekenen.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="3 4" data-tags="bussommen erbij eraf verhaal kettingsom instappen uitstappen digibord groep 3 4" href="bussommen.html">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#bussommen"/></svg></span><span class="t">Bussommen</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-groepen="3 4" data-tags="bussommen erbij eraf verhaal kettingsom instappen uitstappen digibord groep 3 4" href="bussommen.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#bussommen"/></svg></span><span class="t">Bussommen</span><span class="s">Wie stapt er in en wie stapt er uit?</span>
           <span class="d">Kinderen stappen in en uit bij de haltes. Hoeveel zitten er nu in de bus? Met één, twee of drie haltes, erbij, eraf of allebei, tot 10, 20 of 100.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="5 6 7 8" data-tags="breuken breukenstrook cirkel gelijkwaardig vergelijken noemer teller digibord groep 5 6 7 8" href="breuken.html">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#breuken"/></svg></span><span class="t">Breuken</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-groepen="5 6 7 8" data-tags="breuken breukenstrook cirkel gelijkwaardig vergelijken noemer teller digibord groep 5 6 7 8" href="breuken.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#breuken"/></svg></span><span class="t">Breuken</span><span class="s">Stroken en cirkels vergelijken</span>
           <span class="d">Breukenstroken en cirkels op het digibord. Kleur de delen, vergelijk twee breuken en zie meteen of ze gelijk zijn. Met of zonder de breuk in cijfers erbij.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="4 5 6" data-tags="klokkenrace klokkijken tijd race snelheid analoog digitaal half kwart voor over woorden digibord werkblad groep 4 5 6" href="klokkenrace.html">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#klokkenrace"/></svg></span><span class="t">Klokkenrace</span>
+        <a class="kaart" data-nieuw="2026-09-24" data-groepen="4 5 6" data-tags="klokkenrace klokkijken tijd race snelheid analoog digitaal half kwart voor over woorden digibord werkblad groep 4 5 6" href="klokkenrace.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#klokkenrace"/></svg></span><span class="t">Klokkenrace</span><span class="s">Tien klokken zo snel mogelijk goed</span>
           <span class="d">Tien klokken zo snel mogelijk goed. Welke klok hoort bij 6:20, hoe laat is het, of hoe zeg je het in woorden? De foute keuzes zijn precies de verwarringen die kinderen maken.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="3 4 5 6 7 8" data-tags="klok oefenen opdracht niveau 24-uursklok klokkijken tijd analoog digitaal wijzers uren minuten over voor half digibord groep 3 4 5 6" href="klok.html">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#klok"/></svg></span><span class="t">Klok</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-vernieuwd="2026-12-08" data-groepen="3 4 5 6 7 8" data-tags="klok oefenen opdracht niveau 24-uursklok klokkijken tijd analoog digitaal wijzers uren minuten over voor half digibord groep 3 4 5 6" href="klok.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#klok"/></svg></span><span class="t">Klok</span><span class="s">Leerklok met een niveau per groep</span>
           <span class="d">Leerklok voor het digibord met een niveau per groep (hele uren tot de 24-uursklok). Oefen met 10 klokken: een kind zet de wijzers, drukt op Klaar en krijgt een hint als het lastig is.</span>
           <span class="go">Openen →</span>
         </a>
       </div>
       <div class="subkop" data-groep>Werkbladen om te printen</div>
       <div class="grid">
-        <a class="kaart" data-groepen="3" data-tags="beeldsommen plaatjes groep 3 tellen erbij eraf groepjes werkblad printen aanvankelijk rekenen" href="beeldsommen.html">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#beeldsommen"/></svg></span><span class="t">Beeldsommen</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-groepen="3" data-tags="beeldsommen plaatjes groep 3 tellen erbij eraf groepjes werkblad printen aanvankelijk rekenen" href="beeldsommen.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#beeldsommen"/></svg></span><span class="t">Beeldsommen</span><span class="s">Rekenen met plaatjes voor groep 3</span>
           <span class="d">Sommen in plaatjes voor groep 3: hoeveel zie je, erbij, eraf en groepjes. Bij eraf staan de weggehaalde plaatjes doorgestreept. Met de kale som eronder, antwoordblad en herhaalcode.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="3 4" data-tags="splitsen splitshuisje werkblad printen getalbegrip tot 5 10 20 100 groep 3 4" href="splitswerkblad.html">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#splitswerkblad"/></svg></span><span class="t">Splitswerkblad</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-groepen="3 4" data-tags="splitsen splitshuisje werkblad printen getalbegrip tot 5 10 20 100 groep 3 4" href="splitswerkblad.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#splitswerkblad"/></svg></span><span class="t">Splitswerkblad</span><span class="s">Splitshuisjes om in te vullen</span>
           <span class="d">Splitshuisjes om in te vullen, tot 5, 10, 20 of met tientallen tot 100. Het lege been staat rechts, links, om en om of allebei. Ook met steeds hetzelfde getal. Met antwoordblad en herhaalcode.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="3 4 5 6 7 8" data-tags="ontbrekend getal leeg vakje omkeersom plus min keer delen tafels werkblad printen groep 3 4 5 6 7 8" href="ontbrekendgetal.html">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#ontbrekendgetal"/></svg></span><span class="t">Ontbrekend getal</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-groepen="3 4 5 6 7 8" data-tags="ontbrekend getal leeg vakje omkeersom plus min keer delen tafels werkblad printen groep 3 4 5 6 7 8" href="ontbrekendgetal.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#ontbrekendgetal"/></svg></span><span class="t">Ontbrekend getal</span><span class="s">Sommen als 7 + □ = 12</span>
           <span class="d">Sommen met een leeg vakje: 7 + □ = 12. Kies de bewerking en waar het vakje staat, vooraan, in het midden of achteraan. Zo oefen je het verband tussen plus en min en tussen keer en delen.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="6 7 8" data-tags="verhoudingstabel verhoudingen tabel prijs per stuk recept snelheid schaal werkblad printen groep 6 7 8" href="verhoudingstabel.html">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#verhoudingstabel"/></svg></span><span class="t">Verhoudingstabel</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-groepen="6 7 8" data-tags="verhoudingstabel verhoudingen tabel prijs per stuk recept snelheid schaal werkblad printen groep 6 7 8" href="verhoudingstabel.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#verhoudingstabel"/></svg></span><span class="t">Verhoudingstabel</span><span class="s">Lege vakjes in de tabel invullen</span>
           <span class="d">Vul de lege vakjes in de verhoudingstabel. Over prijs per stuk, een recept, afstand en tijd of gewicht, of juist zonder verhaal. Drie tot vijf kolommen, met antwoordblad en herhaalcode.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="6 7 8" data-tags="cijferend rekenen kolomsgewijs onder elkaar optellen aftrekken vermenigvuldigen staartdeling werkblad printen groep 6 7 8" href="cijferen.html">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#cijferen"/></svg></span><span class="t">Cijferend rekenen</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-groepen="6 7 8" data-tags="cijferend rekenen kolomsgewijs onder elkaar optellen aftrekken vermenigvuldigen staartdeling werkblad printen groep 6 7 8" href="cijferen.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#cijferen"/></svg></span><span class="t">Cijferend rekenen</span><span class="s">Sommen onder elkaar, met hokjes</span>
           <span class="d">Sommen onder elkaar: optellen, aftrekken, vermenigvuldigen en de staartdeling. Met hokjes zodat de cijfers recht onder elkaar komen, een regel voor het onthouden, antwoordblad en herhaalcode.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="6 7 8" data-tags="procenten procent korting btw breuk kommagetal percentage werkblad printen groep 6 7 8" href="procenten.html">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#procenten"/></svg></span><span class="t">Procenten</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-groepen="6 7 8" data-tags="procenten procent korting btw breuk kommagetal percentage werkblad printen groep 6 7 8" href="procenten.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#procenten"/></svg></span><span class="t">Procenten</span><span class="s">Korting, deel van en 25% van 80</span>
           <span class="d">Werkblad met procenten: hoeveel is 25% van 80, welk deel is het, korting, erbij rekenen en omzetten tussen procent, breuk en kommagetal. Met hulpkaart, antwoordblad en herhaalcode.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="5 6 7 8" data-tags="meten omrekenen maattrap lengte gewicht inhoud oppervlakte liniaal km m cm mm kg gram liter werkblad printen groep 5 6 7 8" href="meten.html">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#meten"/></svg></span><span class="t">Meten</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-groepen="5 6 7 8" data-tags="meten omrekenen maattrap lengte gewicht inhoud oppervlakte liniaal km m cm mm kg gram liter werkblad printen groep 5 6 7 8" href="meten.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#meten"/></svg></span><span class="t">Meten</span><span class="s">Omrekenen, aflezen en oppervlakte</span>
           <span class="d">Werkblad voor meten: omrekenen van lengte, gewicht, inhoud en oppervlakte, aflezen op een liniaal, grootste of kleinste, en verhaalsommen. Met maattrap die je uit kunt zetten, antwoordblad en herhaalcode.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="6 7 8" style="--sc:#2f9d6e" data-tags="opzoekblad maten omrekenschema metriek stelsel omrekentrap maattrap lengte inhoud gewicht oppervlakte omtrek km hm dam m dm cm mm liter gram kilo milli bovenbouw hulpkaart printen groep 6 7 8" href="metriekstelsel.html">
-          <span class="nieuw">Nieuw</span>
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#metriek"/></svg></span><span class="t">Opzoekblad maten</span>
+        <a class="kaart" data-nieuw="2026-10-07" data-groepen="6 7 8" data-tags="opzoekblad maten omrekenschema metriek stelsel omrekentrap maattrap lengte inhoud gewicht oppervlakte omtrek km hm dam m dm cm mm liter gram kilo milli bovenbouw hulpkaart printen groep 6 7 8" href="metriekstelsel.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#metriek"/></svg></span><span class="t">Opzoekblad maten</span><span class="s">Omrekentrap om op te hangen</span>
           <span class="d">Hulpkaart om op te hangen of in de map te doen: de omrekentrap voor lengte, inhoud en gewicht (km t/m mm), een apart blad voor oppervlakte (× 100), plus omtrek en oppervlakte van een rechthoek. Kleurrijk en meteen te printen.</span>
           <span class="go">Openen & printen →</span>
         </a>
-        <a class="kaart" data-groepen="4 5 6 7 8" data-tags="geldsommen geld euro centen munten briefjes wisselgeld gepast betalen werkblad printen groep 4 5 6 7 8" href="geldsommen.html">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#geldsommen"/></svg></span><span class="t">Geldsommen</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-groepen="4 5 6 7 8" data-tags="geldsommen geld euro centen munten briefjes wisselgeld gepast betalen werkblad printen groep 4 5 6 7 8" href="geldsommen.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#geldsommen"/></svg></span><span class="t">Geldsommen</span><span class="s">Tellen, betalen en wisselgeld</span>
           <span class="d">Werkblad met geld: tellen met getekende munten en briefjes, samen betalen, wisselgeld, gepast betalen en "heb je genoeg?". Van hele euro's tot centen, met antwoordblad en herhaalcode.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="3 4 5 6 7 8" data-tags="sommenmaker werkblad sommen plus min keer delen tafels brug antwoordblad printen groep 3 4 5 6 7 8" href="sommenmaker.html">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#sommenmaker"/></svg></span><span class="t">Sommenmaker</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-groepen="3 4 5 6 7 8" data-tags="sommenmaker werkblad sommen plus min keer delen tafels brug antwoordblad printen groep 3 4 5 6 7 8" href="sommenmaker.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#sommenmaker"/></svg></span><span class="t">Sommenmaker</span><span class="s">Je eigen sommenblad in een minuut</span>
           <span class="d">Maak in een minuut een werkblad met plus-, min-, keer- en deelsommen. Kies het getalbereik, de tafels en of de sommen over het tiental gaan. Met antwoordblad en een code om hetzelfde blad terug te krijgen.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="4 5 6" data-tags="klokwerkblad klokkijken werkblad printen analoog digitaal wijzers tekenen tijd in woorden groep 4 5 6" href="klokwerkblad.html">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#klokwerkblad"/></svg></span><span class="t">Klokwerkblad</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-groepen="4 5 6" data-tags="klokwerkblad klokkijken werkblad printen analoog digitaal wijzers tekenen tijd in woorden groep 4 5 6" href="klokwerkblad.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#klokwerkblad"/></svg></span><span class="t">Klokwerkblad</span><span class="s">Klokken aflezen en wijzers tekenen</span>
           <span class="d">Print een werkblad met klokken: aflezen, wijzers tekenen of de tijd in woorden. Van hele uren tot losse minuten, met of zonder middagtijden, en met antwoordblad.</span>
           <span class="go">Openen →</span>
         </a>
       </div>
     </div>
 
-    <div class="sectie" data-sectie style="--sc:#e08a1e">
-      <h2>🧩 Puzzels &amp; denken</h2>
+    <div class="sectie" data-sectie data-naam="🧩 Puzzels &amp; denken" style="--sc:#e08a1e">
+      <h2><span class="sic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#breinbrekers"/></svg></span>Puzzels &amp; denken</h2>
       <div class="grid">
-        <a class="kaart" data-groepen="3 4 5 6 7 8" data-tags="doolhof maken maze labyrint printen fijne motoriek werk voor wie klaar is groep 3 4 5 6 7 8" href="doolhof.html">
-          <span class="nieuw">Nieuw</span>
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#doolhof"/></svg></span><span class="t">Doolhof maken</span>
+        <a class="kaart" data-nieuw="2026-09-24" data-groepen="3 4 5 6 7 8" data-tags="doolhof maken maze labyrint printen fijne motoriek werk voor wie klaar is groep 3 4 5 6 7 8" href="doolhof.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#doolhof"/></svg></span><span class="t">Doolhof maken</span><span class="s">Doolhoven in drie maten</span>
           <span class="d">Doolhoven om te printen, in drie maten en met een thema zoals de muis naar de kaas. Er is altijd precies één weg naar de uitgang. Met oplossingenblad en herhaalcode.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="5 6 7 8" data-tags="kruiswoordpuzzel maken woordenschat omschrijvingen thema printen groep 5 6 7 8" href="kruiswoord.html">
-          <span class="nieuw">Nieuw</span>
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#kruiswoord"/></svg></span><span class="t">Kruiswoordpuzzel maken</span>
+        <a class="kaart" data-nieuw="2026-09-24" data-groepen="5 6 7 8" data-tags="kruiswoordpuzzel maken woordenschat omschrijvingen thema printen groep 5 6 7 8" href="kruiswoord.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#kruiswoord"/></svg></span><span class="t">Kruiswoord maken</span><span class="s">Een puzzel met je eigen woorden</span>
           <span class="d">Vul je eigen woorden met omschrijvingen in en de puzzel wordt gelegd. De woorden haken in elkaar, met genummerde vragen, de woordlengte erbij en een oplossingsblad.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-groepen="4 5 6 7 8" data-tags="puzzels breinbrekers sudoku codekraker rekenkraker magisch vierkant getallenrij woordzoeker werkblad printen groep 4 5 6 7 8" href="puzzels.html">
-          <span class="nieuw">Nieuw</span>
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#breinbrekersmaken"/></svg></span><span class="t">Breinbrekers maken</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-groepen="4 5 6 7 8" data-tags="puzzels breinbrekers sudoku codekraker rekenkraker magisch vierkant getallenrij woordzoeker werkblad printen groep 4 5 6 7 8" href="puzzels.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#breinbrekersmaken"/></svg></span><span class="t">Breinbrekers maken</span><span class="s">Sudoku's, codekrakers en meer</span>
           <span class="d">Maak zelf een puzzelblad: sudoku's, codekrakers, rekenkrakers, magische vierkanten, getallenrijen en woordzoekers. Drie niveaus, met antwoordblad en een code om hetzelfde blad terug te krijgen.</span>
           <span class="go">Openen →</span>
         </a>
         <a class="kaart" data-groepen="7 8" data-tags="breinbrekers puzzels rekenpuzzel getallenrij logisch raadsel groep 7 8" href="https://bartdevries43-arch.github.io/breinbrekers-groep8/" target="_blank" rel="noopener">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#breinbrekers"/></svg></span><span class="t">Breinbrekers</span>
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#breinbrekers"/></svg></span><span class="t">Breinbrekers</span><span class="s">Vellen met gevarieerde puzzels</span>
           <span class="d">Vellen met gevarieerde breinbrekers (rekenpuzzels, getallenrijen, logisch denken, raadsels) met antwoordblad. Printbare links per vel.</span>
           <span class="go">Openen &amp; printen →</span>
         </a>
-        <a class="kaart" data-groepen="6 7 8" data-tags="murdoku maken detective logica kruistabel verdachten aanwijzingen dader printen groep 6 7 8" href="murdoku.html">
-          <span class="nieuw">Nieuw</span>
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#murdokumaken"/></svg></span><span class="t">Murdoku maken</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-groepen="6 7 8" data-tags="murdoku maken detective logica kruistabel verdachten aanwijzingen dader printen groep 6 7 8" href="murdoku.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#murdokumaken"/></svg></span><span class="t">Murdoku maken</span><span class="s">Zelf detectivezaken maken</span>
           <span class="d">Maak zelf nieuwe detectivezaken. Los met de aanwijzingen drie kruistabellen op en ontdek wie de dader is. Elke zaak heeft precies één oplossing en nooit een overbodige aanwijzing. Met antwoordblad en herhaalcode.</span>
           <span class="go">Openen →</span>
         </a>
         <a class="kaart" data-groepen="7 8" data-tags="murdoku detective logica kruistabel verdachten groep 7 8" href="https://bartdevries43-arch.github.io/murdoku-groep8/" target="_blank" rel="noopener">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#murdoku"/></svg></span><span class="t">Murdoku</span>
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#murdoku"/></svg></span><span class="t">Murdoku</span><span class="s">Los de detectivezaak op</span>
           <span class="d">Detective-logicapuzzels: los de zaak op met kruistabellen (verdachten × plaatsen × voorwerpen) en ontdek wie de dader is.</span>
           <span class="go">Openen &amp; printen →</span>
         </a>
       </div>
     </div>
 
-    <div class="sectie" data-sectie style="--sc:#c0397e">
-      <h2>🎈 Klas &amp; sfeer</h2>
+    <div class="sectie" data-sectie data-naam="🎈 Klas &amp; sfeer" style="--sc:#c0397e">
+      <h2><span class="sic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#keuzerad"/></svg></span>Klas &amp; sfeer</h2>
       <div class="grid">
-        <a class="kaart" data-tags="timer klok aftellen stopwatch digibord werktijd stil lezen opruimen" href="timer.html">
-          <span class="nieuw">Nieuw</span>
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#timer"/></svg></span><span class="t">Timer</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-tags="timer klok aftellen stopwatch digibord werktijd stil lezen opruimen" href="timer.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#timer"/></svg></span><span class="t">Timer</span><span class="s">Rustige timer voor het digibord</span>
           <span class="d">Een rustige timer voor op het digibord. Een ring die leegloopt, de opdracht erboven en een zacht signaal aan het eind. Ook als stopwatch. Alles los aan en uit te zetten.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="keuzerad rad draaien beurt verdelen namen nummers loten digibord klassenmanagement" href="keuzerad.html">
-          <span class="nieuw">Nieuw</span>
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#keuzerad"/></svg></span><span class="t">Keuzerad</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-tags="keuzerad rad draaien beurt verdelen namen nummers loten digibord klassenmanagement" href="keuzerad.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#keuzerad"/></svg></span><span class="t">Keuzerad</span><span class="s">Wie is er aan de beurt?</span>
           <span class="d">Draai om een beurt te verdelen. Met namen of met nummers, en met een stand waarin iedereen precies één keer aan de beurt komt. De namen blijven op je eigen apparaat.</span>
           <span class="go">Openen →</span>
         </a>
         <a class="kaart" data-tags="gouden weken afspraken klasregels filmrol kinderboekenweek" href="https://bartdevries43-arch.github.io/gouden-weken-afspraken/" target="_blank" rel="noopener">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#goudenweken"/></svg></span><span class="t">Gouden Weken · afspraken</span>
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#goudenweken"/></svg></span><span class="t">Gouden Weken</span><span class="s">Klasafspraken in filmrolstijl</span>
           <span class="d">Klasafsprakenkaartjes in de filmrol-stijl van de Kinderboekenweek, in vrolijke kleuren om op te hangen.</span>
           <span class="go">Openen &amp; printen →</span>
         </a>
         <a class="kaart" data-tags="ik ben klaar wat nu keuzekaart snelle werkers lamineren" href="https://bartdevries43-arch.github.io/ik-ben-klaar-groep8/" target="_blank" rel="noopener">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#klaar"/></svg></span><span class="t">Ik ben al klaar… wat nu?</span>
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#klaar"/></svg></span><span class="t">Ik ben klaar!</span><span class="s">Keuzekaart voor snelle werkers</span>
           <span class="d">Keuzekaart met opdrachten voor snelle werkers, om te lamineren en op te hangen. Eén A4.</span>
           <span class="go">Openen &amp; printen →</span>
         </a>
         <a class="kaart" data-tags="verjaardagskalender kalender maanden poster verjaardag" href="https://bartdevries43-arch.github.io/verjaardagskalender-groep8/" target="_blank" rel="noopener">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#verjaardag"/></svg></span><span class="t">Verjaardagskalender</span>
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#verjaardag"/></svg></span><span class="t">Verjaardagen</span><span class="s">Kalender met alle twaalf maanden</span>
           <span class="d">Poster met alle 12 maanden en lege regels om zelf in te vullen. Lamineren en elk jaar opnieuw gebruiken.</span>
           <span class="go">Openen &amp; printen →</span>
         </a>
@@ -541,44 +630,37 @@
 
     <p class="leeg" id="leeg">Niets gevonden. Probeer een ander zoekwoord.</p>
 
-    <div class="sectie" data-sectie style="--sc:#2f7d4f">
-      <h2>🛠️ Maak het zelf</h2>
+    <div class="sectie" data-sectie data-naam="🛠️ Maak het zelf" style="--sc:#0f766e">
+      <h2><span class="sic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#maken"/></svg></span>Maak het zelf</h2>
       <div class="grid">
-        <a class="kaart" data-tags="groepjes maken groepjesmaker indelen klas verdelen samenwerken digibord niet samen" href="groepjes.html">
-          <span class="nieuw">Nieuw</span>
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#groepjes"/></svg></span><span class="t">Groepjesmaker</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-tags="groepjes maken groepjesmaker indelen klas verdelen samenwerken digibord niet samen" href="groepjes.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#groepjes"/></svg></span><span class="t">Groepjesmaker</span><span class="s">De klas verdelen in een paar tellen</span>
           <span class="d">Verdeel je klas in een paar seconden. Kies hoeveel groepjes of hoeveel kinderen per groepje, en geef aan wie niet bij elkaar mogen. De namen blijven op je eigen apparaat.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="kaartjes naamkaartjes tafelkaartjes oefenkaartjes flitskaartjes flashcards printen knippen vouwen" href="kaartjes.html">
-          <span class="nieuw">Nieuw</span>
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#kaartjes"/></svg></span><span class="t">Kaartjes maken</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-tags="kaartjes naamkaartjes tafelkaartjes oefenkaartjes flitskaartjes flashcards printen knippen vouwen" href="kaartjes.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#kaartjes"/></svg></span><span class="t">Kaartjes maken</span><span class="s">Naamkaartjes en oefenkaartjes</span>
           <span class="d">Naamkaartjes om te vouwen voor op tafel, of oefenkaartjes met een vraag voor en het antwoord achter. Laat je de achterkant leeg, dan krijg je flitskaartjes. 4 tot 20 per A4.</span>
           <span class="go">Openen →</span>
         </a>
-        <a class="kaart" data-tags="bingo bingokaarten maken tafels woordenschat getallen spel printen trekkingslijst" href="bingo.html">
-          <span class="nieuw">Nieuw</span>
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#bingo"/></svg></span><span class="t">Bingo maken</span>
+        <a class="kaart" data-nieuw="2026-09-23" data-tags="bingo bingokaarten maken tafels woordenschat getallen spel printen trekkingslijst" href="bingo.html">
+          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=4#bingo"/></svg></span><span class="t">Bingo maken</span><span class="s">Kaarten met je eigen woorden of sommen</span>
           <span class="d">Bingokaarten met je eigen woorden, sommen of getallen. Elke kaart is anders, met een knop voor de tafels en een trekkingslijst voor jezelf.</span>
           <span class="go">Openen →</span>
         </a>
       </div>
     </div>
 
-    <div class="sectie" data-sectie style="--sc:#0ea5a4">
-      <h2>📚 Verantwoording</h2>
-      <div class="grid">
-        <a class="kaart" data-tags="onderzoek verantwoording bronnen waar komt de informatie vandaan methode collega" href="onderzoek.html">
-          <span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg#onderzoek"/></svg></span><span class="t">Onderzoek &amp; bronnen</span>
-          <span class="d">Waar komt ons lesmateriaal vandaan? Werkwijze, onderzoek en bronnen (APA), voor collega's om in te zien.</span>
-          <span class="go">Openen →</span>
-        </a>
+    <footer class="voet">
+      <div class="voetrij">
+        <div class="vk"><span class="vic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M8.5 12l2.4 2.4L15.5 10"/></svg></span>
+          <div><b>Veilig in de klas</b><span>Geen account nodig en er gaan geen leerlinggegevens naar een server. Namen die je invult, blijven op je eigen computer.</span></div></div>
+        <div class="vk"><span class="vic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6v13c-2.5-1.5-5.5-1.5-8-.5zM20 5.5c-2.5-1-5.5-1-8 .5v13c2.5-1.5 5.5-1.5 8-.5z"/></svg></span>
+          <div><b>Onderbouwd</b><span>Waar komt dit materiaal vandaan? Lees de <a href="onderzoek.html">werkwijze, het onderzoek en de bronnen</a>.</span></div></div>
+        <div class="vk"><span class="vic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v7h-3"/><path d="M7 14h10v7H7z"/></svg></span>
+          <div><b>Mooi printen</b><span>Kies A4, marges standaard en zet achtergrondafbeeldingen aan voor de kleuren.</span></div></div>
       </div>
-    </div>
-
-    <footer>
-      Tip: kies bij het printen A4, marges "geen"/"standaard" en zet "achtergrondafbeeldingen" aan voor de kleuren.<br>
-      Zelfgemaakt oefenmateriaal · gratis te gebruiken en aan te passen.
+      <p class="voetregel">Lesmateriaal Blink · zelfgemaakt oefenmateriaal · gratis te gebruiken en aan te passen</p>
     </footer>
   </div>
 
@@ -592,7 +674,26 @@
   const bewaar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const lees = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } };
 
-  // Volledige beschrijving bij aanwijzen (op de tegel staat hij ingekort)
+  // Label "Nieuw" (30 dagen) of "Vernieuwd" (21 dagen), zodat het label vanzelf weer verdwijnt.
+  const vandaag = new Date();
+  const dagenSinds = d => d ? (vandaag - new Date(d + 'T12:00:00')) / 864e5 : Infinity;
+  document.querySelectorAll('a.kaart').forEach(k => {
+    const label = dagenSinds(k.dataset.nieuw) <= 30 ? 'Nieuw' : dagenSinds(k.dataset.vernieuwd) <= 21 ? 'Vernieuwd' : '';
+    if (!label) return;
+    const b = document.createElement('span');
+    b.className = 'nieuw' + (label === 'Vernieuwd' ? ' vern' : ''); b.textContent = label;
+    k.prepend(b);
+  });
+
+  // Lange titels iets kleiner zetten zodat ze op één regel passen
+  const pasTitels = () => document.querySelectorAll('a.kaart .t').forEach(t => {
+    t.classList.remove('krap');
+    if (t.offsetParent && t.offsetHeight > parseFloat(getComputedStyle(t).lineHeight) * 1.5) t.classList.add('krap');
+  });
+  window.addEventListener('resize', pasTitels);
+  if (document.fonts) document.fonts.ready.then(pasTitels);
+
+  // Volledige beschrijving bij aanwijzen (op de tegel staat een korte regel)
   document.querySelectorAll('a.kaart').forEach(k => {
     const d = k.querySelector('.d'), t = k.querySelector('.t');
     if (d && t) k.title = t.textContent.trim() + ': ' + d.textContent.trim();
@@ -608,15 +709,34 @@
     return gs.length === 0 || gs.includes(groep);   // zonder groepen = voor iedereen (zoals de timer)
   };
   const knoppen = [...document.querySelectorAll('#groepkies button')];
-  knoppen.forEach(b => b.addEventListener('click', () => { groep = b.dataset.g; bewaar(GROEP, groep); filter(); }));
+  knoppen.forEach(b => b.addEventListener('click', () => { groep = b.dataset.g; bewaar(GROEP, groep); filter(); pasTitels(); }));
   document.getElementById('filterUit').addEventListener('click', () => { groep = ''; bewaar(GROEP, groep); filter(); });
 
   // Secties staan open; wat je dichtklapt, onthoudt de browser.
   const DICHT = 'blink-dichte-secties';
   let dicht = lees(DICHT, []);
+
+  // Sinterklaas: van 1 november tot en met 6 december bovenaan en open, daarna onderaan en dichtgeklapt.
+  const sint = document.getElementById('sintSectie');
+  if (sint) {
+    const m = vandaag.getMonth(), d = vandaag.getDate(), jaar = vandaag.getFullYear();
+    const inSeizoen = m === 10 || (m === 11 && d <= 6);
+    const naam = sint.dataset.naam;
+    if (inSeizoen) {
+      const v = 'blink-sint-open-' + jaar;
+      if (!lees(v, false)) { dicht = dicht.filter(x => x !== naam); bewaar(DICHT, dicht); bewaar(v, true); }
+    } else {
+      secties[secties.length - 1].after(sint);
+      const tag = document.createElement('span'); tag.className = 'seizoen'; tag.textContent = 'tot volgend jaar';
+      sint.querySelector('h2').appendChild(tag);
+      const v = 'blink-sint-dicht-' + (m === 11 ? jaar : jaar - 1);
+      if (!lees(v, false)) { if (!dicht.includes(naam)) dicht = [...dicht, naam]; bewaar(DICHT, dicht); bewaar(v, true); }
+    }
+  }
+
   secties.forEach(s => {
     const h2 = s.querySelector('h2');
-    s.dataset.naam = h2.firstChild.textContent.trim();
+    s.dataset.naam = s.dataset.naam || h2.textContent.trim();
     const pijl = document.createElement('span'); pijl.className = 'pijl'; pijl.textContent = '▾'; pijl.setAttribute('aria-hidden', 'true');
     h2.prepend(pijl);
     const b = document.createElement('span'); b.className = 'aantal'; h2.appendChild(b);
@@ -673,7 +793,7 @@
         const grid = kop.nextElementSibling;
         const n = grid ? [...grid.querySelectorAll('.kaart')].filter(zicht).length : 0;
         kop.style.display = n ? '' : 'none';
-        kop.querySelector('.aantal').textContent = n > 1 ? '(' + n + ')' : '';
+        kop.querySelector('.aantal').textContent = n > 1 ? n : '';
         const sd = !q && subDicht.includes(subNaam(kop));
         kop.classList.toggle('subdicht', sd);
         kop.setAttribute('aria-expanded', String(!sd));
@@ -693,11 +813,16 @@
     leeg.style.display = totaal ? 'none' : 'block';
     const melding = document.getElementById('filterMelding');
     melding.classList.toggle('aan', !!groep);
-    document.getElementById('filterTekst').textContent = groep
-      ? 'Je ziet het materiaal voor ' + groepNaam(groep) + ', plus de handige tools voor elke groep.' : '';
+    const woord = totaal === 1 ? 'materiaal' : 'materialen';
+    document.getElementById('filterTekst').innerHTML = q
+      ? '<b>' + totaal + ' ' + woord + '</b> gevonden'
+      : groep
+        ? 'Voor ' + groepNaam(groep) + ': <b>' + totaal + ' ' + woord + '</b>, met de tools voor elke groep.'
+        : 'Alles op een rij: <b>' + totaal + ' ' + woord + '</b>. Kies je groep voor minder.';
+    pasTitels();
   }
-  zoek.addEventListener('input', filter);
-  filter();
+  zoek.addEventListener('input', () => { filter(); pasTitels(); });
+  filter(); pasTitels();
 </script>
 </body>
 </html>
