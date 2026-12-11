@@ -1,0 +1,10 @@
+  .kommasom{font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:clamp(2.4rem,6vw,4.8rem); line-height:1.2; margin-top:10px;}
+  .kommasom .gat{display:inline-block; min-width:2.4em; color:#b4bad0; border-bottom:6px dashed #cfd3e3; text-align:center; line-height:1.1;}
+  .kommasom .gat.ingevuld{color:var(--goed); border-bottom-color:transparent;}
+  .sprongen{min-height:1.6em; margin-top:8px; font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:clamp(1.3rem,2.8vw,2.2rem); color:var(--accent);}
+  .sprongen .stap{display:inline-block; background:#eef0ff; border-radius:12px; padding:0 .4em; opacity:0; animation:in .35s ease forwards;}
+  .sprongen .pijl{color:#b4bad0; margin:0 .3em;}
+  .keuzes.drie .keuze{min-width:min(220px,26vw); font-size:clamp(30px,4.4vw,52px);}
+  body.digibord .kommasom .gat{color:#5d6799; border-bottom-color:#3a4170;} body.digibord .kommasom .gat.ingevuld{color:#4ade80; border-bottom-color:transparent;}
+  body.digibord .sprongen{color:#a5b4fc;} body.digibord .sprongen .stap{background:#262f63;}
+  @media (max-width:640px){ .keuzes.drie .keuze{flex:1 1 100%; min-height:62px;} }

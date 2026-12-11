@@ -1,0 +1,17 @@
+  .zin.ontleed{display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline; gap:.2em .3em; max-width:1150px; margin-top:16px;
+    font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:clamp(1.9rem,4.4vw,3.4rem); line-height:1.3;}
+  .zw{white-space:nowrap;}
+  .woord{font:inherit; color:var(--ink); background:#fff; border:3px solid transparent; border-bottom:3px solid #e2e5f0; border-radius:16px;
+    padding:.02em .28em 0; cursor:pointer; box-shadow:0 5px 0 rgba(79,70,229,.12); transition:transform .1s ease;}
+  .woord.deel{background:#f3f1ff; border:3px solid #ddd8fb;}
+  .woord:hover{border-color:var(--accent); transform:translateY(-2px);}
+  .woord.oke{background:#eef1f6; color:#9aa3bb; box-shadow:none; cursor:default; transform:none; border-color:transparent;}
+  .woord.rest{box-shadow:none; background:transparent; border-color:transparent; cursor:default;}
+  .woord.gevonden{color:#fff; animation:plop .4s cubic-bezier(.3,1.6,.5,1); border-color:transparent;}
+  .woord.s-pv{background:#e45b5b; box-shadow:0 5px 0 #b91c1c;} .woord.s-o{background:#3b82f6; box-shadow:0 5px 0 #1d4ed8;} .woord.s-lv{background:#16a34a; box-shadow:0 5px 0 #15803d;}
+  .doel{padding:0 .3em; border-radius:10px; color:#fff;} .doel-pv{background:#e45b5b;} .doel-o{background:#3b82f6;} .doel-lv{background:#16a34a;}
+  body.digibord .woord{background:#1e2650; color:#eef1ff; border-bottom-color:#3a4170;}
+  body.digibord .woord.deel{background:#262f63; border-color:#3a4170;}
+  body.digibord .woord.oke{background:#161c3d; color:#6b74a0;}
+  body.digibord .woord.rest{background:transparent;}
+  body.digibord .woord.s-pv{background:#e45b5b;} body.digibord .woord.s-o{background:#3b82f6;} body.digibord .woord.s-lv{background:#16a34a;}

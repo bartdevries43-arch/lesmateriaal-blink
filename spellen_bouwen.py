@@ -64,6 +64,36 @@ SPELLEN = {
         intro="Ik ben een getal. Lees de aanwijzingen goed: welk getal ben ik?",
         zo="Lees <b>alle aanwijzingen</b>. Er is maar één getal dat bij allemaal past.<br><br>Kies je een getal dat niet past? Dan schudt de aanwijzing die niet klopt.",
         voet="raad het getal"),
+    "tweelingen": dict(
+        titel="Tweelingen", eyebrow="rekenen · groep 6 tot en met 8", icoon="tweelingen",
+        omschrijving="Breuk, kommagetal of procent: zoek de tweeling met precies dezelfde waarde. ¾ = 0,75 = 75%. Een spel voor op het digibord.",
+        intro="Elk getal heeft een tweeling in een andere vorm. ¾ is precies evenveel als 0,75 en als 75%. Kun jij de tweeling vinden?",
+        zo="Je ziet een breuk, een kommagetal, een procent of een strook. <b>Zoek de tweeling</b>: welke keuze is precies evenveel?<br><br>Tip: reken om naar \"van de honderd\".",
+        voet="breuk, komma en procent"),
+    "schatmeester": dict(
+        titel="Schatmeester", eyebrow="rekenen · groep 6 tot en met 8", icoon="schatmeester",
+        omschrijving="Schatten in plaats van precies rekenen: 389 × 21 is ongeveer 800, 8.000 of 80.000? Een spel voor op het digibord.",
+        intro="Een echte schatmeester rekent niet alles precies uit. Rond af en kies de beste schatting!",
+        zo="Je hoeft de som <b>niet precies</b> uit te rekenen. Rond de getallen af en reken dan.<br><br>Welke schatting komt het dichtst in de buurt?",
+        voet="afronden en schatten"),
+    "kommaschuiver": dict(
+        titel="Kommaschuiver", eyebrow="rekenen · groep 6 tot en met 8", icoon="kommaschuiver",
+        omschrijving="Keer en gedeeld door 10, 100 en 1000: waar komt de komma? Met × 0,1 en de omgekeerde vraag. Een spel voor op het digibord.",
+        intro="Bij keer 10 schuift de komma naar rechts, bij gedeeld door 10 naar links. Hoe ver moet hij?",
+        zo="Kies de goede uitkomst. <b>Keer</b> 10, 100 of 1000: de komma schuift naar rechts. <b>Gedeeld door</b>: naar links.<br><br>Zoveel nullen, zoveel plaatsen!",
+        voet="schuif de komma"),
+    "spreekwoorden": dict(
+        titel="Spreekwoordenspel", eyebrow="taal · groep 6 tot en met 8", icoon="spreekwoorden",
+        omschrijving="Wat betekent 'de kat uit de boom kijken'? 40 spreekwoorden en uitdrukkingen met drie keuzes. Een spel voor op het digibord.",
+        intro="Kijk jij de kat uit de boom, of val je met de deur in huis? Kies wat de uitdrukking echt betekent.",
+        zo="Lees de uitdrukking. <b>Wat betekent hij echt?</b><br><br>Pas op: de woorden betekenen het bijna nooit letterlijk!",
+        voet="wat bedoelen ze eigenlijk?"),
+    "ontleedjacht": dict(
+        titel="Ontleedjacht", eyebrow="taal · groep 6 tot en met 8", icoon="ontleedjacht",
+        omschrijving="Zinsontleding als spel: tik de persoonsvorm, het onderwerp of het lijdend voorwerp aan. Een spel voor op het digibord.",
+        intro="Ga op jacht in de zin! Vind de persoonsvorm, het onderwerp of het lijdend voorwerp.",
+        zo="Bovenaan staat wat je zoekt. <b>Tik het aan in de zin.</b><br><br>Tik je mis? Dan krijg je een tip om het te vinden.",
+        voet="persoonsvorm, onderwerp, lijdend voorwerp"),
 }
 
 def lees(pad, standaard=None):

@@ -140,6 +140,21 @@ ICONEN = {
 <path d="M4 52c5-3 9-3 14 0s9 3 14 0 9-3 14 0 9 3 14 0" stroke="{B}"/><path d="M54 6v14c0 3-4 3-4 0" stroke-width="2.2"/>''',
 "getalraadsel": f'''<path d="M8 8h40a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H26l-10 10V44H8a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" fill="{P}"/>
 <text x="28" y="34" {F} font-size="22" fill="{W}">?</text><circle cx="52" cy="50" r="10" fill="{Y}"/><text x="52" y="55" {F} font-size="12" fill="#2b2d5c">44</text>''',
+"tweelingen": f'''<rect x="3" y="14" width="24" height="34" rx="5" fill="{Y}"/><text x="15" y="30" {F} font-size="12" fill="#2b2d5c">3</text>
+<path d="M9 33h12" stroke-width="2.2"/><text x="15" y="44" {F} font-size="12" fill="#2b2d5c">4</text>
+<path d="M30 28h4M30 34h4" stroke-width="2.4"/><rect x="37" y="14" width="24" height="34" rx="5" fill="{G}"/><text x="49" y="36" {F} font-size="11" fill="#2b2d5c">75%</text>''',
+"schatmeester": f'''<path d="M8 30c0-10 10-16 24-16s24 6 24 16z" fill="{Br}"/><rect x="8" y="30" width="48" height="24" rx="3" fill="{Br}"/>
+<path d="M8 30h48" /><rect x="27" y="26" width="10" height="10" rx="2" fill="{Y}"/><path d="M20 46c2-2 4-2 6 0s4 2 6 0 4-2 6 0" stroke="{Y}" stroke-width="3"/>
+<path d="M20 40c2-2 4-2 6 0s4 2 6 0 4-2 6 0" stroke="{Y}" stroke-width="3"/><circle cx="51" cy="12" r="3" fill="{Y}"/><circle cx="12" cy="9" r="2" fill="{Y}"/>''',
+"kommaschuiver": f'''<rect x="4" y="14" width="56" height="26" rx="6" fill="{W}"/><text x="14" y="34" {F} font-size="17" fill="#2b2d5c">3</text>
+<text x="34" y="34" {F} font-size="17" fill="#2b2d5c">4</text><text x="51" y="34" {F} font-size="17" fill="#2b2d5c">5</text>
+<circle cx="23" cy="34" r="3" fill="{R}"/><path d="M23 46c4 8 14 8 18 0" stroke="{R}" stroke-width="2.6"/><path d="M37 45l4 1 1-4" stroke="{R}" stroke-width="2.6"/>''',
+"spreekwoorden": f'''<path d="M6 8h44a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H24l-10 10V42H6a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" fill="{K}"/>
+<path d="M14 20c0-3 4-3 4 0 0 3-2 5-4 6M24 20c0-3 4-3 4 0 0 3-2 5-4 6" stroke-width="2.6"/><path d="M34 30h14M34 22h14" stroke="{W}" stroke-width="3"/>
+<circle cx="52" cy="50" r="9" fill="{Y}"/><path d="M49 58h6M52 45v3" stroke-width="2"/>''',
+"ontleedjacht": f'''<rect x="3" y="24" width="18" height="14" rx="4" fill="{B}"/><rect x="23" y="24" width="12" height="14" rx="4" fill="{R}"/>
+<rect x="37" y="24" width="24" height="14" rx="4" fill="{G}"/><circle cx="29" cy="31" r="13" stroke-width="2.4"/>
+<path d="M29 13v6M29 43v6M11 31h6M41 31h6" stroke-width="2.6"/>''',
 "klankenspel": f'''<path d="M8 12h48a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H26l-10 10V42H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z" fill="{W}"/>
 <g {F} font-size="13" fill="{P}"><text x="17" y="32">b</text><text x="32" y="32" fill="{O}">a</text><text x="47" y="32" fill="{G}">l</text></g>
 <path d="M23 28h2M38 28h2" stroke="{L}"/>''',

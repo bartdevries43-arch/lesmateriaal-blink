@@ -1,0 +1,7 @@
+  .schatsom{font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:clamp(2.4rem,6vw,4.8rem); line-height:1.2; margin-top:10px;}
+  .schatsom .ong{color:var(--accent2);}
+  .schatsom .gat{display:inline-block; min-width:2.4em; color:#b4bad0; border-bottom:6px dashed #cfd3e3; text-align:center; line-height:1.1;}
+  .schatsom .gat.ingevuld{color:var(--goed); border-bottom-color:transparent;}
+  .keuzes.schat .keuze{min-width:min(220px,26vw); font-size:clamp(32px,4.6vw,54px);}
+  body.digibord .schatsom .gat{color:#5d6799; border-bottom-color:#3a4170;} body.digibord .schatsom .gat.ingevuld{color:#4ade80; border-bottom-color:transparent;}
+  @media (max-width:640px){ .keuzes.schat .keuze{flex:1 1 100%; min-height:62px;} }

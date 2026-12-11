@@ -1,0 +1,5 @@
+  .plaatje.klein{font-size:clamp(44px,8vh,110px);}
+  .uitdr{font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:clamp(1.6rem,min(4vw,5.2vh),3.2rem); line-height:1.15; max-width:1000px; color:var(--accent);}
+  .keuzes.zinnen{flex-direction:column; align-items:center; gap:min(12px,1.4vh);}
+  .keuzes.zinnen .keuze{width:min(860px,100%); min-height:clamp(54px,8vh,90px); font-size:clamp(19px,min(2.6vw,3.6vh),30px); text-align:left; padding:10px 24px 8px; line-height:1.2;}
+  body.digibord .uitdr{color:#a5b4fc;}

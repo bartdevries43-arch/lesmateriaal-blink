@@ -1,0 +1,21 @@
+  .tweelingrij{display:flex; align-items:center; justify-content:center; gap:clamp(12px,3vw,36px); margin:8px 0 4px;}
+  .kaartje{min-width:clamp(150px,20vw,260px); min-height:clamp(130px,22vh,220px); padding:14px 22px; border-radius:26px; background:#fff; border:4px solid #ece6d8;
+    display:flex; align-items:center; justify-content:center; font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:clamp(48px,7vw,96px); color:var(--ink);
+    box-shadow:0 8px 0 #e3dccd;}
+  .kaartje.vorm-breuk, .kaartje.vorm-plaatje{background:#fff7d6; border-color:#f4d98b;}
+  .kaartje.leeg{color:#c9cede; border-style:dashed; box-shadow:none; background:transparent;}
+  .kaartje.vol{background:#dcfce7; border-color:#22c55e; box-shadow:0 8px 0 #86efac; animation:plop .4s cubic-bezier(.3,1.6,.5,1);}
+  .isteken{font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:clamp(50px,7vw,90px); color:#b4bad0;}
+  .breuk{display:inline-flex; flex-direction:column; align-items:center; line-height:1; vertical-align:middle;}
+  .breuk span:first-child{border-bottom:.08em solid currentColor; padding:0 .12em .04em;}
+  .breuk span:last-child{padding-top:.06em;}
+  .keuze .breuk{font-size:.8em;}
+  .keuzes.tweeling .keuze{min-width:min(190px,21vw); min-height:clamp(90px,14vh,140px);}
+  .strook{display:flex; width:clamp(220px,28vw,360px); height:clamp(60px,10vh,90px); border:4px solid #2b2d5c; border-radius:10px; overflow:hidden; background:#fff;}
+  .strook span{flex:1; border-left:3px solid #2b2d5c;} .strook span:first-child{border-left:none;}
+  .strook span.vol{background:#f08a5d;}
+  body.digibord .kaartje{background:#1e2650; border-color:#3a4170; box-shadow:0 8px 0 #0b1029; color:#eef1ff;}
+  body.digibord .kaartje.vorm-breuk, body.digibord .kaartje.vorm-plaatje{background:#3a3214; border-color:#7a6420;}
+  body.digibord .kaartje.leeg{background:transparent; color:#5d6799;}
+  body.digibord .kaartje.vol{background:#14532d; border-color:#22c55e;}
+  @media (max-width:640px){ .kaartje{min-width:120px; min-height:100px; font-size:40px; padding:8px;} .strook{width:140px; height:48px;} .keuzes.tweeling .keuze{flex:1 1 40%;} }
