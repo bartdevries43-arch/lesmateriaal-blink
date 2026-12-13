@@ -154,11 +154,6 @@
 </head>
 <body>
 <div class="app">
-  <div class="printkop" aria-hidden="true">
-    <h2>Timer</h2>
-    <div class="regels"><div>Naam <span></span></div><div>Datum <span></span></div></div>
-  </div>
-
   <header class="kop">
     <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=5#timer"/></svg></span>
     <div class="tekst">
@@ -169,7 +164,6 @@
       <button id="digibordKnop" type="button">🌙 Digibord</button>
       <button id="alleenKnop" type="button">🔍 Alleen de klok</button>
       <button id="schermKnop" type="button">⛶ Volledig scherm</button>
-      <button id="printKnop" type="button">🖨 Afdrukken</button>
       <a href="index.html">← Lesmateriaal</a>
     </div>
   </header>
@@ -403,7 +397,6 @@ $("geluidChip").classList.toggle("aan", staat.geluid);
 $("kleurChip").classList.toggle("aan", staat.kleur);
 if (staat.digibord) { document.body.classList.add("digibord"); $("digibordKnop").textContent = "☀️ Gewoon"; }
 zetMinuten(staat.minuten);
-$("printKnop").addEventListener("click", () => window.print());
 </script>
 </body>
 </html>

@@ -139,11 +139,6 @@
 </head>
 <body>
 <div class="app">
-  <div class="printkop" aria-hidden="true">
-    <h2>Keuzerad</h2>
-    <div class="regels"><div>Naam <span></span></div><div>Datum <span></span></div></div>
-  </div>
-
   <header class="kop">
     <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=5#keuzerad"/></svg></span>
     <div class="tekst">
@@ -154,7 +149,6 @@
       <button id="digibordKnop" type="button">🌙 Digibord</button>
       <button id="alleenKnop" type="button">🔍 Alleen het rad</button>
       <button id="schermKnop" type="button">⛶ Volledig scherm</button>
-      <button id="printKnop" type="button">🖨 Afdrukken</button>
       <a href="index.html">← Lesmateriaal</a>
     </div>
   </header>
@@ -381,7 +375,6 @@ $("eerafChip").classList.toggle("aan", staat.eraf);
 $("geluidChip").classList.toggle("aan", staat.geluid);
 if (staat.digibord) { document.body.classList.add("digibord"); $("digibordKnop").textContent = "☀️ Gewoon"; }
 tekenRad(); tellerBij();
-$("printKnop").addEventListener("click", () => window.print());
 </script>
 </body>
 </html>
