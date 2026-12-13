@@ -195,6 +195,8 @@
       <li><b>Tot 10, 20 of 100.</b> De bus groeit mee met de groep.</li>
       <li><b>Meteen feedback</b>, met de som erbij als het nog niet klopt. Directe feedback helpt bij het onthouden (Rosenshine, 2012).</li>
     </ul>
+    <h3>Op papier</h3>
+    <p>Met de knop <b>Werkblad</b> print je een A4 met opgaven, met dezelfde instellingen als op het scherm. Kies "Werkblad met antwoorden" voor een antwoordblad op de tweede pagina.</p>
     <h3>Bronnen</h3>
     <p class="bron">Hickendorff, M. (2023, 4 april). <i>Aanvankelijk en gevorderd rekenen in groep 3, 4 en 5</i>. Onderwijskennis.nl. Geraadpleegd op 23 september 2026, van <a href="https://www.onderwijskennis.nl/kennisbank/aanvankelijk-en-gevorderd-rekenen-in-groep-3-4-en-5">https://www.onderwijskennis.nl/kennisbank/aanvankelijk-en-gevorderd-rekenen-in-groep-3-4-en-5</a></p>
     <p class="bron">Rosenshine, B. (2012). Principles of instruction: Research-based strategies that all teachers should know. <i>American Educator, 36</i>(1), 12-19, 39.</p>
@@ -251,22 +253,33 @@ function tekenBus(aantal) {
   }
 }
 
-function nieuweOpgave() {
-  const tot = staat.tot;
-  const start = 1 + Math.floor(Math.random() * Math.max(1, Math.floor(tot * .6)));
+function maakOpgave() {
+  const tot = staat.tot, h = staat.haltes, rnd = (n) => Math.floor(Math.random() * n);
+  // het startgetal laat genoeg ruimte voor alle haltes, zodat "alleen erbij" en "alleen eraf" ook echt zo blijven
+  let start;
+  if (staat.soort === "erbij") start = 1 + rnd(Math.max(1, Math.min(Math.floor(tot * .6), tot - h)));
+  else if (staat.soort === "eraf") { const laag = Math.max(h, Math.ceil(tot * .4)); start = laag + rnd(tot - laag + 1); }
+  else start = 1 + rnd(Math.max(1, Math.floor(tot * .6)));
   const stappen = [];
   let stand = start;
-  for (let h = 0; h < staat.haltes; h++) {
+  for (let i = 0; i < h; i++) {
+    const rest = h - i - 1;   // haltes die hierna nog komen
     let soort = staat.soort;
-    if (soort === "beide") soort = Math.random() < .5 ? "erbij" : "eraf";
-    if (soort === "eraf" && stand <= 1) soort = "erbij";
-    if (soort === "erbij" && stand >= tot) soort = "eraf";
-    const ruimte = soort === "erbij" ? tot - stand : stand;
-    const hoeveel = 1 + Math.floor(Math.random() * Math.max(1, Math.min(ruimte, Math.ceil(tot / 2))));
+    if (soort === "beide") {
+      soort = Math.random() < .5 ? "erbij" : "eraf";
+      if (soort === "eraf" && stand <= 1) soort = "erbij";
+      if (soort === "erbij" && stand >= tot) soort = "eraf";
+    }
+    const ruimte = soort === "erbij" ? tot - stand - (staat.soort === "erbij" ? rest : 0) : stand - (staat.soort === "eraf" ? rest : 0);
+    const hoeveel = 1 + rnd(Math.max(1, Math.min(ruimte, Math.ceil(tot / 2))));
     stappen.push({ soort, hoeveel });
     stand += soort === "erbij" ? hoeveel : -hoeveel;
   }
-  opgave = { start, stappen, eind: stand };
+  return { start, stappen, eind: stand };
+}
+
+function nieuweOpgave() {
+  opgave = maakOpgave();
   invoer = "";
   $("melding").textContent = ""; $("melding").className = "melding";
   $("antwoordvak").className = "antwoordvak";
@@ -366,7 +379,33 @@ $("schermKnop").addEventListener("click", () => {
 $("poppetjesChip").classList.toggle("aan", staat.poppetjes);
 if (staat.digibord) { document.body.classList.add("digibord"); $("digibordKnop").textContent = "☀️ Gewoon"; }
 nieuweOpgave();
-$("printKnop").addEventListener("click", () => window.print());
+</script>
+<script src="werkblad.js"></script>
+<script>
+Werkblad.koppel({
+  knop: $("printKnop"), titel: "Bussommen", kolommen: 2,
+  aantal: () => (staat.haltes === 1 ? 10 : 8),
+  instel: (o) => Object.assign(staat, o),
+  sub: () => "tot " + staat.tot + " · " + ({ erbij: "erbij", eraf: "eraf", beide: "erbij en eraf" }[staat.soort]) + " · " + staat.haltes + (staat.haltes === 1 ? " halte" : " haltes"),
+  opdracht: "Lees het verhaal. Hoeveel kinderen zitten er aan het eind in de bus? Schrijf het in het laatste vakje.",
+  maak: () => {
+    const o = maakOpgave();
+    const zinnen = ["In de bus zitten " + o.start + " kinderen."].concat(o.stappen.map((s) => "Er stappen " + s.hoeveel + (s.soort === "erbij" ? " in." : " uit.")));
+    const strook = '<span class="bsvak">' + o.start + "</span>" + o.stappen.map((s) => '<span class="bspijl ' + s.soort + '">' + (s.soort === "erbij" ? "+" : "−") + " " + s.hoeveel + '</span>').join("")
+      + '<span class="bsvak leeg"></span>';
+    return { sleutel: o.start + "|" + o.stappen.map((s) => s.soort + s.hoeveel).join("|"),
+      html: '<div class="bsverhaal">🚌 ' + zinnen.join(" ") + '</div><div class="bsstrook">' + strook + "</div>",
+      antwoord: o.start + o.stappen.map((s) => (s.soort === "erbij" ? " + " : " − ") + s.hoeveel).join("") + " = <b>" + o.eind + "</b>" };
+  },
+  css: `@media print{
+    .bsverhaal{font-family:-apple-system,system-ui,sans-serif; font-size:15.5px; font-weight:600; line-height:1.4;}
+    .bsstrook{display:flex; align-items:center; gap:6px; margin-top:8px; flex-wrap:wrap;}
+    .bsvak{display:inline-grid; place-items:center; min-width:48px; height:42px; border:2px solid #1f2540; border-radius:8px; font-size:22px; font-weight:800; padding:0 4px;}
+    .bsvak.leeg{border-style:dashed;}
+    .bspijl{font-size:18px; font-weight:800; color:#1f2540;}
+    .bspijl::after{content:" →"; color:#9aa1bb;}
+  }`,
+});
 </script>
 </body>
 </html>

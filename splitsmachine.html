@@ -213,6 +213,8 @@
       <li><b>Vrij splitsen</b> voor op het digibord: samen alle manieren zoeken waarop een getal te splitsen is.</li>
       <li><b>Meteen feedback.</b> Goed of nog niet, met de juiste splitsing erbij. Directe feedback na het oefenen helpt bij het onthouden (Rosenshine, 2012).</li>
     </ul>
+    <h3>Op papier</h3>
+    <p>Met de knop <b>Werkblad</b> print je een A4 met opgaven, met dezelfde instellingen als op het scherm. Kies "Werkblad met antwoorden" voor een antwoordblad op de tweede pagina.</p>
     <h3>Bronnen</h3>
     <p class="bron">Hickendorff, M. (2023, 4 april). <i>Aanvankelijk en gevorderd rekenen in groep 3, 4 en 5</i>. Onderwijskennis.nl. Geraadpleegd op 23 september 2026, van <a href="https://www.onderwijskennis.nl/kennisbank/aanvankelijk-en-gevorderd-rekenen-in-groep-3-4-en-5">https://www.onderwijskennis.nl/kennisbank/aanvankelijk-en-gevorderd-rekenen-in-groep-3-4-en-5</a></p>
     <p class="bron">Punt, R., &amp; Schoevers, E. (2023, 17 april). <i>Wat werkt in het rekenonderwijs om leerlingen het automatiseren en memoriseren van basisbewerkingen aan te leren?</i> (VRAAG-808). Kennisrotonde. Geraadpleegd op 23 september 2026, van <a href="https://www.kennisrotonde.nl/vraag-en-antwoord/rekenen-op-de-basisschool">https://www.kennisrotonde.nl/vraag-en-antwoord/rekenen-op-de-basisschool</a></p>
@@ -370,7 +372,37 @@ $("schermKnop").addEventListener("click", () => {
 $("stipChip").classList.toggle("aan", staat.stippen);
 if (staat.digibord) { document.body.classList.add("digibord"); $("digibordKnop").textContent = "☀️ Gewoon"; }
 nieuweOpgave();
-$("printKnop").addEventListener("click", () => window.print());
+</script>
+<script src="werkblad.js"></script>
+<script>
+Werkblad.koppel({
+  knop: $("printKnop"), titel: "Splitsen", aantal: 12, kolommen: 3,
+  instel: (o) => Object.assign(staat, o),
+  sub: () => (staat.tot === 100 ? "100 in tientallen" : "splitsen van " + staat.tot) + " · " + ({ rechts: "rechts invullen", links: "links invullen", wissel: "door elkaar", vrij: "vrij splitsen" }[staat.modus]),
+  opdracht: () => staat.modus === "vrij"
+    ? "Splits het getal in twee stukken. Maak elk huisje anders!"
+    : "Welk getal hoort in het lege hokje? De twee getallen onder het dak zijn samen het getal bovenin.",
+  maak: () => {
+    const g = staat.tot === 100 ? 100 : staat.tot;
+    const links = stap() * (1 + Math.floor(Math.random() * (staat.tot === 100 ? 9 : g - 1))), rechts = g - links;
+    const vrij = staat.modus === "vrij";
+    const gevraagd = staat.modus === "wissel" ? (Math.random() < .5 ? "links" : "rechts") : staat.modus;
+    const vak = (kant, w) => '<span class="' + (vrij || kant === gevraagd ? "leeg" : "") + '">' + (vrij || kant === gevraagd ? "" : w) + "</span>";
+    return { sleutel: vrij ? Math.random() : gevraagd + links,
+      html: '<div class="sph"><div class="spdak">' + g + '</div><div class="spben">' + vak("links", links) + vak("rechts", rechts) + "</div></div>",
+      antwoord: vrij ? g + " = elke splitsing die samen " + g + " is" : g + " = " + (gevraagd === "links" ? "<b>" + links + "</b> + " + rechts : links + " + <b>" + rechts + "</b>") };
+  },
+  css: `@media print{
+    .wbgrid.k3 .wbv{justify-content:flex-start;}
+    .sph{display:inline-flex; flex-direction:column; align-items:center; margin:0 auto;}
+    .spdak{position:relative; display:grid; place-items:center; width:76px; height:54px; border:2px solid #1f2540; border-radius:12px; font-size:28px; font-weight:800;}
+    .spben{display:flex; gap:14px; margin-top:14px; position:relative;}
+    .spben::before, .spben::after{content:""; position:absolute; top:-14px; width:2px; height:15px; background:#1f2540;}
+    .spben::before{left:30%; transform:rotate(25deg);} .spben::after{right:30%; transform:rotate(-25deg);}
+    .spben span{display:grid; place-items:center; width:56px; height:50px; border:2px solid #1f2540; border-radius:8px; font-size:25px; font-weight:800;}
+    .spben span.leeg{border-style:dashed;}
+  }`,
+});
 </script>
 </body>
 </html>

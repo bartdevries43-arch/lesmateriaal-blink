@@ -178,6 +178,8 @@
       <li>Het werkt het best als je het expliciet en speels aanbiedt, kort en vaak, in kleine groepjes, en als je de klanken koppelt aan letters (Krikhaar et al., 2026).</li>
       <li>Klank-letterkoppelingen aanleren in groep 2 heeft een positief effect op het lezen in groep 3 en helpt leesproblemen voorkomen (Wentink et al., 2024).</li>
     </ul>
+    <h3>Op papier</h3>
+    <p>Met de knop <b>Werkblad</b> print je een A4 met opgaven, met dezelfde instellingen als op het scherm. Kies "Werkblad met antwoorden" voor een antwoordblad op de tweede pagina.</p>
     <h3>Bronnen</h3>
     <p class="bron">Krikhaar, E., Stoep, J., &amp; Van der Lee, A. (2026, 17 maart). <i>Fonemisch bewustzijn: fundament voor het leren lezen</i>. Onderwijskennis.nl. Geraadpleegd op 21 september 2026, van https://www.onderwijskennis.nl/kennisbank/fonemisch-bewustzijn-fundament-voor-het-leren-lezen</p>
     <p class="bron">Wentink, H., Stuij, E., &amp; Gijsel, M. (2024). <i>Wat is het langetermijneffect van het aanleren van klank-letterkoppelingen in groep 2 op de leesresultaten van leerlingen in groep 3?</i> (VRAAG-186). Kennisrotonde. Geraadpleegd op 21 september 2026, van https://www.kennisrotonde.nl/vraag-en-antwoord/vroeg-leren-schrijven</p>
@@ -189,7 +191,7 @@
 <script>
 /* Woordenbank: woord, plaatje en klanken */
 const W = {
-  beer:["🐻","b ee r"], peer:["🍐","p ee r"], veer:["🪶","v ee r"], hond:["🐶","h o n d"], mond:["👄","m o n d"],
+  beer:["🐻","b ee r"], peer:["🍐","p ee r"], hond:["🐶","h o n d"], mond:["👄","m o n d"],
   kaas:["🧀","k aa s"], haas:["🐇","h aa s"], taart:["🎂","t aa r t"], paard:["🐴","p aa r d"], kaart:["🗺️","k aa r t"],
   rok:["👗","r o k"], sok:["🧦","s o k"], klok:["🕐","k l o k"], kip:["🐔","k i p"], schip:["🚢","s ch i p"],
   kat:["🐱","k a t"], rat:["🐀","r a t"], jas:["🧥","j a s"], tas:["👜","t a s"], pan:["🍳","p a n"], man:["👨","m a n"],
@@ -199,7 +201,7 @@ const W = {
   boek:["📖","b oe k"], voet:["🦶","v oe t"], deur:["🚪","d eu r"], zeep:["🧼","z ee p"], slang:["🐍","s l a ng"],
   bloem:["🌸","b l oe m"], trein:["🚆","t r ei n"], wolk:["☁️","w o l k"], melk:["🥛","m e l k"], ei:["🥚","ei"], pen:["🖊️","p e n"]
 };
-const RIJM = [["beer","peer","veer"],["hond","mond"],["kaas","haas"],["taart","paard","kaart"],["rok","sok","klok"],["kip","schip"],
+const RIJM = [["beer","peer"],["hond","mond"],["kaas","haas"],["taart","paard","kaart"],["rok","sok","klok"],["kip","schip"],
   ["kat","rat"],["jas","tas"],["pan","man"],["muis","huis"],["maan","zwaan","banaan"],["bed","pet"]];
 const KLINKERS = new Set(["a","e","i","o","u","aa","ee","oo","uu","ie","oe","eu","ui","ei","ij","ou","au"]);
 const klanken = w => W[w][1].split(" ");
@@ -285,7 +287,51 @@ document.addEventListener('keydown', e=>{ if(e.target.matches('input,textarea,se
   if(e.code==='ArrowRight'||e.code==='Enter'){ e.preventDefault(); ronde(); } });
 
 zetKnoppen(); ronde();
-document.getElementById("printKnop").addEventListener("click", () => window.print());
+</script>
+<script src="werkblad.js"></script>
+<script>
+Werkblad.koppel({
+  knop: $("printKnop"), titel: "Klankenspel", aantal: 10, kolommen: 2,
+  instel: (o) => { if (o.modus) modus = o.modus; if (o.lengte) lengte = o.lengte; if ("toonWoord" in o) toonWoord = o.toonWoord; if ("toonLetters" in o) toonLetters = o.toonLetters; },
+  sub: () => ({ rijmen: "rijmen", beginklank: "beginklank", hakken: "hakken en plakken · " + (lengte === "kort" ? "2-3 klanken" : "4-5 klanken") }[modus]),
+  opdracht: () => ({
+    rijmen: "Kijk naar het eerste plaatje. Welk plaatje rijmt erop? Zet er een kringetje om.",
+    beginklank: "Zeg het woord bij het plaatje. Met welke klank begint het? Zet er een kringetje om.",
+    hakken: toonLetters ? "Zeg het woord en hak het in klanken. Schrijf de klanken over: in elk hokje één klank."
+      : "Zeg het woord en hak het in klanken. Schrijf in elk hokje één klank.",
+  }[modus]),
+  maak: () => {
+    const lbl = (w) => (toonWoord ? '<small class="kslbl">' + w + "</small>" : "");
+    if (modus === "rijmen") {
+      const set = kies(RIJM), doel = kies(set), rijm = kies(set.filter((x) => x !== doel));
+      const anderen = Object.keys(W).filter((w) => !set.includes(w) && w !== "ei");
+      const opties = hussel([rijm, ...hussel(anderen).slice(0, 2)]);
+      return { sleutel: doel,
+        html: '<div class="ksrij"><span class="ksdoel">' + W[doel][0] + lbl(doel) + '</span><span class="kspijl">→</span>' + opties.map((w) => '<span class="ksopt">' + W[w][0] + lbl(w) + "</span>").join("") + "</div>",
+        antwoord: doel + " rijmt op <b>" + rijm + "</b>" };
+    }
+    if (modus === "beginklank") {
+      const doel = kies(Object.keys(W)), eerste = klanken(doel)[0];
+      const andere = [...new Set(Object.keys(W).map((w) => klanken(w)[0]))].filter((k) => k !== eerste);
+      return { sleutel: doel,
+        html: '<div class="ksrij"><span class="ksdoel">' + W[doel][0] + lbl(doel) + '</span><span class="kspijl">→</span>' + hussel([eerste, ...hussel(andere).slice(0, 2)]).map((k) => '<span class="wbk ksletter">' + k + "</span>").join("") + "</div>",
+        antwoord: doel + " begint met <b>" + eerste + "</b>" };
+    }
+    const pool = Object.keys(W).filter((w) => { const n = klanken(w).length; return lengte === "kort" ? n <= 3 : n >= 4; });
+    const doel = kies(pool);
+    return { sleutel: doel,
+      html: '<div class="ksrij"><span class="ksdoel">' + W[doel][0] + "</span>" + klanken(doel).map((k) => '<span class="wbhok">' + (toonLetters ? k : "") + "</span>").join("") + "</div>",
+      antwoord: doel + ": <b>" + klanken(doel).join(" - ") + "</b>" };
+  },
+  css: `@media print{
+    .ksrij{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+    .ksdoel{display:inline-flex; flex-direction:column; align-items:center; font-size:46px; line-height:1;}
+    .ksopt{display:inline-flex; flex-direction:column; align-items:center; font-size:34px; line-height:1; border:1.5px solid #c9cddb; border-radius:14px; padding:6px 8px;}
+    .kslbl{font-size:13px; font-weight:700; margin-top:3px; font-family:-apple-system,system-ui,sans-serif; color:#1f2540;}
+    .kspijl{font-size:22px; color:#9aa1bb;}
+    .ksletter{font-size:26px; padding:2px 16px 0;}
+  }`,
+});
 </script>
 </body>
 </html>

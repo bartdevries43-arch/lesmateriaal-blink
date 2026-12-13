@@ -247,6 +247,8 @@
     </ul>
     <h3>Wat erbij hoort</h3>
     <p>Gebruik dit naast de <a href="splitsmachine.html">Splitsmachine</a> op het digibord en het <a href="splitswerkblad.html">Splitswerkblad</a> om te printen. Eerst zien en doen, dan opschrijven. Een model helpt alleen als het langzaam naar de achtergrond verdwijnt (Hickendorff, 2023).</p>
+    <h3>Op papier</h3>
+    <p>Met de knop <b>Werkblad</b> print je een A4 met opgaven, met dezelfde instellingen als op het scherm. Kies "Werkblad met antwoorden" voor een antwoordblad op de tweede pagina.</p>
     <h3>Bronnen</h3>
     <p class="bron">Hickendorff, M. (2023, 4 april). <i>Aanvankelijk en gevorderd rekenen in groep 3, 4 en 5</i>. Onderwijskennis.nl. Geraadpleegd op 24 september 2026, van <a href="https://www.onderwijskennis.nl/kennisbank/aanvankelijk-en-gevorderd-rekenen-in-groep-3-4-en-5">https://www.onderwijskennis.nl/kennisbank/aanvankelijk-en-gevorderd-rekenen-in-groep-3-4-en-5</a></p>
     <p class="bron">SLO. (2025). <i>Definitieve conceptkerndoelen rekenen en wiskunde: Herziene versie 2025</i>. Geraadpleegd op 24 september 2026, van <a href="https://www.slo.nl/@24175/definitieve-conceptkerndoelen-rekenen/">https://www.slo.nl/@24175/definitieve-conceptkerndoelen-rekenen/</a></p>
@@ -411,7 +413,6 @@ $("alleenKnop").addEventListener("click", () => document.body.classList.toggle("
 $("schermKnop").addEventListener("click", () => {
   if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.();
 });
-$("printKnop").addEventListener("click", () => window.print());
 document.addEventListener("keydown", (e) => {
   if (e.code === "Space") { e.preventDefault(); gekeken ? nieuweRonde() : kijk(); }
   if (e.key === "Escape") document.body.classList.remove("alleentoneel");
@@ -428,6 +429,31 @@ $("somChip").classList.toggle("aan", staat.som);
 $("geluidChip").classList.toggle("aan", staat.geluid);
 if (staat.digibord) { document.body.classList.add("digibord"); $("digibordKnop").textContent = "☀️ Gewoon"; }
 bouwCijfers(); nieuweRonde();
+</script>
+<script src="werkblad.js"></script>
+<script>
+Werkblad.koppel({
+  knop: $("printKnop"), titel: "Verstoppertje", aantal: 8, kolommen: 2,
+  instel: (o) => Object.assign(staat, o),
+  sub: () => (staat.vast ? "steeds " + staat.vast : "tot " + staat.tot),
+  opdracht: () => "Hoeveel zitten er verstopt onder de doek? Tel wat je ziet en denk aan hoeveel het er samen zijn." + (staat.som ? " Vul de som in." : ""),
+  maak: () => {
+    const dier = staat.dier === "wissel" ? Object.keys(DIEREN)[Math.floor(Math.random() * 5)] : staat.dier;
+    const totaal = staat.vast ? staat.vast : tussen(Math.min(3, staat.tot), staat.tot);
+    const verborgen = tussen(1, totaal - 1), zicht = totaal - verborgen;
+    return { sleutel: dier + totaal + "|" + verborgen,
+      html: '<div class="vszin">' + ZINNEN[dier](totaal) + '</div><div class="vsrij"><span class="vsdoek">?</span><span class="vsdieren">' + DIEREN[dier].repeat(zicht) + "</span></div>"
+        + '<div class="vssom">' + (staat.som ? totaal + " = " + zicht + ' + <span class="wblijn" style="min-width:50px"></span>' : 'Onder de doek: <span class="wblijn" style="min-width:50px"></span>') + "</div>",
+      antwoord: totaal + " = " + zicht + " + <b>" + verborgen + "</b>" };
+  },
+  css: `@media print{
+    .vszin{font-family:-apple-system,system-ui,sans-serif; font-size:15px; font-weight:600;}
+    .vsrij{display:flex; align-items:center; gap:10px; margin:8px 0 6px; flex-wrap:wrap;}
+    .vsdoek{flex:none; display:grid; place-items:center; width:64px; height:46px; border-radius:10px 10px 4px 4px; font-size:24px; font-weight:800; color:#fff; background:repeating-linear-gradient(45deg,#7c6fd6 0 7px,#9a8fe6 7px 14px); -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .vsdieren{font-size:26px; letter-spacing:2px; line-height:1.2;}
+    .vssom{font-size:22px; font-weight:800;}
+  }`,
+});
 </script>
 </body>
 </html>

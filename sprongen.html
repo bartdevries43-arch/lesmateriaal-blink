@@ -207,6 +207,8 @@
     </ul>
     <h3>Wat erbij hoort</h3>
     <p>Naast dit spel staat de <a href="getallenlijn.html">Getallenlijn</a> op het digibord, waarmee je zelf getallen kunt plaatsen en sprongen kunt laten tekenen. Voor het oefenen op papier is er de <a href="sommenmaker.html">Sommenmaker</a>.</p>
+    <h3>Op papier</h3>
+    <p>Met de knop <b>Werkblad</b> print je een A4 met opgaven, met dezelfde instellingen als op het scherm. Kies "Werkblad met antwoorden" voor een antwoordblad op de tweede pagina.</p>
     <h3>Bronnen</h3>
     <p class="bron">Hickendorff, M. (2023, 4 april). <i>Aanvankelijk en gevorderd rekenen in groep 3, 4 en 5</i>. Onderwijskennis.nl. Geraadpleegd op 24 september 2026, van <a href="https://www.onderwijskennis.nl/kennisbank/aanvankelijk-en-gevorderd-rekenen-in-groep-3-4-en-5">https://www.onderwijskennis.nl/kennisbank/aanvankelijk-en-gevorderd-rekenen-in-groep-3-4-en-5</a></p>
     <p class="bron">SLO. (2025). <i>Definitieve conceptkerndoelen rekenen en wiskunde: Herziene versie 2025</i>. Geraadpleegd op 24 september 2026, van <a href="https://www.slo.nl/@24175/definitieve-conceptkerndoelen-rekenen/">https://www.slo.nl/@24175/definitieve-conceptkerndoelen-rekenen/</a></p>
@@ -244,8 +246,9 @@ function toon(hoog) {
 }
 
 /* ---------- de som ---------- */
-function nieuweSom() {
-  plus = staat.soort === "plus" || (staat.soort === "beide" && Math.random() < .5);
+function maakSom() {
+  let start, stap;
+  const plus = staat.soort === "plus" || (staat.soort === "beide" && Math.random() < .5);
   if (staat.tot === 20) {
     start = tussen(2, 14);
     stap = tussen(3, Math.min(9, 20 - start));
@@ -264,7 +267,11 @@ function nieuweSom() {
     start = eind + stap;
     if (start > staat.tot) { start = staat.tot; stap = Math.min(stap, start - 1); }
   }
-  doel = plus ? start + stap : start - stap;
+  return { start, stap, plus, doel: plus ? start + stap : start - stap };
+}
+
+function nieuweSom() {
+  ({ start, stap, plus, doel } = maakSom());
   nu = start; sprongen = []; klaar = false;
   teken();
 }
@@ -397,7 +404,6 @@ $("alleenKnop").addEventListener("click", () => document.body.classList.toggle("
 $("schermKnop").addEventListener("click", () => {
   if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.();
 });
-$("printKnop").addEventListener("click", () => window.print());
 document.addEventListener("keydown", (e) => {
   if (e.code === "Space") { e.preventDefault(); nieuweSom(); bouwKnoppen(); }
   if (e.key === "Escape") document.body.classList.remove("alleenlijn");
@@ -413,6 +419,45 @@ $("geluidChip").classList.toggle("aan", staat.geluid);
 if (staat.digibord) { document.body.classList.add("digibord"); $("digibordKnop").textContent = "☀️ Gewoon"; }
 nieuweSom(); bouwKnoppen();
 
+</script>
+<script src="werkblad.js"></script>
+<script>
+/* lege getallenlijn voor op papier, met het startpunt erop */
+function papierLijn(s) {
+  const B = 640, L = 22, R = 618, Y = 70, tot = staat.tot, merk = tot === 20 ? 1 : tot === 100 ? 10 : 100;
+  const x = (g) => L + (g / tot) * (R - L);
+  let h = '<svg class="splijn" viewBox="0 0 ' + B + ' 100"><line x1="' + L + '" y1="' + Y + '" x2="' + R + '" y2="' + Y + '" stroke="#1f2540" stroke-width="2.2"/>';
+  for (let g = 0; g <= tot; g += merk) {
+    const groot = tot === 20 ? g % 5 === 0 : true;
+    h += '<line x1="' + x(g).toFixed(1) + '" y1="' + (Y - (groot ? 7 : 4)) + '" x2="' + x(g).toFixed(1) + '" y2="' + (Y + (groot ? 7 : 4)) + '" stroke="#1f2540" stroke-width="1.6"/>';
+    if (tot !== 20 || g % 5 === 0) h += '<text x="' + x(g).toFixed(1) + '" y="' + (Y + 24) + '" text-anchor="middle" font-size="13" fill="#4b5370" font-family="system-ui,sans-serif">' + g + "</text>";
+  }
+  return h + '<circle cx="' + x(s.start).toFixed(1) + '" cy="' + Y + '" r="5.5" fill="#1f2540"/></svg>';
+}
+/* een handige manier om te springen, voor het antwoordblad */
+function sprongUitleg(s) {
+  const t = s.plus ? 1 : -1, ws = [];
+  if (staat.tot === 20) { const naarTien = s.plus ? 10 - (s.start % 10 || 10) : s.start % 10; if (naarTien > 0 && naarTien < s.stap) ws.push(naarTien, s.stap - naarTien); else ws.push(s.stap); }
+  else { const groot = staat.tot === 100 ? 10 : 100; const g = Math.floor(s.stap / groot) * groot; if (g) ws.push(g); if (s.stap - g) ws.push(s.stap - g); }
+  let p = s.start; return ws.map((w) => { p += t * w; return (t > 0 ? "+" : "−") + w + " → " + p; }).join(", ");
+}
+Werkblad.koppel({
+  knop: $("printKnop"), titel: "Kikkersprongen", aantal: 5, kolommen: 1,
+  instel: (o) => Object.assign(staat, o),
+  sub: () => "tot " + staat.tot + " · " + ({ plus: "erbij", min: "eraf", beide: "erbij en eraf" }[staat.soort]),
+  opdracht: "Teken de sprongen van de kikker op de getallenlijn. Begin bij de stip. Schrijf het antwoord op de lijn.",
+  maak: () => {
+    const s = maakSom();
+    return { sleutel: s.start + (s.plus ? "+" : "-") + s.stap,
+      html: '<div class="spsom">' + s.start + (s.plus ? " + " : " − ") + s.stap + ' = <span class="wblijn" style="min-width:80px"></span></div>' + papierLijn(s),
+      antwoord: s.start + (s.plus ? " + " : " − ") + s.stap + " = <b>" + s.doel + "</b> <small>(" + sprongUitleg(s) + ")</small>" };
+  },
+  css: `@media print{
+    .spsom{font-size:24px; font-weight:800;}
+    .splijn{display:block; width:100%; height:auto; margin-top:2px;}
+    .wbantw ol{columns:1 !important;}
+  }`,
+});
 </script>
 </body>
 </html>

@@ -237,6 +237,8 @@
       <li><b>Ook delen.</b> Met één knop draai je de som om: 12 : 4 = ? Zo zien kinderen dat keer en delen bij elkaar horen.</li>
       <li><b>Geen tijdsdruk.</b> Er loopt geen klok. Voor snel oefenen is er het <a href="rekenspel.html">Rekenspel</a> en de <a href="https://bartdevries43-arch.github.io/rekenflitser/" target="_blank" rel="noopener">Rekenflitser</a>. Deze boom is voor samen ontdekken.</li>
     </ul>
+    <h3>Op papier</h3>
+    <p>Met de knop <b>Werkblad</b> print je een A4 met opgaven, met dezelfde instellingen als op het scherm. Kies "Werkblad met antwoorden" voor een antwoordblad op de tweede pagina.</p>
     <h3>Bronnen</h3>
     <p class="bron">Hickendorff, M. (2023, 4 april). <i>Aanvankelijk en gevorderd rekenen in groep 3, 4 en 5</i>. Onderwijskennis.nl. Geraadpleegd op 24 september 2026, van <a href="https://www.onderwijskennis.nl/kennisbank/aanvankelijk-en-gevorderd-rekenen-in-groep-3-4-en-5">https://www.onderwijskennis.nl/kennisbank/aanvankelijk-en-gevorderd-rekenen-in-groep-3-4-en-5</a></p>
     <p class="bron">SLO. (2025). <i>Definitieve conceptkerndoelen rekenen en wiskunde: Herziene versie 2025</i>. Geraadpleegd op 24 september 2026, van <a href="https://www.slo.nl/@24175/definitieve-conceptkerndoelen-rekenen/">https://www.slo.nl/@24175/definitieve-conceptkerndoelen-rekenen/</a></p>
@@ -402,7 +404,6 @@ $("alleenKnop").addEventListener("click", () => document.body.classList.toggle("
 $("schermKnop").addEventListener("click", () => {
   if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.();
 });
-$("printKnop").addEventListener("click", () => window.print());
 document.addEventListener("keydown", (e) => {
   if (e.code === "Space") { e.preventDefault(); nieuweSom(); }
   if (e.key === "Escape") document.body.classList.remove("alleenboom");
@@ -417,6 +418,27 @@ $("groepChip").classList.toggle("aan", staat.groep);
 $("geluidChip").classList.toggle("aan", staat.geluid);
 if (staat.digibord) { document.body.classList.add("digibord"); $("digibordKnop").textContent = "☀️ Gewoon"; }
 nieuweSom();
+</script>
+<script src="werkblad.js"></script>
+<script>
+Werkblad.koppel({
+  knop: $("printKnop"), titel: "Tafelboom", aantal: 12, kolommen: 2,
+  instel: (o) => Object.assign(staat, o),
+  sub: () => ({ keer: "keersommen", deel: "deelsommen", beide: "keer en deel" }[staat.soort]) + " · tafels " + (staat.tafels.length ? staat.tafels.join(", ") : "1"),
+  opdracht: "Reken de som uit. Kleur de appel met het goede antwoord.",
+  maak: () => {
+    const oud = staat.appels; staat.appels = 4; const s = maakSom(); staat.appels = oud;
+    return { sleutel: s.vraag,
+      html: '<div class="tbsom">' + s.vraag.replace(" = ?", " =") + '</div><div class="wbkeuzes">' + s.appels.map((w) => '<span class="tbappel">' + w + "</span>").join("") + "</div>",
+      antwoord: s.vraag.replace("?", "<b>" + s.antwoord + "</b>") };
+  },
+  css: `@media print{
+    .tbsom{font-size:24px; font-weight:800;}
+    .tbappel{position:relative; display:inline-grid; place-items:center; width:46px; height:44px; border:2px solid #d64545; border-radius:50% 50% 46% 46%; font-size:19px; font-weight:800; margin-top:6px;}
+    .tbappel::before{content:""; position:absolute; top:-8px; left:50%; width:2px; height:9px; background:#7a5230;}
+    .tbappel::after{content:""; position:absolute; top:-9px; left:calc(50% + 2px); width:11px; height:6px; border-radius:0 8px 0 8px; background:#4caf50;}
+  }`,
+});
 </script>
 </body>
 </html>
