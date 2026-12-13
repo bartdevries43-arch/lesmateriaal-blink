@@ -1,0 +1,12 @@
+  .vlvak{width:clamp(230px,40vh,400px); margin:0 auto;}
+  .vlvak .vlinder{display:block; width:100%; height:auto; filter:drop-shadow(0 8px 10px rgba(31,41,90,.15));}
+  .vlvak.klaar .vlinder{animation:fladder .7s ease;}
+  @keyframes fladder{0%,100%{transform:scaleX(1);} 30%{transform:scaleX(.82);} 60%{transform:scaleX(1.04);}}
+  .keuzes.getallen .keuze{min-width:min(150px,26vw); font-size:clamp(40px,6vw,64px);}
+  body.digibord .vlvak{background:#f4f1ea; border-radius:30px; padding:10px;}
+  @media (prefers-reduced-motion:reduce){ .vlvak.klaar .vlinder{animation:none;} }
+  @media print{
+    .pvlinder{display:flex; align-items:center; gap:12px;}
+    .pvlinder .vlinder{width:200px; height:auto; flex:none;}
+    .pvlinder .pklein{font-size:15px;}
+  }

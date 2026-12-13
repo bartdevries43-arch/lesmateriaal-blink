@@ -1,0 +1,12 @@
+  .lpwoord{font-family:-apple-system,"Segoe UI",system-ui,sans-serif; font-weight:700; font-size:clamp(64px,12vh,120px); line-height:1.05; letter-spacing:2px; margin:4px 0 6px;}
+  .lpplaatje{font-size:clamp(90px,16vh,150px); line-height:1.1;}
+  .keuzes.plaatjes .keuze{font-size:clamp(56px,8.5vw,96px); min-width:min(170px,25vw); min-height:clamp(110px,17vh,170px); line-height:1;}
+  .keuzes.lpwoorden .keuze{font-family:-apple-system,"Segoe UI",system-ui,sans-serif; font-weight:700; letter-spacing:1px; text-transform:none; min-width:min(190px,27vw);}
+  @media (max-width:640px){ .keuzes.plaatjes .keuze, .keuzes.lpwoorden .keuze{flex:1 1 28%; font-size:42px;} .keuzes.lpwoorden .keuze{font-size:30px;} }
+  @media print{
+    .plees{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+    .pleeswoord{font-family:-apple-system,system-ui,sans-serif; font-size:30px; font-weight:700; letter-spacing:1px;}
+    .pplaatjes{display:flex; gap:10px;} .pplaatjes span{width:52px; height:52px; display:grid; place-items:center; font-size:36px; line-height:1;}
+    .pgroot{font-size:44px; line-height:1;}
+    .pwoorden{display:flex; gap:8px;} .pwoorden .pk{font-family:-apple-system,system-ui,sans-serif; font-size:21px; padding:3px 12px;}
+  }

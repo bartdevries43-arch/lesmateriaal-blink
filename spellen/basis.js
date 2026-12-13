@@ -71,7 +71,7 @@ const E = {
     let h = '<div class="pblad"><div class="pkop"><div><div class="ptitel">' + esc(document.querySelector(".startkaart h2").textContent) + '</div><div class="psub">' + esc(niv.naam) + " · " + esc(niv.klein) + '</div></div>'
       + '<div class="pnaam"><span>Naam</span><span>Datum</span></div></div>'
       + '<p class="popdracht">' + opdracht + "</p>"
-      + '<div class="pgrid k' + (c.papierKolommen || 2) + '">' + lijst.map((v, i) => '<div class="pv"><span class="pnr">' + (i + 1) + '</span><div class="pin">' + c.papier(v, i) + "</div></div>").join("") + "</div>"
+      + '<div class="pgrid k' + ((typeof c.papierKolommen === "function" ? c.papierKolommen(this.niveau) : c.papierKolommen) || 2) + '">' + lijst.map((v, i) => '<div class="pv"><span class="pnr">' + (i + 1) + '</span><div class="pin">' + c.papier(v, i) + "</div></div>").join("") + "</div>"
       + '<div class="pvoet">Lesmateriaal Blink · ' + esc(document.querySelector(".startkaart h2").textContent) + "</div></div>";
     if (metAntwoorden) h += '<div class="pantw"><div class="ptitel">Antwoorden</div><div class="psub">' + esc(document.querySelector(".startkaart h2").textContent) + " · " + esc(niv.naam) + "</div><ol>"
       + lijst.map((v) => "<li>" + c.antwoord(v) + "</li>").join("") + "</ol></div>";

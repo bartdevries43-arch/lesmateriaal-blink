@@ -1,0 +1,19 @@
+  .wgplaatje{font-size:clamp(80px,15vh,140px); line-height:1.1;}
+  .wgwoord{display:flex; gap:clamp(4px,.8vw,10px); justify-content:center; margin:8px 0 6px;}
+  .wgwoord span{min-width:clamp(52px,8vh,82px); height:clamp(62px,10vh,96px); padding:0 6px; display:grid; place-items:center; border-radius:14px; background:#fff; border:3px solid #ece6d8;
+    font-family:-apple-system,"Segoe UI",system-ui,sans-serif; font-weight:700; font-size:clamp(38px,6.6vh,64px); box-shadow:0 5px 0 #e3dccd;}
+  .wgwoord .gat{border:3px dashed var(--accent); background:#eef0ff; color:var(--accent);}
+  .wgwoord .gat.ingevuld{border:3px solid #22c55e; background:#dcfce7; color:#15803d; animation:plop .4s cubic-bezier(.3,1.6,.5,1);}
+  .keuzes.wgkeuze .keuze{font-family:-apple-system,"Segoe UI",system-ui,sans-serif; font-weight:700; min-width:min(150px,26vw);}
+  body.digibord .wgwoord span{background:#f4f1ea; border-color:#d6cfbf; box-shadow:none; color:#1c2433;}
+  body.digibord .wgwoord .gat{background:#2a3266; border-color:#8b93ff;}
+  body.digibord .wgwoord .gat.ingevuld{background:#bbf7d0; color:#15803d;}
+  @media (max-width:640px){ .keuzes.wgkeuze .keuze{flex:1 1 28%;} }
+  @media print{
+    .pgat{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+    .pgatplaat{font-size:38px; line-height:1;}
+    .pgatwoord{display:flex; gap:3px;}
+    .pgatwoord span{min-width:34px; height:40px; padding:0 3px; border:1.6px solid #1f2540; border-radius:6px; display:grid; place-items:center; font-family:-apple-system,system-ui,sans-serif; font-size:22px;}
+    .pgatwoord span.leeg{border:2.2px dashed #1f2540; min-width:40px;}
+    .pgatkeus{display:flex; gap:6px; margin-left:auto;} .pgatkeus .pk{font-family:-apple-system,system-ui,sans-serif; font-size:19px;}
+  }

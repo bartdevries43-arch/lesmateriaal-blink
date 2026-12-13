@@ -265,7 +265,7 @@
 <body>
 <div class="app">
   <header class="kop">
-    <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=6#kralenketting"/></svg></span>
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=7#kralenketting"/></svg></span>
     <div class="tekst">
       <div class="eyebrow">Lesmateriaal Blink · rekenen · groep 1-2</div>
       <h1>Kralenketting</h1>
@@ -278,7 +278,7 @@
   </header>
 
   <section class="kaart startkaart" aria-label="Start">
-    <div class="groot-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=6#kralenketting"/></svg></div>
+    <div class="groot-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=7#kralenketting"/></svg></div>
     <div><h2>Kralenketting</h2><p class="intro">Er hangt een ketting met kralen. Kijk goed: welke kraal komt hierna?</p></div>
     <div class="kiezen">
       <div><h3>Niveau</h3><div class="seg" id="niveauSeg"></div><p class="niveauUitleg" id="niveauUitleg"></p></div>
@@ -336,7 +336,7 @@
 <section class="printblad" id="printblad" aria-hidden="true"></section>
 
 <div class="uitlegScherm uit" id="uitlegScherm" role="dialog" aria-modal="true" aria-labelledby="uitlegKop">
-  <div class="doos"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=6#kralenketting"/></svg><h3 id="uitlegKop">Zo speel je het</h3>
+  <div class="doos"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=7#kralenketting"/></svg><h3 id="uitlegKop">Zo speel je het</h3>
   <p>Kijk naar de kralen en <b>zeg ze hardop</b>: appel, banaan, appel, banaan ...<br><br>Welke kraal hoort op het vraagteken? Tik op het goede plaatje.</p>
   <button class="knop primair" id="uitlegOke" type="button">Oké!</button></div>
 </div>
@@ -414,7 +414,7 @@ const E = {
     let h = '<div class="pblad"><div class="pkop"><div><div class="ptitel">' + esc(document.querySelector(".startkaart h2").textContent) + '</div><div class="psub">' + esc(niv.naam) + " · " + esc(niv.klein) + '</div></div>'
       + '<div class="pnaam"><span>Naam</span><span>Datum</span></div></div>'
       + '<p class="popdracht">' + opdracht + "</p>"
-      + '<div class="pgrid k' + (c.papierKolommen || 2) + '">' + lijst.map((v, i) => '<div class="pv"><span class="pnr">' + (i + 1) + '</span><div class="pin">' + c.papier(v, i) + "</div></div>").join("") + "</div>"
+      + '<div class="pgrid k' + ((typeof c.papierKolommen === "function" ? c.papierKolommen(this.niveau) : c.papierKolommen) || 2) + '">' + lijst.map((v, i) => '<div class="pv"><span class="pnr">' + (i + 1) + '</span><div class="pin">' + c.papier(v, i) + "</div></div>").join("") + "</div>"
       + '<div class="pvoet">Lesmateriaal Blink · ' + esc(document.querySelector(".startkaart h2").textContent) + "</div></div>";
     if (metAntwoorden) h += '<div class="pantw"><div class="ptitel">Antwoorden</div><div class="psub">' + esc(document.querySelector(".startkaart h2").textContent) + " · " + esc(niv.naam) + "</div><ol>"
       + lijst.map((v) => "<li>" + c.antwoord(v) + "</li>").join("") + "</ol></div>";

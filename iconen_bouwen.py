@@ -244,6 +244,21 @@ ICONEN = {
 <path d="M8 56h48" stroke="{L}"/><path d="M20 18c4-6 20-6 24 0" stroke="{O}" stroke-dasharray="2 4"/>''',
 "vormenjacht": f'''<circle cx="18" cy="18" r="11" fill="{R}"/><rect x="36" y="8" width="20" height="20" rx="2" fill="{B}"/>
 <path d="M18 34l11 20H7z" fill="{Y}"/><path d="m47 33 3.8 8 8.7 1-6.4 5.9 1.8 8.6L47 52.1l-7.9 4.4 1.8-8.6-6.4-5.9 8.7-1z" fill="{G}"/>''',
+"leesplaatjes": f'''<rect x="4" y="8" width="56" height="20" rx="6" fill="{W}"/><text x="32" y="23" {F} font-size="14" fill="#2b2d5c">kip</text>
+<rect x="4" y="34" width="16" height="22" rx="4" fill="{Y}"/><rect x="24" y="34" width="16" height="22" rx="4" fill="{W}"/><rect x="44" y="34" width="16" height="22" rx="4" fill="{W}"/>
+<circle cx="12" cy="45" r="4" fill="{R}"/>''',
+"woordgaatjes": f'''<rect x="3" y="20" width="17" height="24" rx="4" fill="{W}"/><text x="11.5" y="37" {F} font-size="15" fill="#2b2d5c">k</text>
+<rect x="23.5" y="20" width="17" height="24" rx="4" fill="{Y}" stroke-dasharray="3 3"/><text x="32" y="37" {F} font-size="15" fill="#2b2d5c">?</text>
+<rect x="44" y="20" width="17" height="24" rx="4" fill="{W}"/><text x="52.5" y="37" {F} font-size="15" fill="#2b2d5c">p</text>''',
+"kloptdat": f'''<rect x="4" y="8" width="56" height="16" rx="5" fill="{W}"/><path d="M10 16h30M44 16h10" stroke="{L}" stroke-width="3"/>
+<rect x="6" y="32" width="24" height="24" rx="7" fill="{G}"/><path d="M12 44l5 5 8-10" stroke="{W}" stroke-width="3.2"/>
+<rect x="34" y="32" width="24" height="24" rx="7" fill="{R}"/><path d="M41 39l10 10M51 39l-10 10" stroke="{W}" stroke-width="3.2"/>''',
+"eierdozen": f'''<rect x="4" y="18" width="56" height="30" rx="6" fill="{Br}"/><ellipse cx="13" cy="27" rx="4" ry="5" fill="{W}"/><ellipse cx="24" cy="27" rx="4" ry="5" fill="{W}"/>
+<ellipse cx="35" cy="27" rx="4" ry="5" fill="{W}"/><ellipse cx="46" cy="27" rx="4" ry="5" fill="{W}"/><ellipse cx="55" cy="27" rx="3.4" ry="5" fill="{W}"/>
+<ellipse cx="13" cy="40" rx="4" ry="5" fill="{W}"/><ellipse cx="24" cy="40" rx="4" ry="5" fill="{W}"/><circle cx="35" cy="40" r="3" stroke="#8a6a45" stroke-width="1.6"/><circle cx="46" cy="40" r="3" stroke="#8a6a45" stroke-width="1.6"/><circle cx="55" cy="40" r="3" stroke="#8a6a45" stroke-width="1.6"/>''',
+"vlinderdubbel": f'''<ellipse cx="18" cy="24" rx="14" ry="12" fill="{Y}"/><ellipse cx="46" cy="24" rx="14" ry="12" fill="{Y}"/><ellipse cx="21" cy="44" rx="10" ry="9" fill="{O}"/><ellipse cx="43" cy="44" rx="10" ry="9" fill="{O}"/>
+<path d="M32 14v40" stroke-width="4.5"/><path d="M30 13c-2-5-5-7-8-8M34 13c2-5 5-7 8-8" stroke-width="2"/>
+<circle cx="14" cy="21" r="2.4" fill="#2b2d5c"/><circle cx="21" cy="28" r="2.4" fill="#2b2d5c"/><circle cx="50" cy="21" r="2.4" fill="#2b2d5c"/><circle cx="43" cy="28" r="2.4" fill="#2b2d5c"/>''',
 "sint-muts": f'''<path d="M36 24c5-10 15-16 22-14-2 7-10 13-20 15z" fill="{K}"/><path d="M40 22c5-4 10-7 15-9" stroke-width="1.8"/>
 <path d="M6 42c0-12 12-20 26-20s24 8 24 16c0 4-4 7-9 7H12c-4 0-6-1-6-3z" fill="{I}"/><path d="M8 42h46" stroke="{Y}" stroke-width="4"/>
 <path d="M6 42c0-12 12-20 26-20s24 8 24 16c0 4-4 7-9 7H12c-4 0-6-1-6-3z"/>''',

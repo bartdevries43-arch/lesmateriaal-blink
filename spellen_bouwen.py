@@ -124,6 +124,36 @@ SPELLEN = {
         intro="Ga op jacht! Kun jij alle vormen vinden die je zoekt?",
         zo="Bovenaan staat wat je zoekt. <b>Tik op alle vormen die passen.</b><br><br>Heb je ze allemaal? Dan ben je klaar.",
         voet="rondje, vierkant, driehoek"),
+    "leesplaatjes": dict(
+        titel="Leesplaatjes", eyebrow="lezen · groep 3", icoon="leesplaatjes", extra=["woorden3"],
+        omschrijving="Lees het woord en tik op het goede plaatje. Met plaatjes die op elkaar lijken, en andersom: kip, kap of kop? Een leesspel voor op het digibord, voor groep 3.",
+        intro="Lees het woord goed. Welk plaatje hoort erbij?",
+        zo="Lees het woord, <b>klank voor klank</b>. Tik dan op het goede plaatje.<br><br>Pas op: de plaatjes lijken op elkaar!",
+        voet="lees en kies"),
+    "woordgaatjes": dict(
+        titel="Woordgaatjes", eyebrow="lezen · groep 3", icoon="woordgaatjes", extra=["woorden3"],
+        omschrijving="Welke klank mist er? k_p, m__n, h__s. Korte en lange klanken en de klanken van twee letters. Een spel voor op het digibord, voor groep 3.",
+        intro="Er zit een gaatje in het woord. Welke klank mist er?",
+        zo="Zeg het woord bij het plaatje <b>heel langzaam</b>. Wat hoor je in het midden?<br><br>Tik op de klank die in het gaatje hoort.",
+        voet="welke klank mist?"),
+    "kloptdat": dict(
+        titel="Klopt dat?", eyebrow="lezen · groep 3", icoon="kloptdat", extra=["woorden3"],
+        omschrijving="Lees de zin en kijk naar het plaatje: klopt het of klopt het niet? Korte zinnen voor groep 3, als spel op het digibord.",
+        intro="Lees de zin. Kijk naar het plaatje. Klopt dat?",
+        zo="Lees <b>de hele zin</b>. Kijk dan goed naar het plaatje.<br><br>Klopt alles? Tik op 👍. Klopt er iets niet? Tik op 👎.",
+        voet="lees, kijk en kies"),
+    "eierdozen": dict(
+        titel="Eierdozen", eyebrow="rekenen · groep 3", icoon="eierdozen",
+        omschrijving="Tellen met de tienstructuur: hoeveel eieren zitten er in de doos? Flitsen, aanvullen tot 10 en tot 20. Een spel voor op het digibord, voor groep 3.",
+        intro="In een doos passen 10 eieren: twee rijen van 5. Hoeveel eieren zie je?",
+        zo="Tel niet één voor één, maar <b>kijk slim</b>: een volle rij is 5, een volle doos is 10.<br><br>Tik dan op het goede getal.",
+        voet="een rij is 5, een doos is 10"),
+    "vlinderdubbel": dict(
+        titel="Vlinderdubbel", eyebrow="rekenen · groep 3", icoon="vlinderdubbel",
+        omschrijving="Een vlinder is aan twee kanten hetzelfde. Dubbelen en halveren tot 20, en bijna dubbel: 6 + 7. Een spel voor op het digibord, voor groep 3.",
+        intro="Een vlinder is aan twee kanten precies hetzelfde. Hoeveel stippen heeft hij?",
+        zo="Kijk naar de stippen aan één kant. <b>Aan de andere kant zitten er precies evenveel.</b><br><br>Hoeveel zijn het er samen? Tik op het goede getal.",
+        voet="dubbel en de helft"),
 }
 
 def lees(pad, standaard=None):
@@ -141,7 +171,8 @@ def bouw():
                                 ("{{OMSCHRIJVING}}", m["omschrijving"]), ("{{INTRO}}", m["intro"]), ("{{ZOSPEELJE}}", m["zo"]),
                                 ("{{VOET}}", m["voet"]), ("{{CSS}}", lees(f"spellen/{sid}.css", "")),
                                 ("{{UITLEG}}", lees(f"spellen/{sid}.uitleg.html", "").rstrip()),
-                                ("{{BASIS}}", basis.rstrip()), ("{{JS}}", lees(f"spellen/{sid}.js").rstrip())]:
+                                ("{{BASIS}}", basis.rstrip()),
+                                ("{{JS}}", "".join(lees(f"spellen/{x}.js") + "\n" for x in m.get("extra", [])) + lees(f"spellen/{sid}.js").rstrip())]:
             html = html.replace(sleutel, waarde)
         assert "{{" not in html, sid
         open(f"{sid}.html", "w", encoding="utf-8").write(html)
