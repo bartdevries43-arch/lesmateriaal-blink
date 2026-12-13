@@ -283,6 +283,21 @@ ICONEN = {
 <path d="M33 30h7m-3-3 3 3-3 3" stroke="#2b2d5c" stroke-width="2.4"/><text x="48" y="24" {F} font-size="10" fill="#2b2d5c">-pje</text>''',
 "tegenpolen": f'''<rect x="4" y="18" width="24" height="28" rx="7" fill="{R}"/><rect x="36" y="18" width="24" height="28" rx="7" fill="{B}"/>
 <path d="M26 32h12m-15 0 4-4m-4 4 4 4M41 32l-4-4m4 4-4 4" stroke="#2b2d5c" stroke-width="2.6"/><text x="16" y="36" {F} font-size="11" fill="{W}">☀</text><text x="48" y="36" {F} font-size="11" fill="{W}">❄</text>''',
+"kerst-boom": f'''<path d="M29 52h6v8h-6z" fill="{Br}"/><path d="M32 8l12 16h-6l10 13h-6l10 15H10l10-15h-6l10-13h-6z" fill="{G}"/>
+<circle cx="27" cy="30" r="2.6" fill="{R}" stroke="none"/><circle cx="37" cy="40" r="2.6" fill="{Y}" stroke="none"/><circle cx="24" cy="46" r="2.6" fill="{B}" stroke="none"/><circle cx="41" cy="49" r="2.6" fill="{R}" stroke="none"/>
+<path d="M32 2l2 4.5 5 .5-3.8 3.2 1.2 4.8L32 12.5 27.6 15l1.2-4.8L25 7l5-.5z" fill="{Y}" stroke-width="1.8"/>''',
+"kerst-ster": f'''<path d="M32 5l8 17 18.5 2-14 12.5 4 18.5L32 45.5 15.5 55l4-18.5L5.5 24 24 22z" fill="{Y}"/><path d="M32 14l4.5 10" stroke="{W}" stroke-width="2.6"/>''',
+"kerst-sok": f'''<path d="M22 16h22v22c0 5-2 8-6 11l-12 9c-6 4-13-3-8-9l4-4z" fill="{R}"/><path d="M22 28h22" stroke="{W}" stroke-width="4"/>
+<rect x="19" y="6" width="28" height="11" rx="4" fill="{W}"/><path d="M44 9c6-4 9 1 6 5" stroke-width="2"/>''',
+"kerst-slee": f'''<rect x="22" y="12" width="11" height="12" rx="2" fill="{G}"/><rect x="35" y="15" width="10" height="9" rx="2" fill="{B}"/>
+<path d="M8 42V26c0-5 4-6 7-3l6 5h28c5 0 7 3 7 7v7z" fill="{R}"/><path d="M18 42v8M44 42v8" stroke-width="2.6"/>
+<path d="M4 50h50c5 0 7-3 6-7" stroke-width="3.4"/>''',
+"kerst-bal": f'''<rect x="27" y="6" width="10" height="7" rx="2" fill="{Y}"/><path d="M30 6c1-4 3-4 4 0" stroke-width="2"/>
+<circle cx="32" cy="37" r="22" fill="{R}"/><path d="M11 32c13 7 29 7 42 0" stroke="{Y}" stroke-width="3.6"/><path d="M20 27c2-4 5-6 9-7" stroke="{W}" stroke-width="3"/>''',
+"kerst-sneeuwpop": f'''<circle cx="32" cy="45" r="15" fill="{W}"/><circle cx="32" cy="22" r="10" fill="{W}"/>
+<path d="M24 14h16M27 14V4h10v10" fill="#2b2d5c"/><path d="M22 31c6 3 14 3 20 0" stroke="{R}" stroke-width="4.4"/>
+<circle cx="28.5" cy="20" r="1.4" fill="#2b2d5c" stroke="none"/><circle cx="35.5" cy="20" r="1.4" fill="#2b2d5c" stroke="none"/><path d="M32 23.5l7 1.5-7 1.5z" fill="{O}" stroke-width="1.4"/>
+<circle cx="32" cy="41" r="1.6" fill="#2b2d5c" stroke="none"/><circle cx="32" cy="49" r="1.6" fill="#2b2d5c" stroke="none"/>''',
 "sint-muts": f'''<path d="M36 24c5-10 15-16 22-14-2 7-10 13-20 15z" fill="{K}"/><path d="M40 22c5-4 10-7 15-9" stroke-width="1.8"/>
 <path d="M6 42c0-12 12-20 26-20s24 8 24 16c0 4-4 7-9 7H12c-4 0-6-1-6-3z" fill="{I}"/><path d="M8 42h46" stroke="{Y}" stroke-width="4"/>
 <path d="M6 42c0-12 12-20 26-20s24 8 24 16c0 4-4 7-9 7H12c-4 0-6-1-6-3z"/>''',

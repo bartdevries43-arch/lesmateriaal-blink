@@ -268,7 +268,7 @@
 <body>
 <div class="app">
   <header class="kop">
-    <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=9#krokodil"/></svg></span>
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=10#krokodil"/></svg></span>
     <div class="tekst">
       <div class="eyebrow">Lesmateriaal Blink · rekenen · groep 1-2 tot en met 8</div>
       <h1>Krokodil</h1>
@@ -281,7 +281,7 @@
   </header>
 
   <section class="kaart startkaart" aria-label="Start">
-    <div class="groot-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=9#krokodil"/></svg></div>
+    <div class="groot-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=10#krokodil"/></svg></div>
     <div><h2>Krokodil</h2><p class="intro">De krokodil heeft honger en hapt altijd naar het grootste! Welke kant is meer?</p></div>
     <div class="kiezen">
       <div><h3>Niveau</h3><div class="seg" id="niveauSeg"></div><p class="niveauUitleg" id="niveauUitleg"></p></div>
@@ -340,7 +340,7 @@
 <section class="printblad" id="printblad" aria-hidden="true"></section>
 
 <div class="uitlegScherm uit" id="uitlegScherm" role="dialog" aria-modal="true" aria-labelledby="uitlegKop">
-  <div class="doos"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=9#krokodil"/></svg><h3 id="uitlegKop">Zo speel je het</h3>
+  <div class="doos"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=10#krokodil"/></svg><h3 id="uitlegKop">Zo speel je het</h3>
   <p>Kijk naar de twee kanten. <b>Tik op de kant die meer is.</b><br><br>Zijn ze precies even veel? Tik dan op <b>= Even veel</b>.</p>
   <button class="knop primair" id="uitlegOke" type="button">Oké!</button></div>
 </div>
@@ -661,7 +661,7 @@ function tekenKrokodil(v, veld) {
   veld.innerHTML = '<div class="vraagtekst klein">' + (v.soort === "stippen" ? "Waar zijn er meer?" : "Welke is meer?") + " De krokodil hapt naar het grootste!</div>"
     + '<div class="krokrij">'
     + '<button type="button" class="kant">' + v.a.html + "</button>"
-    + '<div class="bek" id="bek"><svg class="kroko" viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=9#krokodil"/></svg><span class="teken" id="teken">?</span></div>'
+    + '<div class="bek" id="bek"><svg class="kroko" viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=10#krokodil"/></svg><span class="teken" id="teken">?</span></div>'
     + '<button type="button" class="kant">' + v.b.html + "</button></div>"
     + '<button type="button" class="knop gelijkknop">= Even veel</button>';
   const kies_ = (el) => {
