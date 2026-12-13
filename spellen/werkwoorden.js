@@ -101,6 +101,10 @@ function tekenWW(v, veld) {
 
 E.init({
   id: "werkwoorden",
+  papierOpdracht: "Schrijf het werkwoord in de goede vorm op de lijn. Het hele werkwoord staat tussen haakjes.",
+  papierKolommen: 1, papierAantal: 14,
+  papier: (v) => esc(v.zin).replace("___", pLijn("120px")) + ' <span class="pklein">(' + esc(v.inf) + ")</span>",
+  antwoord: (v) => esc(v.zin).replace("___", "<b>" + esc(v.goed) + "</b>"),
   niveaus: {
     tt: { naam: "Nu", klein: "groep 6", tekst: "Tegenwoordige tijd: ik vind, hij vindt, het wordt." },
     inv: { naam: "Jij achteraan", klein: "groep 6-7", tekst: "Word jij? Vind jij? En pas op: wordt jouw broer?" },

@@ -83,6 +83,11 @@ function tekenOntleed(v, veld) {
 
 E.init({
   id: "ontleedjacht",
+  papierOpdracht: (n) => n === "mix" ? "Onderstreep wat er achter de zin staat: de persoonsvorm (pv), het onderwerp (o) of het lijdend voorwerp (lv)."
+    : "Onderstreep " + (n === "pv" ? "de persoonsvorm" : n === "o" ? "het onderwerp" : "het lijdend voorwerp") + " in elke zin." + (n === "pv" ? "" : " Een zinsdeel kan uit meer woorden bestaan."),
+  papierKolommen: 1, papierAantal: 12, papierSleutel: (v) => v.zin.map(([t]) => t).join(" "),
+  papier: (v) => v.zin.map(([t, s], i) => (s && i ? " " : "") + esc(t)).join("") + (E.niveau === "mix" ? ' <span class="pklein">(' + v.zoek + ")</span>" : ""),
+  antwoord: (v) => v.zin.map(([t, s], i) => (s && i ? " " : "") + (s === v.zoek ? "<u><b>" + esc(t) + "</b></u>" : esc(t))).join(""),
   niveaus: {
     pv: { naam: "Persoonsvorm", klein: "groep 6-7", tekst: "Tik op het ene woord dat de persoonsvorm is." },
     o: { naam: "Onderwerp", klein: "groep 7", tekst: "De zin staat in zinsdelen. Tik op het onderwerp." },

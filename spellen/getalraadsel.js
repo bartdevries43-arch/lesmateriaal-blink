@@ -95,6 +95,10 @@ function tekenRaadsel(v, veld) {
 
 E.init({
   id: "getalraadsel",
+  papierOpdracht: "Lees de aanwijzingen. Welk getal ben ik? Omcirkel het goede getal.",
+  papierAantal: 8,
+  papier: (v) => '<ul class="paanw">' + v.aanw.map((a) => "<li>" + a.t + "</li>").join("") + "</ul>" + pKeuzes(v.keuzes.map(String)),
+  antwoord: (v) => String(v.t),
   niveaus: {
     twintig: { naam: "Tot 20", klein: "groep 3-4", tekst: "Meer dan, minder dan, even en oneven. Twee of drie aanwijzingen." },
     honderd: { naam: "Tot 100", klein: "groep 4-6", tekst: "Ook tientallen, tafels, afronden en de cijfers optellen." },

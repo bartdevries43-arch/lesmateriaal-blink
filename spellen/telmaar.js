@@ -63,6 +63,13 @@ function tekenTel(v, veld) {
 
 E.init({
   id: "telmaar",
+  papierOpdracht: (n) => (n === "dobbel" ? "Tel de stippen." : "Tel de plaatjes. Zet een streepje bij elk plaatje dat je telt.") + " Schrijf het getal op de lijn.",
+  papierAantal: (n) => (n === "twintig" ? 8 : 10),
+  papier: (v) => '<div class="ptel">' + (v.niveau === "dobbel"
+    ? '<div class="pdobbel">' + [...Array(9)].map((_, i) => "<span" + (DOBBEL[v.n].includes(i) ? ' class="stip"' : "") + "></span>").join("") + "</div>"
+    : [...Array(Math.ceil(v.n / 5))].map((_, r) => "<span>" + v.ding.repeat(Math.min(5, v.n - r * 5)) + "</span>").join("")) + "</div>"
+    + '<div class="pklein">Hoeveel? ' + pLijn("60px") + "</div>",
+  antwoord: (v) => v.n,
   niveaus: {
     dobbel: { naam: "Dobbelsteen", klein: "groep 1-2", tekst: "Stippen tot 6, zoals op een dobbelsteen. Zie je het in één keer?" },
     tien: { naam: "Tot 10", klein: "groep 1-2 / 3", tekst: "3 tot 10 losse plaatjes. Tik op elk plaatje om mee te tellen." },

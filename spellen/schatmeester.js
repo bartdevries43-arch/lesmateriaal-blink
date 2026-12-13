@@ -49,6 +49,10 @@ function tekenSchat(v, veld) {
 
 E.init({
   id: "schatmeester",
+  papierOpdracht: "Reken niet precies, maar schat: rond af en reken. Omcirkel de beste schatting.",
+  papierAantal: 12,
+  papier: (v) => v.som + " ≈" + pKeuzes(v.opties.map(nl)),
+  antwoord: (v) => v.som + " ≈ <b>" + nl(v.goed) + "</b>",
   niveaus: {
     plusmin: { naam: "Plus en min", klein: "groep 6-7", tekst: "4.879 + 3.112: ongeveer 7.000, 8.000 of 9.000?" },
     keer: { naam: "Keer", klein: "groep 7", tekst: "389 × 21: ongeveer 800, 8.000 of 80.000?" },

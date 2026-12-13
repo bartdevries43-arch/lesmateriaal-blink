@@ -3,6 +3,8 @@ const $ = (id) => document.getElementById(id);
 const RONDES = 10;
 const hussel = (l) => { const u = [...l]; for (let i = u.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [u[i], u[j]] = [u[j], u[i]]; } return u; };
 const kies = (l) => l[Math.floor(Math.random() * l.length)];
+const pKeuzes = (l, rij) => '<div class="pkeuzes' + (rij ? " rij" : "") + '">' + l.map((o) => '<span class="pk">' + o + "</span>").join("") + "</div>";
+const pLijn = (breed) => '<span class="plijn"' + (breed ? ' style="min-width:' + breed + '"' : "") + "></span>";
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 const E = {
@@ -38,6 +40,13 @@ const E = {
     $("volgendeKnop").addEventListener("click", () => this.volgende());
     $("spelSchermKnop").addEventListener("click", () => this.volledig());
     $("uitlegOke").addEventListener("click", () => this.sluitUitleg());
+    if (cfg.papier) {
+      $("werkbladKnop").addEventListener("click", () => { this.werkblad(); window.print(); });
+      // ook met Ctrl+P komt er een werkblad uit de printer
+      window.addEventListener("beforeprint", () => { if (!$("printblad").innerHTML) this.werkblad(); });
+      const q = new URLSearchParams(location.search);
+      if (q.has("werkblad")) { if (q.get("niveau") in cfg.niveaus) this.niveau = q.get("niveau"); this.werkblad(q.has("antwoorden")); }
+    } else document.body.classList.add("geenpapier");
     $("uitlegScherm").addEventListener("click", (e) => { if (e.target.id === "uitlegScherm") this.sluitUitleg(); });
     $("speelveld").addEventListener("click", (e) => { const s = e.target.closest("[data-spreek]"); if (s) this.spreek(s.dataset.spreek); });
     document.addEventListener("keydown", (e) => {
@@ -51,6 +60,23 @@ const E = {
       document.body.classList.toggle("metstem", !!this.stem);
     };
     if ("speechSynthesis" in window) { zoekStem(); speechSynthesis.onvoiceschanged = zoekStem; }
+  },
+  // Werkblad op A4: vragen van het gekozen niveau, op papier gezet door cfg.papier(v)
+  werkblad(metAntwoorden) {
+    const c = this.cfg, n = (typeof c.papierAantal === "function" ? c.papierAantal(this.niveau) : c.papierAantal) || 10, lijst = [], ids = new Set();
+    if (metAntwoorden === undefined) metAntwoorden = $("antwKeuze").checked;
+    for (let p = 0; p < 600 && lijst.length < n; p++) { const v = c.vraag(this.niveau); const k = c.papierSleutel ? c.papierSleutel(v) : v.id; if (!ids.has(k)) { ids.add(k); lijst.push(v); } }
+    const niv = c.niveaus[this.niveau];
+    const opdracht = typeof c.papierOpdracht === "function" ? c.papierOpdracht(this.niveau) : c.papierOpdracht;
+    let h = '<div class="pblad"><div class="pkop"><div><div class="ptitel">' + esc(document.querySelector(".startkaart h2").textContent) + '</div><div class="psub">' + esc(niv.naam) + " · " + esc(niv.klein) + '</div></div>'
+      + '<div class="pnaam"><span>Naam</span><span>Datum</span></div></div>'
+      + '<p class="popdracht">' + opdracht + "</p>"
+      + '<div class="pgrid k' + (c.papierKolommen || 2) + '">' + lijst.map((v, i) => '<div class="pv"><span class="pnr">' + (i + 1) + '</span><div class="pin">' + c.papier(v, i) + "</div></div>").join("") + "</div>"
+      + '<div class="pvoet">Lesmateriaal Blink · ' + esc(document.querySelector(".startkaart h2").textContent) + "</div></div>";
+    if (metAntwoorden) h += '<div class="pantw"><div class="ptitel">Antwoorden</div><div class="psub">' + esc(document.querySelector(".startkaart h2").textContent) + " · " + esc(niv.naam) + "</div><ol>"
+      + lijst.map((v) => "<li>" + c.antwoord(v) + "</li>").join("") + "</ol></div>";
+    $("printblad").innerHTML = h;
+    return lijst;
   },
   bewaar() { try { localStorage.setItem("blink-" + this.cfg.id, JSON.stringify({ niveau: this.niveau, digibord: this.digibord })); } catch (e) {} },
   zetNiveau() {

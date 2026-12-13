@@ -77,6 +77,10 @@ function tekenDeHet(v, veld) {
 
 E.init({
   id: "dehet",
+  papierOpdracht: "Omcirkel <b>de</b> of <b>het</b>. Zeg het woord hardop: wat klinkt goed?",
+  papierAantal: 14,
+  papier: (v) => (v.plaatje ? '<span class="pplaat">' + v.plaatje + "</span>" : "") + pKeuzes(["de", "het"], true) + "<b>" + esc(v.woord) + "</b>",
+  antwoord: (v) => v.lw + " " + esc(v.woord),
   niveaus: {
     plaatje: { naam: "Met plaatjes", klein: "groep 3-4", tekst: "Dingen en dieren met een plaatje erbij: de kat, het huis." },
     woorden: { naam: "Lastige woorden", klein: "groep 5-6", tekst: "Woorden uit de klas en de wereld, meestal zonder plaatje: het lokaal, de vraag." },

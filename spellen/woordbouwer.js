@@ -102,6 +102,13 @@ function zet(t, viaHelp) {
 
 E.init({
   id: "woordbouwer",
+  papierOpdracht: (n) => n === "mist" ? "Welke letter mist er? Zeg het woord en schrijf de eerste letter in het hokje."
+    : "Kijk naar het plaatje. Schrijf het woord: in elk hokje één " + (n === "twee" ? "letter" : "klank") + ".",
+  papierAantal: 12,
+  papier: (v) => '<span class="pplaat groot">' + v.plaatje + "</span> " + (v.niveau === "mist"
+    ? '<span class="phok"></span><span class="pwoord">' + esc(v.klanken.slice(1).join("")) + "</span>"
+    : v.klanken.map(() => '<span class="phok"></span>').join("")),
+  antwoord: (v) => esc(v.woord),
   niveaus: {
     mist: { naam: "Welke letter mist?", klein: "groep 1-2 / 3", tekst: "Het woord staat er al. Alleen de eerste letter mist: welke is het?" },
     kort: { naam: "Korte woorden", klein: "groep 3", tekst: "Woorden met drie klanken: kat, maan, huis." },

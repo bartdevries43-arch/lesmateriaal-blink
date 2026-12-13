@@ -118,6 +118,10 @@ function tekenKrokodil(v, veld) {
 
 E.init({
   id: "krokodil",
+  papierOpdracht: "Zet in het rondje <b>&lt;</b>, <b>&gt;</b> of <b>=</b>. De bek van de krokodil gaat open naar het grootste!",
+  papierAantal: 12,
+  papier: (v) => '<div class="pkrok"><span>' + v.a.html + '</span><span class="prond"></span><span>' + v.b.html + "</span></div>",
+  antwoord: (v) => v.a.tekst + " <b>" + (v.a.waarde > v.b.waarde ? "&gt;" : v.a.waarde < v.b.waarde ? "&lt;" : "=") + "</b> " + v.b.tekst,
   niveaus: {
     stippen: { naam: "Plaatjes", klein: "groep 1-2", tekst: "Twee groepjes plaatjes tot 10. Waar zijn er meer? Of zijn het er even veel?" },
     twintig: { naam: "Tot 20", klein: "groep 3", tekst: "Getallen tot 20 die dicht bij elkaar liggen. En soms de strikvraag: 12 of 21?" },

@@ -61,6 +61,10 @@ function tekenKomma(v, veld) {
 
 E.init({
   id: "kommaschuiver",
+  papierOpdracht: "Schrijf het antwoord op de lijn. Keer: de komma schuift naar rechts. Gedeeld door: naar links.",
+  papierAantal: 14,
+  papier: (v) => v.links + pLijn("90px") + v.rechts,
+  antwoord: (v) => v.links + "<b>" + v.goed + "</b>" + v.rechts,
   niveaus: {
     keer: { naam: "Keer 10, 100, 1000", klein: "groep 6-7", tekst: "3,45 × 100 = 345. De komma schuift naar rechts." },
     delen: { naam: "Gedeeld door", klein: "groep 7", tekst: "56 : 1000 = 0,056. De komma schuift naar links." },

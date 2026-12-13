@@ -77,6 +77,10 @@ function tekenMeervoud(v, veld) {
 
 E.init({
   id: "meervoud",
+  papierOpdracht: "Eén, twee... Omcirkel hoe je het meervoud goed schrijft.",
+  papierAantal: 12,
+  papier: (v) => (v.p ? '<span class="pplaat">' + v.p + "</span> " : "") + "één " + esc(v.en) + ", twee ..." + pKeuzes(hussel([v.mv, ...v.fout]).map(esc)),
+  antwoord: (v) => esc(v.mv),
   niveaus: {
     een: { naam: "-en of -s", klein: "groep 4", tekst: "Er komt -en of -s achter. Aan het woord zelf verandert niets: boek - boeken, appel - appels." },
     twee: { naam: "Dubbel of enkel", klein: "groep 4-5", tekst: "bal - ballen (korte klank: dubbele letter) en boom - bomen (lange klank: één letter)." },

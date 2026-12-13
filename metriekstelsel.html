@@ -214,5 +214,17 @@
   </div>
   <div class="voet">Lesmateriaal Blink · oppervlakte</div>
 </section>
+<script>
+  // Op een telefoon past een A4-vel niet: verklein het vel zodat het precies op het scherm past.
+  (function () {
+    const pas = () => {
+      const breed = document.documentElement.clientWidth - 16, vel = 794;
+      document.querySelectorAll(".vel, .schermbalk").forEach((el) => { el.style.zoom = breed < vel ? (breed / vel).toFixed(3) : ""; });
+    };
+    pas(); addEventListener("resize", pas);
+    addEventListener("beforeprint", () => document.querySelectorAll(".vel, .schermbalk").forEach((el) => (el.style.zoom = "")));
+    addEventListener("afterprint", pas);
+  })();
+</script>
 </body>
 </html>

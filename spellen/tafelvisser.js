@@ -45,6 +45,10 @@ function tekenVis(v, veld) {
 
 E.init({
   id: "tafelvisser",
+  papierOpdracht: "Omcirkel alle getallen die in de tafel horen. Pas op: niet alle getallen horen erbij!",
+  papierAantal: 10,
+  papier: (v) => "Tafel van " + v.t + ":" + pKeuzes(v.getallen.map(String)),
+  antwoord: (v) => "tafel van " + v.t + ": " + [...v.goed].sort((a, b) => a - b).join(", "),
   niveaus: {
     makkelijk: { naam: "2, 5 en 10", klein: "groep 4", tekst: "De tafels van 2, 5 en 10." },
     middel: { naam: "3 en 4", klein: "groep 4-5", tekst: "De tafels van 3 en 4." },

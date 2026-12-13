@@ -184,7 +184,62 @@
   @media (prefers-reduced-motion:reduce){
     .speelveld.in, .speelveld.schud, .confetti, .eind .sterren span, .keuze.juist, .tegel.schud{animation:none !important;} .confetti{display:none;} .keuze:hover, .knop:hover{transform:none;}
   }
-  @media print{ .kop .kopknoppen, .startkaart .kiezen, .spelkaart, .uitlegScherm{display:none !important;} details.uitleg{display:block;} }
+  .startknoppen{display:flex; flex-direction:column; align-items:stretch; gap:10px;}
+  .papierrij{display:flex; flex-direction:column; align-items:center; gap:4px;}
+  .knop.papier{width:100%; background:#fff; color:var(--accent); border:2px solid #dcd8fb; box-shadow:0 4px 0 #e4e1fb; font-size:17px; padding:9px 16px 7px;}
+  .knop.papier:hover{border-color:var(--accent);}
+  .antwkeuze{font-size:13.5px; font-weight:700; color:var(--muted); display:flex; align-items:center; gap:6px; cursor:pointer;}
+  .antwkeuze input{width:16px; height:16px; accent-color:var(--accent);}
+  body.geenpapier .papierrij{display:none;}
+  body.digibord .knop.papier{background:#1e2650; color:#c7d2fe; border-color:#3a4170; box-shadow:0 4px 0 #11163a;}
+  body.digibord .antwkeuze{color:#a7aed0;}
+  .printblad{display:none;}
+  @media print{
+    @page{size:A4 portrait; margin:13mm 14mm;}
+    html, body{background:#fff !important; min-height:0 !important; margin:0 !important; padding:0 !important;}
+    body > *:not(.printblad){display:none !important;}
+    .printblad{display:block !important; color:#1f2540; font-family:"Baloo 2",system-ui,sans-serif;}
+    .pkop{display:flex; justify-content:space-between; align-items:flex-end; gap:20px; border-bottom:2.5px solid #1f2540; padding-bottom:6px; margin-bottom:10px;}
+    .ptitel{font-size:26px; font-weight:800; line-height:1.05;}
+    .psub{font-size:12.5px; font-weight:700; color:#6b7390; letter-spacing:.3px; text-transform:uppercase;}
+    .pnaam{display:flex; gap:22px; font-size:14px; font-weight:700; color:#6b7390;}
+    .pnaam span{display:inline-block; min-width:150px; border-bottom:1.5px solid #9aa1bb; padding-bottom:2px;}
+    .pnaam span + span{min-width:90px;}
+    .popdracht{font-family:-apple-system,system-ui,sans-serif; font-size:14px; line-height:1.4; margin:0 0 12px; color:#2a3050;}
+    .pblad{min-height:262mm; display:flex; flex-direction:column;}
+    .pgrid{display:grid; gap:10px 16px; flex:1; grid-auto-rows:auto; align-content:stretch;}
+    .pgrid.k2{grid-template-columns:1fr 1fr;} .pgrid.k3{grid-template-columns:1fr 1fr 1fr;} .pgrid.k1{grid-template-columns:1fr;}
+    .pv{display:flex; gap:10px; align-items:center; border:1.5px solid #d6d9e6; border-radius:12px; padding:9px 12px; break-inside:avoid;}
+    .pnr{flex:none; width:22px; height:22px; border-radius:50%; background:#1f2540; color:#fff; font-size:13px; font-weight:800; display:grid; place-items:center; }
+    .pin{flex:1; min-width:0; font-size:20px; font-weight:700; line-height:1.35;}
+    .pkeuzes{display:flex; flex-wrap:wrap; gap:6px 8px; margin-top:6px;}
+    .pkeuzes.rij{display:inline-flex; margin:0 4px; vertical-align:middle;}
+    .pkeuzes:not(.rij) .pk{font-size:17px;}
+    .pk{display:inline-block; border:1.5px solid #b9bfd4; border-radius:999px; padding:1px 12px 0; font-weight:700; line-height:1.4;}
+    .pkeuzes.lijst{gap:6px 8px;}
+    .pkeuzes.lijst .pk{border-radius:10px; font-size:15.5px; font-weight:600; font-family:-apple-system,system-ui,sans-serif; padding:3px 12px;}
+    .plijn{display:inline-block; min-width:70px; border-bottom:1.8px solid #1f2540; height:1.1em; vertical-align:baseline; margin:0 4px;}
+    .phok{display:inline-block; width:40px; height:46px; border:1.8px solid #1f2540; border-radius:6px; vertical-align:middle; margin:0 2px;}
+    .pplaat{font-size:30px; line-height:1; vertical-align:middle; margin-right:4px;}
+    .pklein{font-family:-apple-system,system-ui,sans-serif; font-size:13px; font-weight:600; color:#6b7390;}
+    .pvoet{margin-top:8px; font-size:10px; color:#9aa1bb; text-align:right; font-family:-apple-system,system-ui,sans-serif;}
+    .pplaat.groot{font-size:38px;}
+    .pwoord{font-size:24px; letter-spacing:1px; vertical-align:middle;}
+    .ptel{display:flex; flex-direction:column; gap:4px; font-size:30px; letter-spacing:4px; line-height:1.2;}
+    .pdobbel{display:grid; grid-template-columns:repeat(3,18px); grid-template-rows:repeat(3,18px); gap:4px; padding:8px; border:2px solid #1f2540; border-radius:12px; width:max-content;}
+    .pdobbel .stip{background:#1f2540; border-radius:50%;}
+    .ptrein{display:flex; align-items:center; gap:5px; font-size:20px;}
+    .ptrein span{min-width:58px; height:38px; border:1.8px solid #1f2540; border-radius:7px; display:grid; place-items:center; font-weight:800; padding:0 4px;}
+    .ptrein span.leeg{border-style:dashed; border-width:2.2px;}
+    .pkrok{display:flex; align-items:center; justify-content:center; gap:12px; font-size:22px;}
+    .pkrok .groepje{display:flex; flex-wrap:wrap; max-width:120px; font-size:17px; gap:1px;}
+    .prond{flex:none; width:36px; height:36px; border:2px solid #1f2540; border-radius:50%;}
+    .paanw{margin:0 0 0 16px; font-family:-apple-system,system-ui,sans-serif; font-size:14px; font-weight:600; line-height:1.45;}
+    .ptwee{display:flex; align-items:center; gap:8px; font-size:22px;}
+    .pvorm .strook{width:150px; height:26px; border-width:2px; border-radius:6px;} .pvorm .strook span{border-left-width:1.5px;} .pvorm .strook span.vol{background:#c9ccd8;}
+    .pantw{break-before:page;}
+    .pantw ol{margin:12px 0 0 22px; columns:2; column-gap:30px; font-family:-apple-system,system-ui,sans-serif; font-size:15px; line-height:1.9;}
+  }
   .woordregel{display:flex; align-items:baseline; justify-content:center; gap:.3em; flex-wrap:wrap; margin-top:6px;}
   .lw{font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:clamp(2.2rem,6vw,4.4rem); color:#b4bad0; min-width:2em;
     border-bottom:5px dashed #cfd3e3; line-height:1.05; text-align:center;}
@@ -214,7 +269,9 @@
     <div><h2>De of het?</h2><p class="intro">Is het <b>de</b> of <b>het</b>? Kijk naar het woord en tik op het goede lidwoord.</p></div>
     <div class="kiezen">
       <div><h3>Niveau</h3><div class="seg" id="niveauSeg"></div><p class="niveauUitleg" id="niveauUitleg"></p></div>
-      <button class="knop start" id="startKnop" type="button">▶ Start</button>
+      <div class="startknoppen"><button class="knop start" id="startKnop" type="button">▶ Start</button>
+      <div class="papierrij"><button class="knop papier" id="werkbladKnop" type="button">🖨 Werkblad</button>
+      <label class="antwkeuze"><input type="checkbox" id="antwKeuze"> met antwoorden</label></div></div>
     </div>
   </section>
 
@@ -254,11 +311,14 @@
       <li>Een kind komt naar voren en tikt op <b>de</b> of <b>het</b>. Met <b>Volgende</b> is het volgende kind aan de beurt.</li>
       <li>Na 10 woorden krijgt de klas sterren. Groen is in één keer goed.</li>
     </ul>
+    <p><b>Op papier:</b> met de knop <b>Werkblad</b> print je een A4 met vragen van het gekozen niveau. Vink "met antwoorden" aan voor een antwoordblad op een tweede pagina.</p>
     <p>Het spel bewaart niets over de kinderen. Er is geen account nodig.</p>
   </details>
 
   <footer class="voet">De of het? · onderdeel van <a href="index.html">Lesmateriaal Blink</a> · de kat, het huis, het katje</footer>
 </div>
+
+<section class="printblad" id="printblad" aria-hidden="true"></section>
 
 <div class="uitlegScherm uit" id="uitlegScherm" role="dialog" aria-modal="true" aria-labelledby="uitlegKop">
   <div class="doos"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=5#dehet"/></svg><h3 id="uitlegKop">Zo speel je het</h3>
@@ -271,6 +331,8 @@ const $ = (id) => document.getElementById(id);
 const RONDES = 10;
 const hussel = (l) => { const u = [...l]; for (let i = u.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [u[i], u[j]] = [u[j], u[i]]; } return u; };
 const kies = (l) => l[Math.floor(Math.random() * l.length)];
+const pKeuzes = (l, rij) => '<div class="pkeuzes' + (rij ? " rij" : "") + '">' + l.map((o) => '<span class="pk">' + o + "</span>").join("") + "</div>";
+const pLijn = (breed) => '<span class="plijn"' + (breed ? ' style="min-width:' + breed + '"' : "") + "></span>";
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 const E = {
@@ -306,6 +368,13 @@ const E = {
     $("volgendeKnop").addEventListener("click", () => this.volgende());
     $("spelSchermKnop").addEventListener("click", () => this.volledig());
     $("uitlegOke").addEventListener("click", () => this.sluitUitleg());
+    if (cfg.papier) {
+      $("werkbladKnop").addEventListener("click", () => { this.werkblad(); window.print(); });
+      // ook met Ctrl+P komt er een werkblad uit de printer
+      window.addEventListener("beforeprint", () => { if (!$("printblad").innerHTML) this.werkblad(); });
+      const q = new URLSearchParams(location.search);
+      if (q.has("werkblad")) { if (q.get("niveau") in cfg.niveaus) this.niveau = q.get("niveau"); this.werkblad(q.has("antwoorden")); }
+    } else document.body.classList.add("geenpapier");
     $("uitlegScherm").addEventListener("click", (e) => { if (e.target.id === "uitlegScherm") this.sluitUitleg(); });
     $("speelveld").addEventListener("click", (e) => { const s = e.target.closest("[data-spreek]"); if (s) this.spreek(s.dataset.spreek); });
     document.addEventListener("keydown", (e) => {
@@ -319,6 +388,23 @@ const E = {
       document.body.classList.toggle("metstem", !!this.stem);
     };
     if ("speechSynthesis" in window) { zoekStem(); speechSynthesis.onvoiceschanged = zoekStem; }
+  },
+  // Werkblad op A4: vragen van het gekozen niveau, op papier gezet door cfg.papier(v)
+  werkblad(metAntwoorden) {
+    const c = this.cfg, n = (typeof c.papierAantal === "function" ? c.papierAantal(this.niveau) : c.papierAantal) || 10, lijst = [], ids = new Set();
+    if (metAntwoorden === undefined) metAntwoorden = $("antwKeuze").checked;
+    for (let p = 0; p < 600 && lijst.length < n; p++) { const v = c.vraag(this.niveau); const k = c.papierSleutel ? c.papierSleutel(v) : v.id; if (!ids.has(k)) { ids.add(k); lijst.push(v); } }
+    const niv = c.niveaus[this.niveau];
+    const opdracht = typeof c.papierOpdracht === "function" ? c.papierOpdracht(this.niveau) : c.papierOpdracht;
+    let h = '<div class="pblad"><div class="pkop"><div><div class="ptitel">' + esc(document.querySelector(".startkaart h2").textContent) + '</div><div class="psub">' + esc(niv.naam) + " · " + esc(niv.klein) + '</div></div>'
+      + '<div class="pnaam"><span>Naam</span><span>Datum</span></div></div>'
+      + '<p class="popdracht">' + opdracht + "</p>"
+      + '<div class="pgrid k' + (c.papierKolommen || 2) + '">' + lijst.map((v, i) => '<div class="pv"><span class="pnr">' + (i + 1) + '</span><div class="pin">' + c.papier(v, i) + "</div></div>").join("") + "</div>"
+      + '<div class="pvoet">Lesmateriaal Blink · ' + esc(document.querySelector(".startkaart h2").textContent) + "</div></div>";
+    if (metAntwoorden) h += '<div class="pantw"><div class="ptitel">Antwoorden</div><div class="psub">' + esc(document.querySelector(".startkaart h2").textContent) + " · " + esc(niv.naam) + "</div><ol>"
+      + lijst.map((v) => "<li>" + c.antwoord(v) + "</li>").join("") + "</ol></div>";
+    $("printblad").innerHTML = h;
+    return lijst;
   },
   bewaar() { try { localStorage.setItem("blink-" + this.cfg.id, JSON.stringify({ niveau: this.niveau, digibord: this.digibord })); } catch (e) {} },
   zetNiveau() {
@@ -537,6 +623,10 @@ function tekenDeHet(v, veld) {
 
 E.init({
   id: "dehet",
+  papierOpdracht: "Omcirkel <b>de</b> of <b>het</b>. Zeg het woord hardop: wat klinkt goed?",
+  papierAantal: 14,
+  papier: (v) => (v.plaatje ? '<span class="pplaat">' + v.plaatje + "</span>" : "") + pKeuzes(["de", "het"], true) + "<b>" + esc(v.woord) + "</b>",
+  antwoord: (v) => v.lw + " " + esc(v.woord),
   niveaus: {
     plaatje: { naam: "Met plaatjes", klein: "groep 3-4", tekst: "Dingen en dieren met een plaatje erbij: de kat, het huis." },
     woorden: { naam: "Lastige woorden", klein: "groep 5-6", tekst: "Woorden uit de klas en de wereld, meestal zonder plaatje: het lokaal, de vraag." },

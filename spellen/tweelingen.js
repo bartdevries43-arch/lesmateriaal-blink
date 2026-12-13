@@ -79,6 +79,10 @@ function tekenTweeling(v, veld) {
 
 E.init({
   id: "tweelingen",
+  papierOpdracht: "Omcirkel de tweeling: de keuze die precies even groot is.",
+  papierAantal: 10,
+  papier: (v) => '<div class="ptwee"><span class="pvorm">' + v.vraag.html + "</span> =</div>" + pKeuzes(v.opties.map((o) => o.html)),
+  antwoord: (v) => v.vraag.tekst + " = <b>" + v.goedTekst + "</b>",
   niveaus: {
     basis: { naam: "Bekende breuken", klein: "groep 6-7", tekst: "½, ¼, ¾, vijfden en tienden, met stroken. ¼ = 0,25 = 25%." },
     komma: { naam: "Komma en procent", klein: "groep 7", tekst: "0,07 is 7% en geen 70%. En 1,25 is 125%." },

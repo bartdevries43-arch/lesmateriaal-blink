@@ -382,5 +382,28 @@ function kopCodes() {
 new MutationObserver(kopCodes).observe(document.getElementById("blad"), { childList: true });
 kopCodes();
 </script>
+<script>
+  // passend blad: op een smal scherm (telefoon) wordt het werkblad verkleind tot het in het vak past
+  (function () {
+    const vak = document.querySelector(".bladvak"), blad = document.getElementById("blad");
+    if (!vak || !blad || !window.ResizeObserver) return;
+    let bezig = false;
+    const pas = () => {
+      if (bezig) return; bezig = true;
+      blad.style.zoom = "";
+      const z = vak.clientWidth / blad.scrollWidth;
+      if (z < .99) {
+        let zz = Math.max(.35, z); blad.style.zoom = zz.toFixed(3);
+        // nog een paar keer bijstellen: niet alles schaalt precies mee
+        for (let i = 0; i < 4 && vak.scrollWidth > vak.clientWidth + 1 && zz > .35; i++) { zz = Math.max(.35, zz * vak.clientWidth / vak.scrollWidth - .005); blad.style.zoom = zz.toFixed(3); }
+      }
+      bezig = false;
+    };
+    new ResizeObserver(pas).observe(vak);
+    new MutationObserver(pas).observe(blad, { childList: true, subtree: true });
+    addEventListener("beforeprint", () => { blad.style.zoom = ""; });
+    addEventListener("afterprint", pas);
+  })();
+</script>
 </body>
 </html>

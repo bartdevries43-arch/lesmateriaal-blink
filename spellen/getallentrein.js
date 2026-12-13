@@ -64,6 +64,10 @@ function tekenTrein(v, veld) {
 
 E.init({
   id: "getallentrein",
+  papierOpdracht: "Welk getal hoort in het lege hokje? Kijk hoeveel er steeds bij komt of af gaat.",
+  papierKolommen: 1, papierAantal: 10,
+  papier: (v) => '<div class="ptrein">' + v.rij.map((g, i) => "<span" + (i === v.leeg ? ' class="leeg">' : ">" + fmt(g)) + "</span>").join("") + "</div>",
+  antwoord: (v) => fmt(v.goed) + ' <span class="pklein">(' + (v.stap > 0 ? "+" : "−") + " " + Math.abs(v.stap) + ")</span>",
   niveaus: {
     tien: { naam: "Tot 10", klein: "groep 1-2 / 3", tekst: "Tellen tot 10, steeds één verder: 3, 4, 5, ?, 7." },
     twintig: { naam: "Tot 20", klein: "groep 3", tekst: "Verder en terug tellen tot 20, en sprongen van 2." },

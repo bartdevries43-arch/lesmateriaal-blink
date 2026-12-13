@@ -141,6 +141,10 @@ function tekenDetective(v, veld) {
 
 E.init({
   id: "spellingdetective",
+  papierOpdracht: "In elke zin zit één spelfout. Streep het foute woord door en schrijf het goed op de lijn.",
+  papierKolommen: 1, papierAantal: 12,
+  papier: (v) => esc(v.zin.replace(/[{}]/g, "")) + '<div class="pklein">Goed geschreven: ' + pLijn("200px") + "</div>",
+  antwoord: (v) => esc(v.zin.match(/\{([^}]+)\}/)[1]) + " → <b>" + esc(v.goed) + "</b>",
   niveaus: {
     g4: { naam: "Groep 4", klein: "d/t, ei/ij, au/ou", tekst: "hond, trein, pauw, bank en ring, bakker en slapen." },
     g56: { naam: "Groep 5-6", klein: "-ig, -lijk, -je", tekst: "gezellig, eerlijk, verkleinwoorden, mooie, school, waarheid." },

@@ -62,6 +62,10 @@ function tekenSpreek(v, veld) {
 
 E.init({
   id: "spreekwoorden",
+  papierOpdracht: "Wat betekent de uitdrukking? Omcirkel de goede betekenis.",
+  papierKolommen: 1, papierAantal: 6,
+  papier: (v) => '"' + esc(v.u) + '"' + '<div class="pkeuzes lijst">' + hussel([v.goed, ...v.fout]).map((o) => '<span class="pk">' + esc(o) + "</span>").join("") + "</div>",
+  antwoord: (v) => esc(v.u) + ": <b>" + esc(v.goed) + "</b>",
   niveaus: {
     bekend: { naam: "Bekend", klein: "groep 6-7", tekst: "Uitdrukkingen die je vaak hoort: de kat uit de boom kijken, iets onder de knie hebben." },
     lastig: { naam: "Lastig", klein: "groep 7-8", tekst: "Spreekwoorden en uitdrukkingen: roet in het eten gooien, achter het net vissen." },
