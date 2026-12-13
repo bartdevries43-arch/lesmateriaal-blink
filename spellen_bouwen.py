@@ -94,6 +94,36 @@ SPELLEN = {
         intro="Ga op jacht in de zin! Vind de persoonsvorm, het onderwerp of het lijdend voorwerp.",
         zo="Bovenaan staat wat je zoekt. <b>Tik het aan in de zin.</b><br><br>Tik je mis? Dan krijg je een tip om het te vinden.",
         voet="persoonsvorm, onderwerp, lijdend voorwerp"),
+    "kralenketting": dict(
+        titel="Kralenketting", eyebrow="rekenen · groep 1-2", icoon="kralenketting",
+        omschrijving="Welke kraal komt hierna? Patronen herkennen en doortrekken met plaatjes: AB, AAB, ABC en een kraal die mist. Een spel voor op het digibord, voor groep 1-2.",
+        intro="Er hangt een ketting met kralen. Kijk goed: welke kraal komt hierna?",
+        zo="Kijk naar de kralen en <b>zeg ze hardop</b>: appel, banaan, appel, banaan ...<br><br>Welke kraal hoort op het vraagteken? Tik op het goede plaatje.",
+        voet="kijk, zeg en rijg"),
+    "nietbij": dict(
+        titel="Wat hoort er niet bij?", eyebrow="denken · groep 1-2", icoon="nietbij",
+        omschrijving="Vier plaatjes, maar één hoort er niet bij. Sorteren op soort: dieren, fruit, kleren, voertuigen en meer. Een spel voor op het digibord, voor groep 1-2.",
+        intro="Drie plaatjes horen bij elkaar. Eén hoort er niet bij. Welke?",
+        zo="Kijk naar de vier plaatjes. <b>Welke drie horen bij elkaar?</b><br><br>Tik dan op het plaatje dat er niet bij hoort. Kun je zeggen waarom?",
+        voet="één is anders"),
+    "schaduwspel": dict(
+        titel="Schaduwspel", eyebrow="kijken · groep 1-2", icoon="schaduwspel",
+        omschrijving="Welke schaduw hoort bij het plaatje? Goed kijken naar vormen, en andersom: bij welk plaatje hoort deze schaduw? Een spel voor op het digibord, voor groep 1-2.",
+        intro="Alles heeft een schaduw. Welke schaduw hoort bij dit plaatje?",
+        zo="Kijk goed naar de vorm: de oren, de staart, de pootjes.<br><br><b>Tik op de schaduw die precies past.</b>",
+        voet="welke schaduw past?"),
+    "waarisdemuis": dict(
+        titel="Waar is de muis?", eyebrow="taal · groep 1-2", icoon="waarisdemuis",
+        omschrijving="Op, onder, naast, in, voor, achter en tussen: tik op het plaatje dat bij de zin past. Ruimtelijke begrippen voor groep 1-2, als spel op het digibord.",
+        intro="De muis verstopt zich steeds ergens anders. Waar zit hij?",
+        zo="Luister naar de zin, of tik op 🔊.<br><br><b>Tik op het plaatje dat bij de zin past.</b>",
+        voet="op, onder, naast, in"),
+    "vormenjacht": dict(
+        titel="Vormenjacht", eyebrow="rekenen · groep 1-2", icoon="vormenjacht",
+        omschrijving="Zoek alle driehoeken, alle rode rondjes of alle kleine vierkanten. Vormen, kleuren en groot en klein, als spel op het digibord, voor groep 1-2.",
+        intro="Ga op jacht! Kun jij alle vormen vinden die je zoekt?",
+        zo="Bovenaan staat wat je zoekt. <b>Tik op alle vormen die passen.</b><br><br>Heb je ze allemaal? Dan ben je klaar.",
+        voet="rondje, vierkant, driehoek"),
 }
 
 def lees(pad, standaard=None):

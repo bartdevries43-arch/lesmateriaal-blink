@@ -1,0 +1,20 @@
+  .vormveld{display:grid; grid-template-columns:repeat(4, clamp(76px,13vw,150px)); gap:clamp(8px,1.6vw,20px); justify-content:center; margin-top:8px;}
+  .vormknop{aspect-ratio:1; display:grid; place-items:center; background:#fff; border:3px solid #ece6d8; border-radius:22px; cursor:pointer; padding:8%;
+    box-shadow:0 6px 0 #e3dccd; transition:transform .1s ease; position:relative;}
+  .vormknop:hover{transform:translateY(-3px);}
+  .vormknop .vorm{width:100%; height:100%;} .vormknop .vorm.klein{width:52%; height:52%;}
+  .vormknop.gevonden{border-color:#22c55e; background:#dcfce7; box-shadow:0 6px 0 #86efac; animation:plop .4s cubic-bezier(.3,1.6,.5,1);}
+  .vormknop.gevonden::after{content:"✓"; position:absolute; right:6px; top:2px; font:800 clamp(18px,2.4vw,28px)/1 "Baloo 2",system-ui,sans-serif; color:#16a34a;}
+  .vormknop.mis{opacity:.35; pointer-events:none; box-shadow:none;}
+  .vormteller{font-weight:700; color:var(--muted); font-size:15px; margin-top:12px;}
+  body.digibord .vormknop{background:#f4f1ea; border-color:#d6cfbf; box-shadow:none;}
+  body.digibord .vormknop.gevonden{background:#bbf7d0; border-color:#22c55e;}
+  body.digibord .vormteller{color:#a9b2d6;}
+  @media (max-width:640px){ .vormveld{grid-template-columns:repeat(4, 1fr); width:100%; gap:6px;} .vormknop{border-radius:14px; border-width:2px;} }
+  @media (prefers-reduced-motion:reduce){ .vormknop.gevonden{animation:none;} }
+  @media print{
+    .pvormen{display:flex; flex-direction:column; gap:6px;}
+    .pvraag{font-size:17px; font-weight:700;}
+    .prijvorm{display:grid; grid-template-columns:repeat(4, 44px); gap:6px 14px; align-items:center; justify-items:center;}
+    .prijvorm .vorm{width:40px; height:40px;} .prijvorm .vorm.klein{width:22px; height:22px;}
+  }

@@ -1,0 +1,18 @@
+  .silhouet{filter:brightness(0); opacity:.88;}
+  .schvoorbeeld{display:grid; place-items:center; width:clamp(130px,22vh,210px); height:clamp(130px,22vh,210px); margin:4px auto 0; border-radius:30px; background:#fff;
+    border:3px solid #ece6d8; box-shadow:0 8px 0 #e3dccd; font-size:clamp(76px,14vh,130px); line-height:1;}
+  .schvoorbeeld.klaar{border-color:#22c55e;}
+  .schstapel{display:grid;} .schstapel > *{grid-area:1/1;}
+  .schstapel > span:last-child{animation:schop .7s ease both;}
+  @keyframes schop{from{opacity:0;} to{opacity:1;}}
+  .keuzes.plaatjes .keuze{font-size:clamp(54px,8vw,92px); min-width:min(170px,24vw); min-height:clamp(110px,16vh,160px); line-height:1;}
+  body.digibord .schvoorbeeld, body.digibord .keuzes.schaduwkeuze .keuze{background:#f4f1ea; border-color:#d6cfbf;}
+  body.digibord .keuzes.schaduwkeuze .keuze.juist{background:#bbf7d0; border-color:#22c55e;}
+  @media (max-width:640px){ .keuzes.plaatjes .keuze{flex:1 1 28%; font-size:46px;} }
+  @media (prefers-reduced-motion:reduce){ .schstapel > span:last-child{animation:none;} }
+  @media print{
+    .pschaduw{display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:36px; line-height:1;}
+    .pschaduw > span:not(.ppijl){width:54px; height:54px; display:grid; place-items:center;}
+    .pschaduw .pdoel{border:1.5px solid #c9cddb; border-radius:12px; font-size:40px;}
+    .ppijl{font-size:20px; color:#9aa1bb;}
+  }

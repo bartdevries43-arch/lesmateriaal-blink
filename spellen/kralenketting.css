@@ -1,0 +1,19 @@
+  .ketting{--k:min(80px, calc((100vw - 90px) / 11.5)); position:relative; display:flex; align-items:center; justify-content:center; gap:clamp(2px,.6vw,8px); margin:clamp(14px,3vh,30px) auto 6px; padding:0 14px; max-width:100%;}
+  .ketting::before{content:""; position:absolute; left:0; right:0; top:50%; height:4px; margin-top:-2px; background:#c9a074; border-radius:2px;}
+  .kraal{position:relative; flex:none; width:var(--k); height:var(--k); border-radius:50%; background:#fff; border:3px solid #e2d8c3; display:grid; place-items:center;
+    font-size:calc(var(--k) * .56); line-height:1; box-shadow:0 4px 0 #e3dccd;}
+  .kraal.leeg{border:3px dashed var(--accent); color:var(--accent); font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; background:#eef0ff;}
+  .kraal.ingevuld{border-color:#22c55e; background:#dcfce7; animation:plop .4s cubic-bezier(.3,1.6,.5,1);}
+  .keuzes.plaatjes .keuze{font-size:clamp(46px,7vw,76px); min-width:min(150px,26vw); line-height:1;}
+  body.digibord .kraal{background:#f4f1ea; border-color:#d6cfbf; box-shadow:none;}
+  body.digibord .kraal.leeg{background:#2a3266; color:#c7d0ff; border-color:#8b93ff;}
+  @media (max-width:640px){ .ketting{padding:0 4px; gap:2px;} .kraal{border-width:2px;} .keuzes.plaatjes .keuze{flex:1 1 28%; font-size:40px;} }
+  @media print{
+    .pkralen{display:flex; align-items:center; justify-content:space-between; gap:14px;}
+    .pketting{position:relative; display:flex; gap:3px;}
+    .pketting::before{content:""; position:absolute; left:-4px; right:-4px; top:50%; height:2px; background:#9aa1bb;}
+    .pketting span{position:relative; width:38px; height:38px; border-radius:50%; border:1.8px solid #1f2540; background:#fff; display:grid; place-items:center; font-size:21px; line-height:1;}
+    .pketting span.leeg{border:2.2px dashed #1f2540;}
+    .popties{display:flex; gap:8px; padding-left:12px; border-left:1.5px solid #d6d9e6;}
+    .popties span{width:44px; height:44px; border:1.5px solid #c9cddb; border-radius:12px; display:grid; place-items:center; font-size:26px; line-height:1;}
+  }

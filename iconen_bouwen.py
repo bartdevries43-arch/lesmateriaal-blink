@@ -231,6 +231,19 @@ ICONEN = {
 <rect x="40" y="16" width="8" height="20" fill="{Y}"/><rect x="16" y="26" width="22" height="12" rx="2" fill="{W}"/>
 <circle cx="22" cy="32" r="2" fill="{B}" stroke-width="1.6"/><circle cx="31" cy="32" r="2" fill="{B}" stroke-width="1.6"/>
 <path d="M4 38h56l-6 13H10z" fill="{R}"/><path d="M4 59c4-3 8-3 12 0s8 3 12 0 8-3 12 0 8 3 12 0" stroke="{B}"/>''',
+"kralenketting": f'''<path d="M4 22c8 22 48 22 56 0" stroke="{Br}" stroke-width="2"/><circle cx="10" cy="32" r="6" fill="{R}"/><circle cx="22" cy="39" r="6" fill="{B}"/>
+<circle cx="35" cy="41" r="6" fill="{R}"/><circle cx="47" cy="37" r="6" fill="{B}"/><circle cx="56" cy="28" r="6" fill="{W}" stroke-dasharray="3 3"/>''',
+"nietbij": f'''<rect x="5" y="7" width="24" height="24" rx="6" fill="{W}"/><circle cx="17" cy="19" r="7" fill="{R}"/>
+<rect x="35" y="7" width="24" height="24" rx="6" fill="{W}"/><circle cx="47" cy="19" r="7" fill="{R}"/>
+<rect x="5" y="35" width="24" height="24" rx="6" fill="{W}"/><circle cx="17" cy="47" r="7" fill="{R}"/>
+<rect x="35" y="35" width="24" height="24" rx="6" fill="{Y}"/><path d="M41 47l6-8 6 8z" fill="{B}"/>''',
+"schaduwspel": f'''<circle cx="18" cy="26" r="11" fill="{R}"/><path d="M18 15c0-4 3-6 6-6" stroke-width="2.2"/><path d="M21 12c3-3 7-2 8 0-3 2-6 2-8 0z" fill="{G}"/>
+<ellipse cx="44" cy="40" rx="13" ry="13" fill="#2b2d5c"/><path d="M44 27c0-4 3-6 6-6" stroke-width="2.2"/><path d="M8 56h48" stroke="{L}"/>''',
+"waarisdemuis": f'''<rect x="10" y="30" width="44" height="7" rx="2" fill="{Br}"/><path d="M15 37v18M49 37v18" stroke-width="3"/>
+<circle cx="32" cy="48" r="6" fill="#b8bcc9"/><circle cx="27" cy="43" r="3.4" fill="#b8bcc9"/><circle cx="37" cy="43" r="3.4" fill="#b8bcc9"/><circle cx="32" cy="50" r="1.3" fill="{K}" stroke="none"/>
+<path d="M8 56h48" stroke="{L}"/><path d="M20 18c4-6 20-6 24 0" stroke="{O}" stroke-dasharray="2 4"/>''',
+"vormenjacht": f'''<circle cx="18" cy="18" r="11" fill="{R}"/><rect x="36" y="8" width="20" height="20" rx="2" fill="{B}"/>
+<path d="M18 34l11 20H7z" fill="{Y}"/><path d="m47 33 3.8 8 8.7 1-6.4 5.9 1.8 8.6L47 52.1l-7.9 4.4 1.8-8.6-6.4-5.9 8.7-1z" fill="{G}"/>''',
 "sint-muts": f'''<path d="M36 24c5-10 15-16 22-14-2 7-10 13-20 15z" fill="{K}"/><path d="M40 22c5-4 10-7 15-9" stroke-width="1.8"/>
 <path d="M6 42c0-12 12-20 26-20s24 8 24 16c0 4-4 7-9 7H12c-4 0-6-1-6-3z" fill="{I}"/><path d="M8 42h46" stroke="{Y}" stroke-width="4"/>
 <path d="M6 42c0-12 12-20 26-20s24 8 24 16c0 4-4 7-9 7H12c-4 0-6-1-6-3z"/>''',
