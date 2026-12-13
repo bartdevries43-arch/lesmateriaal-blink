@@ -1,0 +1,31 @@
+  .taart{width:clamp(150px,30vh,280px); height:auto; display:block;}
+  .tpbord{padding:10px; background:radial-gradient(circle,#fff 60%,#eceaf6 62%); border-radius:50%; margin:6px auto 12px;}
+  .breuk{display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; font-weight:800; line-height:1.05; margin:0 .12em;}
+  .breuk > span:first-child{border-bottom:.09em solid currentColor; padding:0 .15em;}
+  .keuzes.breuken .keuze{min-width:min(140px,24vw); font-size:clamp(32px,5vw,52px); font-family:"Baloo 2",system-ui,sans-serif;}
+  .melding .breuk{font-size:1.1em;}
+  .tpsom{font:800 clamp(40px,7vh,68px)/1.2 "Baloo 2",system-ui,sans-serif; margin:4px 0 10px;}
+  .edgat{display:inline-block; min-width:1.4em; padding:0 .2em; border-bottom:5px dashed var(--accent); color:var(--accent); text-align:center;}
+  .edgat.klaar{border-bottom:5px solid #22c55e; color:#15803d;}
+  .tpgroepen{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-bottom:14px; max-width:900px;}
+  .tpgr{display:flex; flex-wrap:wrap; justify-content:center; max-width:min(560px,92vw); padding:8px 12px; border:3px dashed #d9d5ea; border-radius:16px; background:#fff; font-size:clamp(24px,4vh,36px); line-height:1.15;}
+  .tpgr.aan{border:3px solid #22c55e; background:#dcfce7;}
+  .keuzes.getallen .keuze{min-width:min(150px,26vw); font-size:clamp(36px,5.4vw,60px);}
+  .keuzes.tpvergelijk{align-items:stretch;}
+  .keuzes.tpvergelijk .keuze{display:flex; align-items:center; justify-content:center; min-width:0; padding:14px; font-family:"Baloo 2",system-ui,sans-serif;}
+  .tpkeus{display:flex; flex-direction:column; align-items:center; gap:6px; font-size:clamp(28px,4.4vh,40px);}
+  .tpkeus .taart{width:clamp(120px,24vh,210px);}
+  .tpeven{font-size:clamp(20px,3vh,28px); font-weight:800; white-space:nowrap;}
+  body.digibord .tpbord{background:radial-gradient(circle,#f4f1ea 60%,#2a3266 62%);} body.digibord .tpgr{background:#f4f1ea; color:#1c2433;}
+  @media (max-width:640px){ .tpkeus .taart{width:92px;} .tpkeus{font-size:22px;} .keuzes.tpvergelijk .keuze{padding:8px 4px;} .tpeven{font-size:15px; white-space:normal;} }
+  @media print{
+    .ptp{display:flex; align-items:center; gap:10px; font-size:22px;}
+    .ptp.kolom{flex-direction:column; align-items:flex-start; gap:8px; width:100%;}
+    .ptp .taart{flex:none;}
+    .pbreuk{display:inline-flex; flex-direction:column; align-items:center; gap:4px;}
+    .pbreuk > span{width:30px; height:26px; border:1.5px dashed #1f2540; border-radius:4px;}
+    .pbreuk > i{width:40px; border-top:2px solid #1f2540;}
+    .ptpvs{width:30px; height:30px; border:1.5px dashed #9aa1bb; border-radius:50%;}
+    .ptpe{font-size:20px; letter-spacing:3px; line-height:1.4;}
+    .pmsom{font-size:21px; font-weight:800; display:flex; align-items:center; gap:6px;}
+  }

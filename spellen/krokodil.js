@@ -96,7 +96,7 @@ function tekenKrokodil(v, veld) {
   veld.innerHTML = '<div class="vraagtekst klein">' + (v.soort === "stippen" ? "Waar zijn er meer?" : "Welke is meer?") + " De krokodil hapt naar het grootste!</div>"
     + '<div class="krokrij">'
     + '<button type="button" class="kant">' + v.a.html + "</button>"
-    + '<div class="bek" id="bek"><svg class="kroko" viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=8#krokodil"/></svg><span class="teken" id="teken">?</span></div>'
+    + '<div class="bek" id="bek"><svg class="kroko" viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=9#krokodil"/></svg><span class="teken" id="teken">?</span></div>'
     + '<button type="button" class="kant">' + v.b.html + "</button></div>"
     + '<button type="button" class="knop gelijkknop">= Even veel</button>';
   const kies_ = (el) => {

@@ -1,0 +1,15 @@
+  .tpsoort{display:inline-block; padding:6px 16px; border-radius:999px; font-weight:800; font-size:clamp(15px,2.2vh,20px); margin-bottom:10px;}
+  .tpsoort.tegen{background:#fde2d4; color:#9a3412;} .tpsoort.zelfde{background:#dcfce7; color:#166534;}
+  .tprij{display:flex; align-items:center; justify-content:center; gap:clamp(10px,2vw,24px); flex-wrap:wrap; margin:6px 0 12px;}
+  .tpwoord{display:inline-block; min-width:clamp(150px,22vw,260px); padding:clamp(14px,2.4vh,24px) 22px; background:#fff; border:3px solid #ece6d8; border-radius:22px; box-shadow:0 6px 0 #e3dccd;
+    font:700 clamp(32px,6vh,58px)/1.1 -apple-system,"Segoe UI",system-ui,sans-serif; text-align:center;}
+  .tpwoord.gat{border:3px dashed var(--accent); background:#eef0ff; color:var(--accent);}
+  .tpwoord.klaar{border:3px solid #22c55e; background:#dcfce7; color:#15803d; animation:plop .4s cubic-bezier(.3,1.6,.5,1);}
+  .tpteken{font:800 clamp(40px,7vh,70px)/1 "Baloo 2",system-ui,sans-serif; color:#9aa1bb;}
+  .keuzes.twee .keuze{font-family:-apple-system,"Segoe UI",system-ui,sans-serif; font-weight:700; font-size:clamp(24px,3.6vw,40px); min-width:min(220px,28vw);}
+  body.digibord .tpwoord{background:#f4f1ea; color:#1c2433; box-shadow:none;} body.digibord .tpwoord.gat{background:#2a3266; color:#c7d0ff;}
+  @media (max-width:640px){ .tpwoord{min-width:110px; font-size:26px; padding:10px;} .keuzes.twee .keuze{font-size:20px;} }
+  @media print{
+    .pkm{display:flex; align-items:center; gap:8px; font-family:-apple-system,system-ui,sans-serif; font-size:20px;}
+    .pkm + .pkeuzes .pk{font-family:-apple-system,system-ui,sans-serif; font-size:15px;}
+  }

@@ -272,6 +272,17 @@ ICONEN = {
 <path d="M6 54h52" stroke="{L}" stroke-width="3"/>''',
 "woordplakker": f'''<rect x="3" y="18" width="22" height="22" rx="6" fill="{Y}"/><rect x="39" y="18" width="22" height="22" rx="6" fill="{B}"/>
 <path d="M28 29h8M32 25v8" stroke-width="3"/><path d="M8 50h48" stroke="{G}" stroke-width="4"/><circle cx="14" cy="29" r="5" fill="{W}"/><circle cx="50" cy="29" r="5" fill="{W}"/>''',
+"eerlijkdelen": f'''<circle cx="14" cy="40" r="11" fill="{W}"/><circle cx="32" cy="40" r="11" fill="{W}"/><circle cx="50" cy="40" r="11" fill="{W}"/>
+<circle cx="11" cy="38" r="3.2" fill="{K}"/><circle cx="17" cy="42" r="3.2" fill="{K}"/><circle cx="29" cy="38" r="3.2" fill="{K}"/><circle cx="35" cy="42" r="3.2" fill="{K}"/><circle cx="47" cy="38" r="3.2" fill="{K}"/><circle cx="53" cy="42" r="3.2" fill="{K}"/>
+<text x="32" y="20" {F} font-size="13" fill="#2b2d5c">6 : 3</text>''',
+"blokkenbouwer": f'''<rect x="5" y="14" width="34" height="34" rx="3" fill="{Y}"/>{grid(5, 14, 5, 6.8, "none")}<rect x="43" y="14" width="5" height="34" fill="{B}"/><rect x="51" y="14" width="5" height="34" fill="{B}"/>
+<rect x="43" y="52" width="5" height="5" fill="{R}"/><rect x="51" y="52" width="5" height="5" fill="{R}"/>''',
+"taartpunten": f'''<circle cx="32" cy="34" r="24" fill="{W}"/><path d="M32 34V10A24 24 0 0 1 56 34Z" fill="{Y}"/><path d="M32 10v48M8 34h48" stroke="#5b3a1a" stroke-width="2.4"/>
+<circle cx="32" cy="34" r="24" fill="none" stroke="#5b3a1a" stroke-width="2.4"/>''',
+"kleinmaker": f'''<circle cx="18" cy="30" r="13" fill="{G}"/><rect x="15" y="40" width="6" height="14" rx="2" fill="#8a5a2b"/><circle cx="48" cy="42" r="7" fill="{G}"/><rect x="46.5" y="47" width="3" height="7" rx="1" fill="#8a5a2b"/>
+<path d="M33 30h7m-3-3 3 3-3 3" stroke="#2b2d5c" stroke-width="2.4"/><text x="48" y="24" {F} font-size="10" fill="#2b2d5c">-pje</text>''',
+"tegenpolen": f'''<rect x="4" y="18" width="24" height="28" rx="7" fill="{R}"/><rect x="36" y="18" width="24" height="28" rx="7" fill="{B}"/>
+<path d="M26 32h12m-15 0 4-4m-4 4 4 4M41 32l-4-4m4 4-4 4" stroke="#2b2d5c" stroke-width="2.6"/><text x="16" y="36" {F} font-size="11" fill="{W}">☀</text><text x="48" y="36" {F} font-size="11" fill="{W}">❄</text>''',
 "sint-muts": f'''<path d="M36 24c5-10 15-16 22-14-2 7-10 13-20 15z" fill="{K}"/><path d="M40 22c5-4 10-7 15-9" stroke-width="1.8"/>
 <path d="M6 42c0-12 12-20 26-20s24 8 24 16c0 4-4 7-9 7H12c-4 0-6-1-6-3z" fill="{I}"/><path d="M8 42h46" stroke="{Y}" stroke-width="4"/>
 <path d="M6 42c0-12 12-20 26-20s24 8 24 16c0 4-4 7-9 7H12c-4 0-6-1-6-3z"/>''',

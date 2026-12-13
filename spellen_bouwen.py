@@ -184,6 +184,36 @@ SPELLEN = {
         intro="Van twee woorden maak je één nieuw woord. Welk woord past erbij?",
         zo="Kijk naar het woord. <b>Welk woord kun je erachter plakken?</b><br><br>Zeg het nieuwe woord hardop: bestaat het?",
         voet="voet + bal = voetbal"),
+    "eerlijkdelen": dict(
+        titel="Eerlijk delen", eyebrow="rekenen · groep 5", icoon="eerlijkdelen",
+        omschrijving="Koekjes eerlijk verdelen over borden: deelsommen met plaatjes, met de keersom als hulp en met rest. Een spel voor op het digibord, voor groep 5.",
+        intro="Iedereen moet evenveel krijgen. Hoe verdeel je het eerlijk?",
+        zo="Verdeel alles <b>eerlijk</b> over de borden: op elk bord evenveel.<br><br>Controleer met een keersom: 4 × 3 = 12, dus 12 : 3 = 4.",
+        voet="12 : 3 = 4"),
+    "blokkenbouwer": dict(
+        titel="Blokkenbouwer", eyebrow="rekenen · groep 5", icoon="blokkenbouwer",
+        omschrijving="Getallen tot 1000 met honderdplaten, tienstaven en losse blokjes: aflezen, zelf bouwen en 1, 10 of 100 meer of minder. Een spel voor op het digibord, voor groep 5.",
+        intro="Met blokken kun je elk getal tot 1000 bouwen. Hoeveel is het?",
+        zo="Een <b>plaat</b> is 100, een <b>staaf</b> is 10 en een <b>blokje</b> is 1.<br><br>Tel per soort en zet het getal in elkaar.",
+        voet="honderden, tienen, losse"),
+    "taartpunten": dict(
+        titel="Taartpunten", eyebrow="rekenen · groep 5", icoon="taartpunten",
+        omschrijving="Eerste breuken met taarten: welk deel is gekleurd, hoeveel is 1/3 van 12, en welk stuk is groter? Een spel voor op het digibord, voor groep 5.",
+        intro="De taart is in gelijke stukken gesneden. Welk deel is het?",
+        zo="Het getal <b>onder</b> de streep: in hoeveel stukken is de taart gesneden.<br>Het getal <b>boven</b> de streep: hoeveel stukken je hebt.",
+        voet="1/2, 1/3, 1/4 ..."),
+    "kleinmaker": dict(
+        titel="Kleinmaker", eyebrow="spelling · groep 5", icoon="kleinmaker",
+        omschrijving="Verkleinwoorden: boekje, koetje, boompje, balletje of koninkje? Kies de goede spelling, met de regel erbij. Een spel voor op het digibord, voor groep 5.",
+        intro="Eén boom, een klein ... boompje! Hoe schrijf je het verkleinwoord?",
+        zo="Kijk naar het <b>eind</b> van het woord en zeg het verkleinwoord hardop.<br><br>-je, -tje, -pje, -etje of -kje?",
+        voet="-je, -tje, -pje, -etje"),
+    "tegenpolen": dict(
+        titel="Tegenpolen", eyebrow="woordenschat · groep 5", icoon="tegenpolen",
+        omschrijving="Tegenstellingen (warm ↔ koud) en woorden die hetzelfde betekenen (snel = vlug). Woordenschat als spel op het digibord, voor groep 5.",
+        intro="Warm en koud zijn tegenpolen. Snel en vlug betekenen hetzelfde. Weet jij ze allemaal?",
+        zo="Kijk goed naar het teken.<br><b>↔</b> is het tegenovergestelde, <b>=</b> is (bijna) hetzelfde.",
+        voet="↔ en ="),
 }
 
 def lees(pad, standaard=None):

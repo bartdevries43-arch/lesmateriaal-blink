@@ -1,0 +1,16 @@
+  .kmrij{display:flex; align-items:center; justify-content:center; gap:clamp(10px,2vw,26px); flex-wrap:wrap; margin:6px 0 10px;}
+  .kmkaart{display:flex; flex-direction:column; align-items:center; gap:6px; padding:14px 22px; min-width:clamp(160px,24vh,240px); background:#fff; border:3px solid #ece6d8; border-radius:22px; box-shadow:0 6px 0 #e3dccd;}
+  .kme{font-size:clamp(70px,13vh,120px); line-height:1.1;}
+  .kmkaart.klein .kme{font-size:clamp(38px,7vh,64px); margin:clamp(16px,3vh,28px) 0;}
+  .kmw{font:700 clamp(24px,4vh,38px)/1.1 -apple-system,"Segoe UI",system-ui,sans-serif;}
+  .kmkaart.klein{border:3px dashed var(--accent); background:#eef0ff;}
+  .kmkaart.klein .kmw{color:var(--accent);}
+  .kmkaart.klaar{border:3px solid #22c55e; background:#dcfce7; animation:plop .4s cubic-bezier(.3,1.6,.5,1);} .kmkaart.klaar .kmw{color:#15803d;}
+  .kmpijl{font:800 clamp(34px,6vh,56px)/1 "Baloo 2",system-ui,sans-serif; color:#9aa1bb;}
+  .keuzes.kmkeuze .keuze{font-family:-apple-system,"Segoe UI",system-ui,sans-serif; font-weight:700; min-width:min(220px,28vw); font-size:clamp(24px,3.6vw,40px);}
+  body.digibord .kmkaart{background:#f4f1ea; color:#1c2433; box-shadow:none;} body.digibord .kmkaart.klein{background:#2a3266;} body.digibord .kmkaart.klein .kmw{color:#c7d0ff;}
+  @media (max-width:640px){ .kmkaart{min-width:120px; padding:8px 10px;} .kme{font-size:54px;} .kmw{font-size:20px;} .keuzes.kmkeuze .keuze{font-size:20px;} }
+  @media print{
+    .pkm{display:flex; align-items:center; gap:8px; font-family:-apple-system,system-ui,sans-serif; font-size:20px;}
+    .pkm + .pkeuzes .pk{font-family:-apple-system,system-ui,sans-serif; font-size:15px;}
+  }

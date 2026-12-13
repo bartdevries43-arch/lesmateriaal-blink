@@ -1,0 +1,23 @@
+  .edtafel{display:flex; flex-direction:column; align-items:center; gap:12px; margin:6px 0;}
+  .edstapel{display:flex; flex-wrap:wrap; justify-content:center; max-width:min(560px,90vw); font-size:clamp(26px,4.4vh,40px); line-height:1.15; padding:6px 14px; background:#fff7e6; border:2px dashed #f2c879; border-radius:18px;}
+  .edstapel.over{background:#fde2d4; border-color:#f29b6b;}
+  .edborden{display:flex; flex-wrap:wrap; justify-content:center; gap:clamp(8px,1.6vw,18px);}
+  .edbord{display:flex; flex-wrap:wrap; align-content:center; justify-content:center; width:clamp(92px,15vh,140px); height:clamp(92px,15vh,140px); padding:14px; border-radius:50%;
+    background:radial-gradient(circle,#fff 58%,#eceaf6 60%,#fff 72%); border:3px solid #d9d5ea; font-size:clamp(20px,3.4vh,30px); line-height:1.05; animation:plop .35s cubic-bezier(.3,1.6,.5,1);}
+  .edsom{font:800 clamp(44px,8vh,80px)/1.2 "Baloo 2",system-ui,sans-serif; margin:8px 0 4px;}
+  .edsom.klein{font-size:clamp(30px,5vh,46px); margin:2px 0 0;}
+  .edgat{display:inline-block; min-width:1.4em; padding:0 .2em; border-bottom:5px dashed var(--accent); color:var(--accent); text-align:center;}
+  .edgat.klaar{border-bottom:5px solid #22c55e; color:#15803d;}
+  .edhulp{font-weight:700; color:var(--ink-2); font-size:clamp(16px,2.4vh,22px); margin-bottom:10px;}
+  .keuzes.getallen .keuze{min-width:min(150px,26vw); font-size:clamp(36px,5.4vw,60px);}
+  .keuzes.getallen.rest .keuze{min-width:min(230px,28vw); font-size:clamp(26px,3.6vw,40px);}
+  body.digibord .edstapel{background:#3a3320; border-color:#8a7440;} body.digibord .edbord{background:#f4f1ea; border-color:#b9b2d6;}
+  @media (max-width:640px){ .edbord{width:74px; height:74px; padding:8px; font-size:16px;} .edstapel{font-size:22px;} .keuzes.getallen.rest .keuze{font-size:22px;} }
+  @media print{
+    .ped{display:flex; flex-direction:column; gap:8px; width:100%;}
+    .ped .edstapel{justify-content:flex-start; font-size:17px; padding:4px 8px; background:none; border:1.4px dashed #9aa1bb; max-width:none;}
+    .pedborden{display:flex; gap:10px; flex-wrap:wrap;}
+    .pedbord{width:62px; height:62px; border:1.6px solid #1f2540; border-radius:50%;}
+    .pedsom{font-size:21px; font-weight:800; display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;}
+    .pedhulp{font-size:14px; font-weight:600; color:#555c7a; margin-left:14px;}
+  }
