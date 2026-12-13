@@ -1,0 +1,22 @@
+  .hveld{display:grid; grid-template-columns:repeat(10, minmax(0,1fr)); gap:3px; width:min(100%, 62vh, 620px); margin:4px auto 0;}
+  .hveld button{aspect-ratio:1; border:1.5px solid var(--line-2); background:#fff; border-radius:6px; font:700 clamp(11px,2vh,20px)/1 -apple-system,system-ui,sans-serif; color:var(--ink); cursor:pointer; padding:0;}
+  .hveld button:hover{background:#eef0ff;}
+  .hveld button.juist{background:#22c55e; border-color:#16a34a; color:#fff; animation:plop .4s cubic-bezier(.3,1.6,.5,1);}
+  .hveld button.mis{background:#fde2d4; color:#9a3412;}
+  .hstuk{display:inline-grid; grid-auto-columns:clamp(64px,10vh,100px); grid-auto-rows:clamp(58px,9vh,90px); gap:5px; margin:8px auto 0;}
+  .hstuk span{display:grid; place-items:center; background:#fff; border:2.5px solid #d8d2c4; border-radius:12px; font:800 clamp(26px,4.4vh,42px)/1 "Baloo 2",system-ui,sans-serif;}
+  .hstuk span.gegeven{background:#fef3c7; border-color:#f6b93b;}
+  .hstuk span.leeg{color:#9aa1bb; font-size:clamp(20px,3.4vh,32px);}
+  .hstuk span.vraag{border:3px dashed var(--accent); color:var(--accent); background:#eef0ff;}
+  .hstuk span.ingevuld{border:3px solid #22c55e; background:#dcfce7; color:#15803d;}
+  .keuzes.getallen .keuze{min-width:min(150px,26vw); font-size:clamp(36px,5.4vw,60px);}
+  body.digibord .hveld button, body.digibord .hstuk span{background:#f4f1ea; color:#1c2433; border-color:#d6cfbf;}
+  body.digibord .hstuk span.gegeven{background:#fde68a;}
+  body.digibord .hveld button.juist{background:#22c55e; color:#fff;}
+  @media (max-width:640px){ .hveld{gap:2px;} .hveld button{border-radius:4px; font-size:11px;} }
+  @media print{
+    .phstuk{display:inline-grid; grid-auto-columns:44px; grid-auto-rows:38px; gap:0; margin:0 auto;}
+    .phstuk span{display:grid; place-items:center; border:1.6px solid #1f2540; margin:-0.8px; font-size:19px; font-weight:800;}
+    .phstuk span.gegeven{background:#eceef5; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .pgrid.k3 .pv .pin{display:flex; justify-content:center;}
+  }

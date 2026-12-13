@@ -1,0 +1,22 @@
+  .zakjes{display:flex; flex-wrap:wrap; justify-content:center; gap:clamp(8px,1.6vw,18px); margin:6px auto; max-width:900px;}
+  .zak{position:relative; display:flex; flex-direction:column; align-items:center; width:clamp(104px,16vh,160px); padding:16px 8px 10px; background:linear-gradient(#fff,#fdf4e3); border:3px solid #e9c98d;
+    border-radius:16px 16px 26px 26px; box-shadow:0 6px 0 #e8dcc2;}
+  .zak > i{position:absolute; top:-9px; left:50%; width:30px; height:14px; margin-left:-15px; border-radius:7px; background:#e45b5b;}
+  .zak > span{display:flex; flex-wrap:wrap; justify-content:center; gap:2px; font-size:clamp(24px,4.4vh,40px); line-height:1.1;}
+  .zakjes.klein{gap:5px;} .zakjes.klein .zak{width:auto; min-width:54px; max-width:76px; padding:10px 3px 4px; border-width:2px; border-radius:10px 10px 16px 16px; box-shadow:none;}
+  .zakjes.klein .zak > i{width:18px; height:8px; margin-left:-9px; top:-5px;}
+  .zakjes.klein .zak > span{font-size:19px; gap:0;}
+  .zaksom{font:800 clamp(30px,5vh,48px)/1.2 "Baloo 2",system-ui,sans-serif; margin-top:8px;}
+  .keuzes.zaksommen .keuze{min-width:min(200px,28vw);}
+  .keuzes.zakkeuze .keuze{min-width:0; flex:1 1 0; max-width:340px; padding:14px 8px; min-height:0;}
+  .keuzes.getallen .keuze{min-width:min(150px,26vw); font-size:clamp(36px,5.4vw,60px);}
+  body.digibord .zak{background:#f4efe2;}
+  @media (max-width:640px){ .zak{width:76px; padding:12px 4px 6px;} .zak > span{font-size:18px;} .keuzes.zakkeuze{flex-direction:column;} .keuzes.zakkeuze .keuze{max-width:none;} }
+  @media print{
+    .pzak{display:flex; flex-direction:column; gap:8px;}
+    .pzak .zakjes{justify-content:flex-start; margin:0;}
+    .pzak .zak{background:#fff; border-color:#1f2540; box-shadow:none;}
+    .pzak .zak > i{background:#1f2540;}
+    .pzaksom{font-size:22px; font-weight:800;}
+    .ptekenvak{height:110px; border:1.5px dashed #b9bfd4; border-radius:10px;}
+  }

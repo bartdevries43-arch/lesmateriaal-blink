@@ -154,6 +154,36 @@ SPELLEN = {
         intro="Een vlinder is aan twee kanten precies hetzelfde. Hoeveel stippen heeft hij?",
         zo="Kijk naar de stippen aan één kant. <b>Aan de andere kant zitten er precies evenveel.</b><br><br>Hoeveel zijn het er samen? Tik op het goede getal.",
         voet="dubbel en de helft"),
+    "honderdveld": dict(
+        titel="Honderdveld", eyebrow="rekenen · groep 4", icoon="honderdveld",
+        omschrijving="Getallen zoeken, buren vinden en puzzelstukjes van het honderdveld invullen. Getallen tot 100 als spel op het digibord, voor groep 4.",
+        intro="In het honderdveld staan alle getallen van 1 tot 100. Weet jij de weg?",
+        zo="Eén stap naar <b>rechts</b> is 1 erbij. Eén stap naar <b>beneden</b> is 10 erbij.<br><br>Tik op het goede getal.",
+        voet="+1, −1, +10, −10"),
+    "snoepzakjes": dict(
+        titel="Snoepzakjes", eyebrow="rekenen · groep 4", icoon="snoepzakjes",
+        omschrijving="4 zakjes met 3 snoepjes is 4 × 3. Begrijpen wat keer betekent: de goede som kiezen, uitrekenen en andersom. Een spel voor op het digibord, voor groep 4.",
+        intro="In elk zakje zitten evenveel snoepjes. Welke keersom hoort erbij?",
+        zo="Tel eerst <b>de zakjes</b>. Kijk dan hoeveel snoepjes er <b>in elk zakje</b> zitten.<br><br>4 zakjes met 3 snoepjes is 4 × 3.",
+        voet="zakjes keer snoepjes"),
+    "spellingkiezer": dict(
+        titel="Spellingkiezer", eyebrow="spelling · groep 4", icoon="spellingkiezer",
+        omschrijving="ei of ij, au of ou, ng of nk, d of t en g of ch: kies de goede letters, met plaatjes en een regel of ezelsbruggetje. Een spel voor op het digibord, voor groep 4.",
+        intro="Trein of trijn? Hond of hont? Kies de goede letters!",
+        zo="Kijk naar het plaatje en het woord. <b>Welke letters missen er?</b><br><br>Twijfel je bij d of t? Maak het woord langer: hond, honden.",
+        voet="ei, ij, au, ou, d, t"),
+    "zinnenbouwer": dict(
+        titel="Zinnenbouwer", eyebrow="taal · groep 4", icoon="zinnenbouwer",
+        omschrijving="Zet de woorden in de goede volgorde: een zin begint met een hoofdletter en eindigt met een punt of vraagteken. Een spel voor op het digibord, voor groep 4.",
+        intro="De woorden zijn door elkaar geraakt! Kun jij de zin weer bouwen?",
+        zo="Zoek eerst het woord met de <b>hoofdletter</b>: daar begint de zin.<br><br>Tik dan de woorden in de goede volgorde aan.",
+        voet="hoofdletter, woorden, punt"),
+    "woordplakker": dict(
+        titel="Woordplakker", eyebrow="taal · groep 4", icoon="woordplakker",
+        omschrijving="Plak twee woorden aan elkaar: voet + bal = voetbal. Samenstellingen maken, met plaatjes. Een spel voor op het digibord, voor groep 4.",
+        intro="Van twee woorden maak je één nieuw woord. Welk woord past erbij?",
+        zo="Kijk naar het woord. <b>Welk woord kun je erachter plakken?</b><br><br>Zeg het nieuwe woord hardop: bestaat het?",
+        voet="voet + bal = voetbal"),
 }
 
 def lees(pad, standaard=None):

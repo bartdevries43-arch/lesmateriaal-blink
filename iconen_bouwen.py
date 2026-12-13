@@ -259,6 +259,19 @@ ICONEN = {
 "vlinderdubbel": f'''<ellipse cx="18" cy="24" rx="14" ry="12" fill="{Y}"/><ellipse cx="46" cy="24" rx="14" ry="12" fill="{Y}"/><ellipse cx="21" cy="44" rx="10" ry="9" fill="{O}"/><ellipse cx="43" cy="44" rx="10" ry="9" fill="{O}"/>
 <path d="M32 14v40" stroke-width="4.5"/><path d="M30 13c-2-5-5-7-8-8M34 13c2-5 5-7 8-8" stroke-width="2"/>
 <circle cx="14" cy="21" r="2.4" fill="#2b2d5c"/><circle cx="21" cy="28" r="2.4" fill="#2b2d5c"/><circle cx="50" cy="21" r="2.4" fill="#2b2d5c"/><circle cx="43" cy="28" r="2.4" fill="#2b2d5c"/>''',
+"honderdveld": f'''{grid(6, 6, 4, 13)}<rect x="19" y="19" width="13" height="13" fill="{Y}"/><rect x="32" y="19" width="13" height="13" fill="{G}"/><rect x="19" y="32" width="13" height="13" fill="{G}"/>
+<text x="25.5" y="29.5" {F} font-size="9" fill="#2b2d5c">34</text>''',
+"snoepzakjes": f'''<path d="M6 26h22l-2 28H8z" fill="{W}"/><path d="M36 26h22l-2 28H38z" fill="{W}"/><path d="M11 22h12M41 22h12" stroke="{R}" stroke-width="3.4"/>
+<circle cx="13" cy="36" r="3.4" fill="{K}"/><circle cx="21" cy="36" r="3.4" fill="{Y}"/><circle cx="17" cy="45" r="3.4" fill="{G}"/>
+<circle cx="43" cy="36" r="3.4" fill="{K}"/><circle cx="51" cy="36" r="3.4" fill="{Y}"/><circle cx="47" cy="45" r="3.4" fill="{G}"/><text x="32" y="16" {F} font-size="12" fill="#2b2d5c">2×3</text>''',
+"spellingkiezer": f'''<rect x="4" y="16" width="56" height="22" rx="6" fill="{W}"/><text x="18" y="32" {F} font-size="13" fill="#2b2d5c">tr</text>
+<rect x="26" y="19" width="16" height="16" rx="3" fill="{Y}" stroke-dasharray="3 3"/><text x="50" y="32" {F} font-size="13" fill="#2b2d5c">n</text>
+<rect x="8" y="44" width="20" height="14" rx="7" fill="{G}"/><text x="18" y="54.5" {F} font-size="10" fill="{W}">ei</text><rect x="36" y="44" width="20" height="14" rx="7" fill="{W}"/><text x="46" y="54.5" {F} font-size="10" fill="#2b2d5c">ij</text>''',
+"zinnenbouwer": f'''<rect x="4" y="10" width="20" height="13" rx="4" fill="{Y}"/><rect x="28" y="10" width="14" height="13" rx="4" fill="{W}"/><rect x="46" y="10" width="14" height="13" rx="4" fill="{W}"/>
+<rect x="4" y="30" width="16" height="13" rx="4" fill="{W}"/><rect x="24" y="30" width="22" height="13" rx="4" fill="{W}"/><circle cx="53" cy="40" r="3" fill="#2b2d5c"/>
+<path d="M6 54h52" stroke="{L}" stroke-width="3"/>''',
+"woordplakker": f'''<rect x="3" y="18" width="22" height="22" rx="6" fill="{Y}"/><rect x="39" y="18" width="22" height="22" rx="6" fill="{B}"/>
+<path d="M28 29h8M32 25v8" stroke-width="3"/><path d="M8 50h48" stroke="{G}" stroke-width="4"/><circle cx="14" cy="29" r="5" fill="{W}"/><circle cx="50" cy="29" r="5" fill="{W}"/>''',
 "sint-muts": f'''<path d="M36 24c5-10 15-16 22-14-2 7-10 13-20 15z" fill="{K}"/><path d="M40 22c5-4 10-7 15-9" stroke-width="1.8"/>
 <path d="M6 42c0-12 12-20 26-20s24 8 24 16c0 4-4 7-9 7H12c-4 0-6-1-6-3z" fill="{I}"/><path d="M8 42h46" stroke="{Y}" stroke-width="4"/>
 <path d="M6 42c0-12 12-20 26-20s24 8 24 16c0 4-4 7-9 7H12c-4 0-6-1-6-3z"/>''',

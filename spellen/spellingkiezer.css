@@ -1,0 +1,12 @@
+  .skplaat{font-size:clamp(76px,14vh,130px); line-height:1.1;}
+  .skwoord{font-family:-apple-system,"Segoe UI",system-ui,sans-serif; font-weight:700; font-size:clamp(48px,9vh,90px); letter-spacing:2px; margin:4px 0;}
+  .skgat{display:inline-block; min-width:1.4em; margin:0 4px; padding:0 6px; border-bottom:5px dashed var(--accent); color:var(--accent); text-align:center;}
+  .skgat.ingevuld{border-bottom:5px solid #22c55e; color:#15803d;}
+  .keuzes.twee .keuze{font-family:-apple-system,"Segoe UI",system-ui,sans-serif; font-weight:700;}
+  body.digibord .skgat{color:#a5b4fc; border-color:#a5b4fc;} body.digibord .skgat.ingevuld{color:#4ade80; border-color:#4ade80;}
+  @media print{
+    .psk{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+    .pskw{font-family:-apple-system,system-ui,sans-serif; font-size:24px; letter-spacing:1px;}
+    .pskgat{display:inline-block; width:34px; height:26px; border:1.8px dashed #1f2540; border-radius:5px; vertical-align:middle; margin:0 2px;}
+    .psk .pkeuzes.rij .pk{font-family:-apple-system,system-ui,sans-serif; font-size:17px;}
+  }
