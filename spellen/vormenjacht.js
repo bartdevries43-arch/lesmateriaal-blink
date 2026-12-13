@@ -50,7 +50,7 @@ function tekenVormen(v, veld) {
     if (d.goed) {
       b.classList.add("gevonden"); gevonden++;
       $("vormteller").textContent = "Gevonden: " + gevonden + " van de " + v.aantal;
-      if (gevonden === v.aantal) E.goed((E.spel.mis ? "Je hebt ze allemaal! " : "Super, alle " + v.aantal + " gevonden! ") + "<small>Dat waren alle " + v.wat + ".</small>");
+      if (gevonden === v.aantal) E.goed((E.spel.mis ? "Je hebt ze allemaal! " : "Super, " + (v.aantal === 2 ? "allebei" : "alle " + v.aantal) + " gevonden! ") + "<small>Dat waren alle " + v.wat + ".</small>");
       else E.piep(true);
     } else {
       b.classList.add("mis");
