@@ -1,0 +1,15 @@
+  .afgetal{font:800 clamp(40px,7.5vh,72px)/1.2 "Baloo 2",system-ui,sans-serif; margin:4px 0;}
+  .edgat{display:inline-block; min-width:2.2em; padding:0 .2em; border-bottom:5px dashed var(--accent); color:var(--accent); text-align:center;}
+  .edgat.klaar{border-bottom:5px solid #22c55e; color:#15803d;}
+  #aflijn{width:100%;}
+  .aflijn{width:min(760px,96%); max-height:20vh; height:auto; display:block; margin:0 auto 10px;}
+  .aflijn text{text-anchor:middle; font:800 22px "Baloo 2",system-ui,sans-serif; fill:#1f2540;}
+  .aflijn .afm{font-size:16px; fill:#8a90ab;} .aflijn .afn{fill:#e11d48; font-size:24px;}
+  .aflijn .afl.aan{fill:#15803d; font-size:26px;}
+  .keuzes.getallen .keuze{min-width:min(170px,26vw); font-size:clamp(30px,4.6vw,52px);}
+  body.digibord .aflijn text{fill:#eef1ff;} body.digibord .aflijn path[stroke="#1f2540"]{stroke:#c7d0ff;}
+  @media (max-width:640px){ .keuzes.getallen .keuze{font-size:24px; min-width:0; flex:1 1 28%;} }
+  @media print{
+    .paf{display:flex; flex-direction:column; gap:8px; font-size:16px;}
+    .paf b{font-size:22px;}
+  }

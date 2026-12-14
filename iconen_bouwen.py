@@ -298,6 +298,18 @@ ICONEN = {
 <path d="M24 14h16M27 14V4h10v10" fill="#2b2d5c"/><path d="M22 31c6 3 14 3 20 0" stroke="{R}" stroke-width="4.4"/>
 <circle cx="28.5" cy="20" r="1.4" fill="#2b2d5c" stroke="none"/><circle cx="35.5" cy="20" r="1.4" fill="#2b2d5c" stroke="none"/><path d="M32 23.5l7 1.5-7 1.5z" fill="{O}" stroke-width="1.4"/>
 <circle cx="32" cy="41" r="1.6" fill="#2b2d5c" stroke="none"/><circle cx="32" cy="49" r="1.6" fill="#2b2d5c" stroke="none"/>''',
+"afronder": f'''<path d="M6 44h52" stroke-width="3"/><path d="M8 38v12M32 40v8M56 38v12" stroke-width="2.6"/>
+<path d="M20 40v8M44 40v8" stroke-width="1.6" stroke="{L}"/><path d="M40 36c2-14 10-20 16-22" stroke="{G}" stroke-width="3.4"/><path d="M50 11l7 3-4 6" stroke="{G}" stroke-width="3.4"/>
+<path d="M40 41l-5-9h10z" fill="{R}"/><text x="13" y="28" {F} font-size="13" fill="{I}">≈</text>''',
+"tijdrekenen": f'''<rect x="6" y="14" width="52" height="30" rx="8" fill="{W}"/><text x="32" y="36" {F} font-size="17" fill="#2b2d5c">14:35</text>
+<path d="M14 54h36" stroke="{O}" stroke-width="3"/><path d="M44 49l6 5-6 5" stroke="{O}" stroke-width="3"/><circle cx="14" cy="54" r="3" fill="{O}" stroke="none"/>''',
+"tegelvloer": f'''<path d="M8 10h32v18h16v26H8z" fill="#86efac"/><path d="M16 10v44M24 10v44M32 10v44M40 28v26M48 28v26M8 18h32M8 28h48M8 36h48M8 46h48" stroke="#22a55a" stroke-width="1.4"/>
+<path d="M8 10h32v18h16v26H8z" stroke="{O}" stroke-width="3.4"/>''',
+"zinnenlijm": f'''<rect x="3" y="20" width="22" height="22" rx="6" fill="{B}"/><rect x="39" y="20" width="22" height="22" rx="6" fill="{G}"/>
+<path d="M25 31h14" stroke="{Y}" stroke-width="7"/><path d="M25 31h14" stroke="#2b2d5c" stroke-width="1.6"/><path d="M8 28h12M8 34h9M44 28h12M44 34h9" stroke="{W}" stroke-width="2.4"/>
+<path d="M29 14c2-4 6-4 6 0 0 3-3 4-3 6" stroke="{Y}" stroke-width="3"/>''',
+"leenwoorden": f'''<path d="M10 12h30l10 10v32H10z" fill="{W}"/><path d="M40 12v10h10"/>
+<text x="29" y="40" {F} font-size="17" fill="{I}">c?k</text><circle cx="50" cy="50" r="10" fill="{R}"/><path d="M44 46l12 8M44 54l12-8" stroke="{W}" stroke-width="1.6"/><path d="M50 40v20M40 50h20" stroke="{W}" stroke-width="2.4"/>''',
 "sint-muts": f'''<path d="M36 24c5-10 15-16 22-14-2 7-10 13-20 15z" fill="{K}"/><path d="M40 22c5-4 10-7 15-9" stroke-width="1.8"/>
 <path d="M6 42c0-12 12-20 26-20s24 8 24 16c0 4-4 7-9 7H12c-4 0-6-1-6-3z" fill="{I}"/><path d="M8 42h46" stroke="{Y}" stroke-width="4"/>
 <path d="M6 42c0-12 12-20 26-20s24 8 24 16c0 4-4 7-9 7H12c-4 0-6-1-6-3z"/>''',

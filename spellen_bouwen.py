@@ -214,6 +214,36 @@ SPELLEN = {
         intro="Warm en koud zijn tegenpolen. Snel en vlug betekenen hetzelfde. Weet jij ze allemaal?",
         zo="Kijk goed naar het teken.<br><b>↔</b> is het tegenovergestelde, <b>=</b> is (bijna) hetzelfde.",
         voet="↔ en ="),
+    "afronder": dict(
+        titel="Afronder", eyebrow="rekenen · groep 6", icoon="afronder",
+        omschrijving="Afronden op tientallen, honderdtallen en duizendtallen, met een getallenlijn die laat zien waar het midden ligt. Een spel voor op het digibord, voor groep 6.",
+        intro="Ongeveer is vaak genoeg. Naar welk rond getal rond je af?",
+        zo="Zoek de twee ronde getallen waar het getal tussen ligt.<br><br>Welke is <b>het dichtstbij</b>? Precies in het midden? Dan rond je <b>naar boven</b> af.",
+        voet="347 ≈ 350"),
+    "tijdrekenen": dict(
+        titel="Tijdrekenen", eyebrow="rekenen · groep 6", icoon="tijdrekenen",
+        omschrijving="Rekenen met tijd op de 24-uursklok: hoe laat is het klaar, hoe lang duurt het en hoe laat begon het? Met rijgen via het hele uur. Een spel voor op het digibord, voor groep 6.",
+        intro="De film begint om 14:35 en duurt 1 uur en 40 minuten. Hoe laat is hij afgelopen?",
+        zo="Reken via het <b>hele uur</b>: eerst naar 15:00, dan hele uren erbij, dan de rest.<br><br>Let op: een uur heeft <b>60 minuten</b>!",
+        voet="14:35 → 15:00 → 16:00 → 16:15"),
+    "tegelvloer": dict(
+        titel="Tegelvloer", eyebrow="rekenen · groep 6", icoon="tegelvloer",
+        omschrijving="Oppervlakte in m² en omtrek in m van vloeren met tegels: rechthoeken en L-vormen. Een spel voor op het digibord, voor groep 6.",
+        intro="Elke tegel is 1 meter bij 1 meter. Hoe groot is de vloer, en hoe lang is de rand?",
+        zo="<b>Oppervlakte</b>: hoeveel tegels? Lengte × breedte, in m².<br><b>Omtrek</b>: de rand eromheen. Tel alle zijden op, in m.",
+        voet="m² en m"),
+    "zinnenlijm": dict(
+        titel="Zinnenlijm", eyebrow="taal · groep 6", icoon="zinnenlijm",
+        omschrijving="Signaalwoorden als want, dus, maar, hoewel, zodat en tenzij: welk woord lijmt de zin goed aan elkaar? Voor begrijpend lezen, op het digibord, voor groep 6.",
+        intro="Sommige woorden lijmen zinnen aan elkaar. Welk woord past?",
+        zo="Lees de zin met elk woord. <b>Klopt wat er staat?</b><br><br>Gaat het om een reden, een gevolg, een tegenstelling of de tijd?",
+        voet="want, dus, maar, hoewel"),
+    "leenwoorden": dict(
+        titel="Leenwoorden", eyebrow="spelling · groep 6", icoon="leenwoorden",
+        omschrijving="Woorden die je anders schrijft dan je ze hoort: c als k of s, -tie, -isch, en Franse en Engelse woorden als cadeau en baby. Een spel voor op het digibord, voor groep 6.",
+        intro="Je hoort vakansie, maar je schrijft vakantie. Weet jij hoe het moet?",
+        zo="Kijk naar het plaatje en zeg het woord.<br><br>Welke spelling is <b>goed</b>? Denk aan de c, aan -tie en -isch, en aan woorden uit het Frans en Engels.",
+        voet="cactus, politie, cadeau"),
 }
 
 def lees(pad, standaard=None):

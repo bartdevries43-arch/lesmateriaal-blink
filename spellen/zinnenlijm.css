@@ -1,0 +1,13 @@
+  .zlzin{font:800 clamp(26px,4.6vh,46px)/1.4 "Baloo 2",system-ui,sans-serif; max-width:min(1000px,94vw); margin:6px auto 10px;}
+  .zlgat{display:inline-block; min-width:3.2em; padding:0 .25em; border-bottom:5px dashed var(--accent); color:var(--accent); text-align:center; line-height:1.15;}
+  .zlgat.klaar{border-bottom:5px solid #22c55e; color:#15803d; animation:plop .35s cubic-bezier(.3,1.6,.5,1);}
+  .zlsoort{min-height:34px; margin-bottom:6px;}
+  .zllabel{display:inline-block; font-weight:800; font-size:clamp(14px,2vh,18px); padding:4px 14px; border-radius:999px; background:#eef0ff; color:#4338ca;}
+  .zllabel.reden{background:#e0f2fe; color:#0369a1;} .zllabel.gevolg{background:#fef3c7; color:#b45309;} .zllabel.tegen{background:#fee2e2; color:#b91c1c;}
+  .zllabel.tijd{background:#ede9fe; color:#6d28d9;} .zllabel.voorwaarde{background:#dcfce7; color:#15803d;} .zllabel.doel{background:#fce7f3; color:#be185d;}
+  .keuzes.woorden .keuze{min-width:min(200px,28vw); font-size:clamp(26px,3.8vw,44px);}
+  @media (max-width:640px){ .zlzin{font-size:22px;} .keuzes.woorden .keuze{font-size:22px; min-width:0; flex:1 1 28%;} }
+  @media print{
+    .pzl{display:flex; flex-direction:column; gap:4px; font-size:16px;}
+    .pzlzin{line-height:1.5;}
+  }

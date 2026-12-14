@@ -1,0 +1,20 @@
+  .trsoort{display:inline-block; font:800 clamp(15px,2.2vh,19px) "Baloo 2",system-ui,sans-serif; padding:4px 14px; border-radius:999px; background:var(--accent-zacht,#eef0ff); color:var(--accent); margin-bottom:8px;}
+  .trvraag{font:700 clamp(20px,3.4vh,32px)/1.35 "Baloo 2",system-ui,sans-serif; max-width:min(900px,94vw); margin:0 auto 12px;}
+  .trhulp{min-height:clamp(70px,10vh,100px); margin:0 auto 6px;}
+  .trlabel{font-weight:700; color:var(--muted); font-size:clamp(14px,2vh,18px); margin-bottom:6px;}
+  .trrij{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px 4px;}
+  .trtijd{font:800 clamp(22px,3.6vh,34px) "Baloo 2",system-ui,sans-serif; padding:2px 12px; border-radius:12px; background:#fff; border:2.5px solid #d9dcef;}
+  .trtijd.doel{border-color:#22c55e; color:#15803d; background:#ecfdf3;}
+  .trstap{font-weight:800; font-size:clamp(13px,1.9vh,17px); color:var(--accent); padding:0 6px; position:relative; top:-14px;}
+  .trstap::after{content:""; display:block; height:3px; margin-top:2px; border-radius:2px; background:var(--accent); opacity:.5;}
+  .trsom{margin-top:8px; font-size:clamp(16px,2.4vh,22px);}
+  .keuzes.tijden .keuze{min-width:min(170px,26vw); font-size:clamp(30px,4.6vw,52px); font-variant-numeric:tabular-nums;}
+  .keuzes.tijden.lang .keuze{min-width:min(260px,28vw); font-size:clamp(20px,2.8vw,32px);}
+  body.digibord .trtijd{background:#f4f1ea; color:#1f2540;} body.digibord .trtijd.doel{background:#dcfce7;}
+  @media (max-width:640px){ .keuzes.tijden .keuze{font-size:26px; min-width:0; flex:1 1 28%;} .keuzes.tijden.lang .keuze{font-size:18px; flex:1 1 100%;} .trstap{top:0;} }
+  @media print{
+    .ptr{display:flex; flex-direction:column; gap:6px; font-size:15px;}
+    .ptr p{margin:0; line-height:1.35;}
+    .ptrklad{height:58px; border:1.4px dashed #9aa1bb; border-radius:8px; padding:3px 8px; font-size:12px; color:#555c7a;}
+    .ptrant{font-weight:700;}
+  }

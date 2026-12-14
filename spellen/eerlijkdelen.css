@@ -8,7 +8,7 @@
   .edsom.klein{font-size:clamp(30px,5vh,46px); margin:2px 0 0;}
   .edgat{display:inline-block; min-width:1.4em; padding:0 .2em; border-bottom:5px dashed var(--accent); color:var(--accent); text-align:center;}
   .edgat.klaar{border-bottom:5px solid #22c55e; color:#15803d;}
-  .edhulp{font-weight:700; color:var(--ink-2); font-size:clamp(16px,2.4vh,22px); margin-bottom:10px;}
+  .edhulp{font-weight:700; color:var(--muted); font-size:clamp(16px,2.4vh,22px); margin-bottom:10px;}
   .keuzes.getallen .keuze{min-width:min(150px,26vw); font-size:clamp(36px,5.4vw,60px);}
   .keuzes.getallen.rest .keuze{min-width:min(230px,28vw); font-size:clamp(26px,3.6vw,40px);}
   body.digibord .edstapel{background:#3a3320; border-color:#8a7440;} body.digibord .edbord{background:#f4f1ea; border-color:#b9b2d6;}
