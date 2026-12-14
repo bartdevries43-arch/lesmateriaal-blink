@@ -572,7 +572,7 @@
     .kop, .menu, .instellingen, details.uitleg, .voet, .alleenscherm{display:none !important;}
     .vlak{display:block; margin:0;}
     .bladvak{box-shadow:none; border:none; padding:0; border-radius:0;}
-    .blad{padding:0; font-size:15px;}
+    .blad{padding:0; font-size:15px; zoom:1 !important; width:auto !important;}
     .scheiding{display:none;}
     *{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
     @page{size:A4 portrait; margin:12mm 14mm;}
@@ -745,7 +745,7 @@
           <h2>Welk doolhof?</h2>
           <div class="seg" data-zet="dh.thema">
             <button type="button" data-v="piet">kerstman naar het dak</button>
-            <button type="button" data-v="boot">boot naar Nederland</button>
+            <button type="button" data-v="boot">slee naar de kerstboom</button>
             <button type="button" data-v="cadeau">cadeau naar de kerstsok</button>
           </div>
         </div>
@@ -997,7 +997,7 @@
             <button type="button" data-v="6">6 × 6</button>
             <button type="button" data-v="9">9 × 9</button>
           </div>
-          <p class="klein">Elke sudoku heeft precies één oplossing. Bij 4 × 4 tekenen de kinderen de plaatjes (kerstman, kerstboom, ster, cadeau) en het plaatje in het stervakje nog een keer groot. Bij 6 × 6 en 9 × 9 is in de gele vakjes een Sint-woord verstopt dat ze daarna tekenen.</p>
+          <p class="klein">Elke sudoku heeft precies één oplossing. Bij 4 × 4 tekenen de kinderen de plaatjes (kerstman, kerstboom, ster, cadeau) en het plaatje in het stervakje nog een keer groot. Bij 6 × 6 en 9 × 9 is in de gele vakjes een kerstwoord verstopt dat ze daarna tekenen.</p>
         </div>
       </div>
       <!-- Rekenkleurplaat -->
@@ -1277,7 +1277,7 @@ const TEKENING = {
     <rect x="28" y="66" width="14" height="12" fill="${GOUD}" stroke="#b79d74" stroke-width="1.5"/>
     <rect x="56" y="68" width="14" height="24" fill="#8a542f"/><circle cx="63" cy="74" r="4" fill="none" stroke="#2f9e58" stroke-width="2.5"/>`,
   maan: () => `
-    <path d="M60 10 A40 40 0 1 0 60 90 A31 31 0 1 1 60 10Z" fill="${GOUD}" stroke="${GOUDDONKER}" stroke-width="2"/>
+    <path d="M60 10 A40 40 0 1 0 60 90 A50 50 0 0 1 60 10Z" fill="${GOUD}" stroke="${GOUDDONKER}" stroke-width="2"/>
     <path d="M80 22 l2.5 6 6 .5 -4.6 4 1.5 6 -5.4-3.2 -5.4 3.2 1.5-6 -4.6-4 6-.5Z" fill="${GOUD}"/>
     <path d="M84 62 l1.6 4 4 .3 -3 2.6 1 4 -3.6-2 -3.6 2 1-4 -3-2.6 4-.3Z" fill="${GOUD}"/>`,
   boek: () => `
@@ -2304,7 +2304,7 @@ function winkel(r, code) {
 /* ---------- woordzoeker ---------- */
 const ZOEKWOORDEN = {
   1: [["BOOM", "mijter"], ["STER", "letter"], ["MUTS", "muts"], ["SOK", "schoen"], ["SLEE", "boot"], ["ZAK", "zak"], ["DAK", "dak"], ["KAARS", "kaars"],
-    ["PAKJE", "cadeau"], ["BOEK", "boek"], ["MAAN", "maan"], ["BAL", "pepernoot"], ["SNEEUW", "sneeuwpop"], ["WORTEL", ""], ["KERST", ""], ["LAMPJE", ""]],
+    ["PAKJE", "cadeau"], ["BOEK", "boek"], ["MAAN", "maan"], ["BAL", "pepernoot"], ["SNEEUW", "sneeuwpop"], ["ENGEL", ""], ["KERST", ""], ["LAMPJE", ""]],
   2: ["KERSTBOOM", "CADEAU", "KERSTMAN", "RENDIER", "SNEEUWPOP", "KAARS", "ZUURSTOK", "SLINGER", "LAMPJES", "PIEK", "HULST", "KERSTSOK",
     "SNEEUW", "WINTER", "KERSTBAL", "ENGEL", "STAL", "DECEMBER"],
   3: ["KERSTBOOM", "KERSTDINER", "SNEEUWVLOK", "KERSTKRANS", "KERSTLIEDJE", "KERSTVAKANTIE", "SNEEUWPOP", "ZUURSTOKKEN", "RENDIEREN", "KERSTSTOL",
@@ -2967,7 +2967,15 @@ function maakBlad() {
   const instellingen = JSON.stringify(staat[SLEUTELS[staat.soort]]);
   const r = maakRandom(zaadje(code + "|" + staat.soort + "|" + instellingen));
   $("blad").innerHTML = MAKERS[staat.soort](r, code);
+  pasBladAan();
 }
+/* Op een smal scherm (telefoon) tonen we het blad als verkleinde A4, zodat er niets wegvalt. */
+function pasBladAan() {
+  const blad = $("blad"), breed = blad.parentElement.clientWidth, A4 = 760;
+  if (breed && breed < A4) { blad.style.width = A4 + "px"; blad.style.zoom = String(breed / A4); }
+  else { blad.style.width = ""; blad.style.zoom = ""; }
+}
+window.addEventListener("resize", pasBladAan);
 
 function toonInstellingen() {
   tekenMenu();
