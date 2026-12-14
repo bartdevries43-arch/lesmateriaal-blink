@@ -1,0 +1,15 @@
+  .ensoort{display:inline-block; font:800 clamp(14px,2vh,18px) "Baloo 2",system-ui,sans-serif; padding:4px 14px; border-radius:999px; background:#e0e7ff; color:#3730a3;}
+  .enplaatje{font-size:clamp(80px,16vh,160px); line-height:1.1; margin:4px 0 0; animation:plop .4s cubic-bezier(.3,1.6,.5,1);}
+  .ennl{font:700 clamp(18px,2.8vh,26px) "Baloo 2",system-ui,sans-serif; color:var(--muted); margin-bottom:4px;}
+  .envlag{font-size:1.2em; vertical-align:-2px;}
+  .enwoord{min-height:clamp(40px,6vh,60px); font:800 clamp(30px,5vh,50px) "Baloo 2",system-ui,sans-serif; color:#15803d; margin-bottom:6px; display:flex; align-items:center; justify-content:center; gap:10px;}
+  .enspreek{font-size:24px; border:2px solid #d9dcef; background:#fff; border-radius:50%; width:48px; height:48px; cursor:pointer;}
+  .keuzes.woorden .keuze{min-width:min(220px,28vw); font-size:clamp(26px,3.8vw,44px);}
+  @media (max-width:640px){ .enplaatje{font-size:80px;} .keuzes.woorden .keuze{font-size:22px; min-width:0; flex:1 1 100%;} }
+  @media print{
+    .pen{display:flex; align-items:center; gap:12px;}
+    .pene{font-size:38px; line-height:1; flex:none; width:46px; text-align:center;}
+    .penr{flex:1; display:flex; flex-direction:column; gap:7px;}
+    .pennl{font-size:13px; color:#555c7a; font-weight:700;}
+    .penr .pkeuzes{gap:5px 6px; margin-top:0;} .penr .pk{font-size:15px !important; padding:2px 9px;}
+  }

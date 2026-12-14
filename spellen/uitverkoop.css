@@ -1,0 +1,18 @@
+  .uvsoort{display:inline-block; font:800 clamp(15px,2.2vh,19px) "Baloo 2",system-ui,sans-serif; padding:4px 14px; border-radius:999px; background:#fff1e6; color:#c2410c; margin-bottom:6px;}
+  .uvkaart{position:relative; display:inline-flex; align-items:center; gap:18px; background:#fff; border:3px solid #f1e3cf; border-radius:22px; padding:10px 34px 10px 22px; margin:4px auto 8px; box-shadow:0 6px 0 #f1e3cf;}
+  .uvemoji{font-size:clamp(56px,11vh,100px); line-height:1;}
+  .uvlabel{display:flex; flex-direction:column; align-items:flex-start; font:800 clamp(30px,5.6vh,52px)/1.05 "Baloo 2",system-ui,sans-serif; color:#1f2540;}
+  .uvoud{text-decoration:line-through; text-decoration-thickness:4px; text-decoration-color:#e11d48; color:#8a90ab; font-size:.7em;}
+  .uvnu{color:#15803d; animation:plop .35s cubic-bezier(.3,1.6,.5,1);}
+  .uvsticker{position:absolute; top:-16px; right:-18px; background:#e11d48; color:#fff; font:800 clamp(18px,3vh,26px) "Baloo 2",system-ui,sans-serif; padding:10px 9px; border-radius:50%; min-width:2.6em; text-align:center; transform:rotate(12deg); box-shadow:0 3px 0 #9f1239;}
+  .uvsticker.vraag{background:#f59e0b; box-shadow:0 3px 0 #b45309;}
+  .uvvraag{max-width:min(900px,94vw); margin:0 auto 10px;}
+  .keuzes.getallen .keuze{min-width:min(170px,26vw); font-size:clamp(30px,4.4vw,50px);}
+  body.digibord .uvkaart{background:#f4f1ea;}
+  @media (max-width:640px){ .keuzes.getallen .keuze{font-size:24px; min-width:0; flex:1 1 28%;} .uvkaart{gap:10px; padding:8px 26px 8px 14px;} }
+  @media print{
+    .puv{display:flex; gap:12px; align-items:flex-start; font-size:15px;}
+    .puve{font-size:38px; line-height:1;}
+    .puv p{margin:0 0 7px;}
+    .pstick{display:inline-block; background:#e11d48; color:#fff; font-weight:800; border-radius:999px; padding:0 8px; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  }

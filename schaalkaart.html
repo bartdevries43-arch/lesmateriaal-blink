@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schaalkaart · Lesmateriaal Blink</title>
+<meta name="description" content="Rekenen met de schaal van een kaart: 1 cm op de kaart is 500 m in het echt. Hoe ver is het? Ook met schaal 1 : 50.000. Een spel voor op het digibord, voor groep 7.">
+<meta property="og:title" content="Schaalkaart · Lesmateriaal Blink">
+<meta property="og:description" content="Rekenen met de schaal van een kaart: 1 cm op de kaart is 500 m in het echt. Hoe ver is het? Ook met schaal 1 : 50.000. Een spel voor op het digibord, voor groep 7.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0; padding:0; box-sizing:border-box;}
+  :root{
+    --ink:#1c2433; --muted:#6b7590; --accent:#4f46e5; --accent2:#0e9f9e; --roze:#db2777;
+    --line:rgba(79,70,229,.13); --line-2:rgba(79,70,229,.26);
+    --kaart:#fff; --schaduw:0 10px 30px rgba(31,41,90,.07); --radius:24px;
+    --goed:#16a34a; --fout:#c2410c; --veld:#fbf8f2;
+  }
+  body{font-family:-apple-system,system-ui,"Segoe UI",sans-serif; color:var(--ink); min-height:100vh;
+    background:
+      radial-gradient(circle at 6% 0%, rgba(14,159,158,.12), transparent 460px),
+      radial-gradient(circle at 96% 4%, rgba(79,70,229,.14), transparent 520px),
+      #f4f6fc;}
+  h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif; line-height:1.1;}
+  .app{max-width:1180px; margin:0 auto; padding:22px 18px 80px;}
+
+  .kop{position:relative; overflow:hidden; border-radius:26px; padding:20px 24px; color:#fff;
+    background:linear-gradient(125deg,#4f46e5,#3b5bdb 48%,#0e9f9e); box-shadow:0 18px 40px rgba(59,91,219,.24);
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;}
+  .kop::before{content:""; position:absolute; width:280px; height:280px; right:-80px; top:-120px; border-radius:50%; background:rgba(255,255,255,.08);}
+  .kop .logo{position:relative; width:58px; height:58px; border-radius:19px; display:flex; align-items:center; justify-content:center; flex:0 0 auto;
+    background:#fff; box-shadow:0 4px 0 rgba(30,27,110,.2), 0 10px 22px rgba(20,24,80,.18);}
+  .kop .logo svg{width:72%; height:72%; display:block;}
+  .kop .tekst{position:relative; min-width:0;}
+  .kop .eyebrow{font-size:11.5px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; opacity:.86;}
+  .kop h1{font-size:clamp(1.7rem,3.4vw,2.5rem); margin-top:2px;}
+  .kop .kopknoppen{position:relative; margin-left:auto; display:flex; gap:8px; flex-wrap:wrap;}
+  .kop .kopknoppen button, .kop .kopknoppen a{font:inherit; font-size:14.5px; font-weight:800; color:#fff; text-decoration:none;
+    background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.3); border-radius:14px; padding:10px 15px; cursor:pointer;}
+  .kop .kopknoppen button:hover, .kop .kopknoppen a:hover{background:rgba(255,255,255,.27);}
+
+  .kaart{background:var(--kaart); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--schaduw); padding:20px; margin-top:18px;}
+  .seg{display:inline-flex; padding:5px; gap:4px; background:#fff; border:1px solid var(--line-2); border-radius:17px; flex-wrap:wrap;}
+  .seg button{border:none; background:transparent; color:var(--ink); font:inherit; font-weight:800; font-size:15px; padding:10px 15px; border-radius:13px; cursor:pointer; line-height:1.15; text-align:center;}
+  .seg button small{display:block; font-size:11.5px; font-weight:700; opacity:.72; margin-top:2px;}
+  .seg button:hover{background:rgba(79,70,229,.07);}
+  .seg button.aan{background:var(--accent); color:#fff;}
+  .knop{font:inherit; font-size:15px; font-weight:800; color:var(--ink); background:#fff; border:1px solid var(--line-2);
+    border-radius:15px; padding:11px 16px; cursor:pointer; transition:transform .1s ease;}
+  .knop:hover{transform:translateY(-2px); box-shadow:var(--schaduw);}
+  .knop.primair{background:linear-gradient(120deg,var(--accent),#3b5bdb); color:#fff; border-color:transparent; box-shadow:0 4px 0 #3730a3;}
+
+  /* startkaart */
+  .startkaart{display:grid; grid-template-columns:auto 1fr; gap:10px 26px; align-items:center; padding:28px;}
+  .startkaart .groot-ic{width:150px; height:150px; border-radius:36px; background:linear-gradient(160deg,#fff,#eef1fb); display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--line); box-shadow:0 6px 0 rgba(79,70,229,.12); grid-row:span 2;}
+  .startkaart .groot-ic svg{width:78%; height:78%;}
+  .startkaart h2{font-size:clamp(1.7rem,3.4vw,2.4rem);}
+  .startkaart .intro{font-size:17px; color:#3b4560; margin-top:4px; max-width:620px; line-height:1.45;}
+  .startkaart .kiezen{grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px; margin-top:12px;
+    padding-top:18px; border-top:1px dashed var(--line-2);}
+  .startkaart .kiezen h3{font-size:13px; font-family:inherit; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.8px; margin-bottom:7px;}
+  .startkaart .niveauUitleg{font-size:14px; color:var(--muted); margin-top:8px; max-width:560px;}
+  .knop.start{font-family:"Baloo 2",system-ui,sans-serif; font-size:clamp(22px,3vw,28px); padding:14px 34px 11px; border-radius:20px; color:#fff;
+    background:linear-gradient(120deg,#0e9f9e,#0f8f8e); border-color:transparent; box-shadow:0 6px 0 #0a6e6d;}
+  .knop.start:hover{box-shadow:0 8px 0 #0a6e6d, var(--schaduw);}
+  .knop.start:active{transform:translateY(3px); box-shadow:0 3px 0 #0a6e6d;}
+
+  /* spelkaart: in spelstand vult hij het scherm */
+  .spelkaart{position:relative; overflow:hidden; padding:22px 24px 22px; background:var(--veld);}
+  body.spelt .kop, body.spelt .startkaart, body.spelt details.uitleg, body.spelt .voet{display:none;}
+  body.spelt .app{max-width:1280px; padding-top:14px; padding-bottom:14px;}
+  body.spelt .spelkaart{margin-top:0; min-height:calc(100vh - 28px); display:flex; flex-direction:column;}
+  .spelbalk{display:flex; align-items:center; justify-content:space-between; gap:10px; position:relative;}
+  .spelbalk .midden{display:flex; flex-direction:column; align-items:center; gap:7px;}
+  .spelbalk .ronde{font-weight:800; font-size:14px; letter-spacing:.6px; text-transform:uppercase; color:var(--accent2);}
+  .puntjes{display:flex; gap:7px;}
+  .puntjes i{width:15px; height:15px; border-radius:50%; background:#e3e0d8; display:block;}
+  .puntjes i.nu{background:#fff; box-shadow:0 0 0 3px var(--accent2);}
+  .puntjes i.goed{background:#22c55e;} .puntjes i.fout{background:#f59e0b;}
+  .rondknop{font:inherit; font-size:15px; font-weight:800; color:var(--muted); background:#fff; border:1px solid var(--line-2); border-radius:999px; padding:9px 16px; cursor:pointer; min-width:120px;}
+  .rondknop:hover{color:var(--ink);}
+  #spelInhoud{flex:1; display:flex; flex-direction:column;}
+  .speelveld{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:min(18px,1.4vh) 0 4px;}
+  .speelveld.in{animation:in .35s ease;}
+  @keyframes in{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+  .speelveld.schud{animation:schud .4s;}
+  @keyframes schud{20%{transform:translateX(-8px);} 40%{transform:translateX(7px);} 60%{transform:translateX(-4px);} 80%{transform:translateX(2px);}}
+  .onder{display:flex; flex-direction:column; align-items:center; gap:min(12px,1.2vh); padding-top:4px;}
+  .melding{font-weight:800; font-size:clamp(17px,2.2vw,24px); min-height:1.4em; text-align:center; max-width:900px; line-height:1.35;}
+  .melding.goed{color:var(--goed);} .melding.fout{color:var(--fout);}
+  .melding small{display:block; font-size:.75em; font-weight:700; color:#4b5570; margin-top:4px;}
+  .knop.volgende{font-family:"Baloo 2",system-ui,sans-serif; font-size:clamp(22px,2.8vw,30px); padding:12px 40px 9px; border-radius:20px; color:#fff;
+    background:linear-gradient(120deg,var(--accent),#3b5bdb); border-color:transparent; box-shadow:0 6px 0 #3730a3;}
+  .knop.volgende.onzichtbaar{visibility:hidden;}
+
+  /* bouwstenen voor de spellen */
+  .vraagtekst{font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:clamp(1.5rem,3.4vw,2.6rem); line-height:1.15; margin-bottom:10px;}
+  .vraagtekst.klein{font-size:clamp(1.2rem,2.4vw,1.8rem); color:#3b4560;}
+  .plaatje{font-size:clamp(100px,17vh,190px); line-height:1.08; filter:drop-shadow(0 10px 16px rgba(31,41,90,.16)); user-select:none;}
+  .plaatjes{display:flex; gap:.1em; justify-content:center; font-size:clamp(70px,12vh,130px); line-height:1.1; filter:drop-shadow(0 8px 12px rgba(31,41,90,.14)); user-select:none;}
+  .woordgroot{font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:clamp(2.6rem,7vw,5.2rem); line-height:1.05; letter-spacing:.5px;}
+  .keuzes{display:flex; flex-wrap:wrap; gap:16px; justify-content:center; margin-top:clamp(12px,2.6vh,22px); width:100%;}
+  .keuze{font:inherit; font-family:"Baloo 2",system-ui,sans-serif; font-weight:800; font-size:clamp(26px,4.2vw,46px); min-width:min(210px,40vw); min-height:clamp(78px,11vh,120px);
+    padding:10px 26px 6px; border-radius:24px; border:3px solid var(--line-2); background:#fff; color:var(--ink); cursor:pointer;
+    box-shadow:0 7px 0 rgba(79,70,229,.2); transition:transform .1s ease, background .15s ease;}
+  .keuze:hover{transform:translateY(-3px); border-color:var(--accent);}
+  .keuze:active{transform:translateY(4px); box-shadow:0 2px 0 rgba(79,70,229,.2);}
+  .keuze.weg{opacity:.35; text-decoration:line-through; pointer-events:none; box-shadow:none;}
+  .keuze.juist{background:#22c55e; border-color:#16a34a; color:#fff; box-shadow:0 7px 0 #15803d; animation:plop .4s cubic-bezier(.3,1.6,.5,1);}
+  .keuze.rest{opacity:.5; pointer-events:none;}
+  .keuzes.twee .keuze{min-width:min(280px,40vw); font-size:clamp(34px,6vw,64px);}
+  .spreek{font-size:clamp(26px,3vw,36px); background:#fff; border:2px solid var(--line-2); border-radius:50%; width:1.9em; height:1.9em; cursor:pointer; display:none; vertical-align:middle; box-shadow:0 4px 0 rgba(79,70,229,.16);}
+  body.metstem .spreek{display:inline-flex; align-items:center; justify-content:center;}
+  .tip{display:inline-block; margin-top:6px; background:#fff7e0; border:1px solid #f4d98b; color:#6b4b00; border-radius:14px; padding:6px 14px; font-weight:700; font-size:.8em;}
+  @keyframes plop{0%{transform:scale(.8);} 100%{transform:scale(1);}}
+
+  .eind{text-align:center; margin:auto 0; padding:26px 10px 14px;}
+  .eind .sterren{font-size:clamp(56px,9vw,90px); letter-spacing:8px;}
+  .eind .sterren span{display:inline-block; animation:ster .5s cubic-bezier(.3,1.6,.5,1) both;}
+  .eind .sterren span:nth-child(2){animation-delay:.18s;} .eind .sterren span:nth-child(3){animation-delay:.36s;}
+  .eind .sterren span.leeg{filter:grayscale(1); opacity:.3;}
+  .eind h2{font-size:clamp(1.6rem,3.6vw,2.6rem); margin:10px 0 18px;}
+  .eind .knoppen{display:flex; gap:12px; justify-content:center; flex-wrap:wrap;}
+  .eind .knoppen .knop{font-size:19px; padding:13px 24px;}
+  @keyframes ster{0%{transform:scale(0) rotate(-30deg);} 100%{transform:scale(1) rotate(0);}}
+  .confetti{position:absolute; left:50%; top:42%; width:11px; height:15px; border-radius:3px; pointer-events:none; z-index:5;
+    animation:knal 1.1s cubic-bezier(.2,.7,.3,1) forwards;}
+  @keyframes knal{0%{transform:translate(-50%,-50%) rotate(0); opacity:1;}
+    100%{transform:translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r)); opacity:0;}}
+  .uitlegScherm{position:fixed; inset:0; background:rgba(28,36,51,.45); display:flex; align-items:center; justify-content:center; z-index:50; padding:20px;}
+  .uitlegScherm .doos{background:#fff; color:#1c2433; border-radius:28px; padding:28px 30px 24px; max-width:480px; text-align:center; box-shadow:0 30px 60px rgba(0,0,0,.25);}
+  .uitlegScherm h3{font-size:30px; color:var(--accent); margin:6px 0 8px;}
+  .uitlegScherm p{font-size:18px; line-height:1.5; color:#3b4560; margin-bottom:18px;}
+  .uitlegScherm .ic{width:76px; height:76px; margin:0 auto;}
+  .uitlegScherm .knop{font-size:20px; padding:12px 40px;}
+  .uit{display:none !important;}
+
+  details.uitleg{margin-top:18px;}
+  details.uitleg summary{cursor:pointer; font-weight:800; font-size:16px; color:var(--accent); padding:12px 0;}
+  details.uitleg h3{font-size:17px; margin:14px 0 4px;}
+  details.uitleg p, details.uitleg li{font-size:15px; line-height:1.55; color:#39435a;}
+  details.uitleg ul{margin:6px 0 0 20px;}
+  .bron{font-size:13.5px; line-height:1.5; color:#4b5563; padding-left:22px; text-indent:-22px; margin-top:6px;}
+  .bron a{color:var(--accent); word-break:break-word;}
+  .voet{text-align:center; color:var(--muted); font-size:13.5px; margin-top:28px;}
+  .voet a{color:var(--accent); font-weight:700; text-decoration:none;}
+  a:focus-visible, button:focus-visible, summary:focus-visible{outline:3px solid rgba(79,70,229,.45); outline-offset:3px;}
+
+  @media (max-width:640px){
+    .startkaart{grid-template-columns:1fr; text-align:center; padding:22px 16px;}
+    .startkaart .groot-ic{grid-row:auto; margin:0 auto; width:110px; height:110px;}
+    .startkaart .kiezen{justify-content:center;} .seg{justify-content:center;}
+    .knop.start{width:100%;}
+    .kaart{padding:18px 14px;} .spelkaart{padding:16px 12px;}
+    .rondknop{min-width:0; padding:8px 12px; font-size:13px; white-space:nowrap;}
+    #spelSchermKnop{display:none;} .spelbalk{justify-content:flex-start; gap:12px;} .spelbalk .midden{flex:1;}
+    .puntjes{gap:4px;} .puntjes i{width:11px; height:11px;}
+    .keuzes{gap:10px;} .keuze{min-width:0; flex:1 1 40%; padding:10px 8px 6px;}
+  }
+
+  body.digibord{background:#0f1430; --ink:#eef1ff; --veld:#161c3d;}
+  body.digibord .kaart{background:#161c3d; border-color:rgba(255,255,255,.1); color:#eef1ff;}
+  body.digibord .knop, body.digibord .seg, body.digibord .keuze, body.digibord .rondknop, body.digibord .spreek{background:#1e2650; color:#eef1ff; border-color:rgba(255,255,255,.22);}
+  body.digibord .seg button{color:#eef1ff;} body.digibord .seg button.aan{background:#6366f1; color:#fff;}
+  body.digibord .knop.primair, body.digibord .knop.volgende{background:linear-gradient(120deg,#6366f1,#4f46e5); color:#fff; border-color:transparent;}
+  body.digibord .knop.start{background:linear-gradient(120deg,#0e9f9e,#0f8f8e); color:#fff; border-color:transparent;}
+  body.digibord .keuze.juist{background:#16a34a; border-color:#22c55e; color:#fff;}
+  body.digibord .startkaart .groot-ic{background:#fff;}
+  body.digibord .startkaart .intro, body.digibord .uitlegScherm p{color:#c7cdea;}
+  body.digibord .uitlegScherm p{color:#3b4560;}
+  body.digibord .melding.goed{color:#4ade80;} body.digibord .melding.fout{color:#fbbf24;} body.digibord .melding small{color:#c7cdea;}
+  body.digibord .vraagtekst.klein{color:#c7cdea;}
+  body.digibord .tip{background:#3a3214; border-color:#7a6420; color:#fde68a;}
+  body.digibord .puntjes i{background:#2b3466;} body.digibord .puntjes i.goed{background:#22c55e;}
+  body.digibord .puntjes i.fout{background:#f59e0b;} body.digibord .puntjes i.nu{background:#1e2650;}
+  body.digibord .rondknop, body.digibord .startkaart .niveauUitleg, body.digibord .startkaart .kiezen h3, body.digibord .voet{color:#a9b2d6;}
+  body.digibord details.uitleg p, body.digibord details.uitleg li{color:#dbe2ff;}
+  body.digibord details.uitleg summary, body.digibord .voet a, body.digibord .bron a{color:#a5b4fc;}
+  body.digibord .bron{color:#c7cdea;}
+
+  @media (prefers-reduced-motion:reduce){
+    .speelveld.in, .speelveld.schud, .confetti, .eind .sterren span, .keuze.juist, .tegel.schud{animation:none !important;} .confetti{display:none;} .keuze:hover, .knop:hover{transform:none;}
+  }
+  .startknoppen{display:flex; flex-direction:column; align-items:stretch; gap:10px;}
+  .papierrij{display:flex; flex-direction:column; align-items:center; gap:4px;}
+  .knop.papier{width:100%; background:#fff; color:var(--accent); border:2px solid #dcd8fb; box-shadow:0 4px 0 #e4e1fb; font-size:17px; padding:9px 16px 7px;}
+  .knop.papier:hover{border-color:var(--accent);}
+  .antwkeuze{font-size:13.5px; font-weight:700; color:var(--muted); display:flex; align-items:center; gap:6px; cursor:pointer;}
+  .antwkeuze input{width:16px; height:16px; accent-color:var(--accent);}
+  body.geenpapier .papierrij{display:none;}
+  body.digibord .knop.papier{background:#1e2650; color:#c7d2fe; border-color:#3a4170; box-shadow:0 4px 0 #11163a;}
+  body.digibord .antwkeuze{color:#a7aed0;}
+  .printblad{display:none;}
+  @media print{
+    @page{size:A4 portrait; margin:13mm 14mm;}
+    html, body{background:#fff !important; min-height:0 !important; margin:0 !important; padding:0 !important;}
+    body > *:not(.printblad){display:none !important;}
+    .printblad{display:block !important; color:#1f2540; font-family:"Baloo 2",system-ui,sans-serif;}
+    .pkop{display:flex; justify-content:space-between; align-items:flex-end; gap:20px; border-bottom:2.5px solid #1f2540; padding-bottom:6px; margin-bottom:10px;}
+    .ptitel{font-size:26px; font-weight:800; line-height:1.05;}
+    .psub{font-size:12.5px; font-weight:700; color:#6b7390; letter-spacing:.3px; text-transform:uppercase;}
+    .pnaam{display:flex; gap:22px; font-size:14px; font-weight:700; color:#6b7390;}
+    .pnaam span{display:inline-block; min-width:150px; border-bottom:1.5px solid #9aa1bb; padding-bottom:2px;}
+    .pnaam span + span{min-width:90px;}
+    .popdracht{font-family:-apple-system,system-ui,sans-serif; font-size:14px; line-height:1.4; margin:0 0 12px; color:#2a3050;}
+    .pblad{min-height:262mm; display:flex; flex-direction:column;}
+    .pgrid{display:grid; gap:10px 16px; flex:1; grid-auto-rows:auto; align-content:stretch;}
+    .pgrid.k2{grid-template-columns:1fr 1fr;} .pgrid.k3{grid-template-columns:1fr 1fr 1fr;} .pgrid.k1{grid-template-columns:1fr;}
+    .pv{display:flex; gap:10px; align-items:center; border:1.5px solid #d6d9e6; border-radius:12px; padding:9px 12px; break-inside:avoid;}
+    .pnr{flex:none; width:22px; height:22px; border-radius:50%; background:#1f2540; color:#fff; font-size:13px; font-weight:800; display:grid; place-items:center; }
+    .pin{flex:1; min-width:0; font-size:20px; font-weight:700; line-height:1.35;}
+    .pkeuzes{display:flex; flex-wrap:wrap; gap:6px 8px; margin-top:6px;}
+    .pkeuzes.rij{display:inline-flex; margin:0 4px; vertical-align:middle;}
+    .pkeuzes:not(.rij) .pk{font-size:17px;}
+    .pk{display:inline-block; border:1.5px solid #b9bfd4; border-radius:999px; padding:1px 12px 0; font-weight:700; line-height:1.4;}
+    .pkeuzes.lijst{gap:6px 8px;}
+    .pkeuzes.lijst .pk{border-radius:10px; font-size:15.5px; font-weight:600; font-family:-apple-system,system-ui,sans-serif; padding:3px 12px;}
+    .plijn{display:inline-block; min-width:70px; border-bottom:1.8px solid #1f2540; height:1.1em; vertical-align:baseline; margin:0 4px;}
+    .phok{display:inline-block; width:40px; height:46px; border:1.8px solid #1f2540; border-radius:6px; vertical-align:middle; margin:0 2px;}
+    .pplaat{font-size:30px; line-height:1; vertical-align:middle; margin-right:4px;}
+    .pklein{font-family:-apple-system,system-ui,sans-serif; font-size:13px; font-weight:600; color:#6b7390;}
+    .pvoet{margin-top:8px; font-size:10px; color:#9aa1bb; text-align:right; font-family:-apple-system,system-ui,sans-serif;}
+    .pplaat.groot{font-size:38px;}
+    .pwoord{font-size:24px; letter-spacing:1px; vertical-align:middle;}
+    .ptel{display:flex; flex-direction:column; gap:4px; font-size:30px; letter-spacing:4px; line-height:1.2;}
+    .pdobbel{display:grid; grid-template-columns:repeat(3,18px); grid-template-rows:repeat(3,18px); gap:4px; padding:8px; border:2px solid #1f2540; border-radius:12px; width:max-content;}
+    .pdobbel .stip{background:#1f2540; border-radius:50%;}
+    .ptrein{display:flex; align-items:center; gap:5px; font-size:20px;}
+    .ptrein span{min-width:58px; height:38px; border:1.8px solid #1f2540; border-radius:7px; display:grid; place-items:center; font-weight:800; padding:0 4px;}
+    .ptrein span.leeg{border-style:dashed; border-width:2.2px;}
+    .pkrok{display:flex; align-items:center; justify-content:center; gap:12px; font-size:22px;}
+    .pkrok .groepje{display:flex; flex-wrap:wrap; max-width:120px; font-size:17px; gap:1px;}
+    .prond{flex:none; width:36px; height:36px; border:2px solid #1f2540; border-radius:50%;}
+    .paanw{margin:0 0 0 16px; font-family:-apple-system,system-ui,sans-serif; font-size:14px; font-weight:600; line-height:1.45;}
+    .ptwee{display:flex; align-items:center; gap:8px; font-size:22px;}
+    .pvorm .strook{width:150px; height:26px; border-width:2px; border-radius:6px;} .pvorm .strook span{border-left-width:1.5px;} .pvorm .strook span.vol{background:#c9ccd8;}
+    .pantw{break-before:page;}
+    .pantw ol{margin:12px 0 0 22px; columns:2; column-gap:30px; font-family:-apple-system,system-ui,sans-serif; font-size:15px; line-height:1.9;}
+  }
+  .sksoort{display:inline-block; font:800 clamp(15px,2.2vh,19px) "Baloo 2",system-ui,sans-serif; padding:4px 14px; border-radius:999px; background:#ecfdf3; color:#15803d; margin-bottom:6px;}
+  .skkaart{width:100%; display:flex; justify-content:center;}
+  .sksvg{width:auto; height:min(29vh,300px); max-width:94vw; display:block;}
+  .skland{fill:#dcf3d4; stroke:#9bd18b; stroke-width:3;}
+  .skwater{fill:#bfe3fb;}
+  .skboom{font-size:26px;}
+  .skweg{stroke:#8a8f9e; stroke-width:16; stroke-linecap:round;}
+  .skwegstreep{stroke:#fff; stroke-width:2.5; stroke-dasharray:10 9;}
+  .skplek{font-size:36px; text-anchor:middle;}
+  .skschaalbox{fill:#fff; stroke:#1f2540; stroke-width:2;}
+  .skschaal{font:800 16px "Baloo 2",system-ui,sans-serif; text-anchor:middle; fill:#1f2540;}
+  .skvraag{font:800 20px "Baloo 2",system-ui,sans-serif; text-anchor:middle; fill:#c2410c;}
+  .skvraagbox{fill:#fff; stroke:#f97316; stroke-width:2.5;}
+  .skliniaal{fill:#fde68a; stroke:#b45309; stroke-width:2;}
+  .skstreep{stroke:#1f2540; stroke-width:1.4;}
+  .skcm{font:800 15px "Baloo 2",system-ui,sans-serif; text-anchor:middle; fill:#1f2540;}
+  .skvraagtekst{max-width:min(920px,94vw); margin:8px auto 10px;}
+  .keuzes.getallen .keuze{min-width:min(190px,26vw); font-size:clamp(26px,4vw,46px); white-space:nowrap;}
+  @media (max-width:640px){ .keuzes.getallen .keuze{font-size:20px; min-width:0; flex:1 1 28%;} .sksvg{height:auto; width:100%;} }
+  @media print{
+    .psk p{margin:0 0 8px; font-size:15px; line-height:1.4;}
+    .pskroute{font-size:20px;}
+    .pskklad{color:#555c7a; font-size:13px !important;}
+    .pskant{font-weight:700;}
+  }
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="kop">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=12#schaalkaart"/></svg></span>
+    <div class="tekst">
+      <div class="eyebrow">Lesmateriaal Blink · rekenen · groep 7</div>
+      <h1>Schaalkaart</h1>
+    </div>
+    <div class="kopknoppen">
+      <button id="digibordKnop" type="button">🌙 Digibord</button>
+      <button id="schermKnop" type="button">⛶ Volledig scherm</button>
+      <a href="index.html">← Lesmateriaal</a>
+    </div>
+  </header>
+
+  <section class="kaart startkaart" aria-label="Start">
+    <div class="groot-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="iconen.svg?v=12#schaalkaart"/></svg></div>
+    <div><h2>Schaalkaart</h2><p class="intro">Op een kaart is alles kleiner. Hoe ver is het in het echt?</p></div>
+    <div class="kiezen">
+      <div><h3>Niveau</h3><div class="seg" id="niveauSeg"></div><p class="niveauUitleg" id="niveauUitleg"></p></div>
+      <div class="startknoppen"><button class="knop start" id="startKnop" type="button">▶ Start</button>
+      <div class="papierrij"><button class="knop papier" id="werkbladKnop" type="button">🖨 Werkblad</button>
+      <label class="antwkeuze"><input type="checkbox" id="antwKeuze"> met antwoorden</label></div></div>
+    </div>
+  </section>
+
+  <section class="kaart spelkaart uit" id="spelkaart" aria-label="Schaalkaart">
+    <div class="spelbalk">
+      <button class="rondknop" id="stopje" type="button">✕ Stoppen</button>
+      <div class="midden"><span class="ronde" id="rondeTekst">Vraag 1 van 10</span><div class="puntjes" id="puntjes" aria-hidden="true"></div></div>
+      <button class="rondknop" id="spelSchermKnop" type="button">⛶ Groot</button>
+    </div>
+    <div class="eind uit" id="eind">
+      <div class="sterren" id="sterren"></div>
+      <h2 id="eindTekst"></h2>
+      <div class="knoppen"><button class="knop primair" id="opnieuwKnop" type="button">Nog een keer</button>
+      <button class="knop" id="stopKnop" type="button">Klaar</button></div>
+    </div>
+    <div id="spelInhoud">
+      <div class="speelveld" id="speelveld" aria-live="polite"></div>
+      <div class="onder">
+        <div class="melding" id="melding" aria-live="polite"></div>
+        <button class="knop volgende onzichtbaar" id="volgendeKnop" type="button">Volgende →</button>
+      </div>
+    </div>
+  </section>
+
+  <details class="uitleg">
+    <summary>Over dit spel (voor de leerkracht)</summary>
+    <p>Schaalkaart oefent rekenen met de schaal van een kaart. Op een kaartje met een weg en een liniaal zien de kinderen hoeveel cm de weg is. Met de schaal rekenen ze uit hoe ver het in het echt is, of andersom.</p>
+    <h3>De niveaus</h3>
+    <ul>
+      <li><b>1 cm is ...</b> (groep 7): de schaal staat er al in meters of kilometers bij.</li>
+      <li><b>Schaal 1 : 50.000</b> (groep 7-8): eerst uitrekenen hoeveel 1 cm in het echt is.</li>
+      <li><b>Terug naar de kaart</b> (groep 7-8): van de echte afstand naar cm op de kaart.</li>
+      <li><b>Door elkaar</b> (groep 7-8): alle soorten door elkaar.</li>
+    </ul>
+    <h3>Zo gebruik je het</h3>
+    <ul>
+      <li>Zet het spel op het digibord en klik op <b>Start</b>. Het spel vult dan het hele scherm.</li>
+      <li>Bij schaal 1 : 50.000 is de lastigste stap het omrekenen: 50.000 cm = 500 m. Schrijf dat samen op het bord.</li>
+      <li>Foute keuzes zijn vaak 10 of 100 keer te groot of te klein. Laat de kinderen schatten of het antwoord kan kloppen.</li>
+      <li>Na 10 rondes krijgt de klas sterren. Groen is in één keer goed.</li>
+    </ul>
+    <p><b>Op papier:</b> met de knop <b>Werkblad</b> print je een A4 met opgaven van het gekozen niveau. Op het werkblad staan 8 opgaven. Bij schaal 1 : ... is er een hulpregel om eerst 1 cm om te rekenen. Vink "met antwoorden" aan voor een antwoordblad op een tweede pagina.</p>
+    <p>Het spel bewaart niets over de kinderen. Er is geen account nodig.</p>
+  </details>
+
+  <footer class="voet">Schaalkaart · onderdeel van <a href="index.html">Lesmateriaal Blink</a> · 1 : 50.000</footer>
+</div>
+
+<section class="printblad" id="printblad" aria-hidden="true"></section>
+
+<div class="uitlegScherm uit" id="uitlegScherm" role="dialog" aria-modal="true" aria-labelledby="uitlegKop">
+  <div class="doos"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="iconen.svg?v=12#schaalkaart"/></svg><h3 id="uitlegKop">Zo speel je het</h3>
+  <p>Kijk hoeveel <b>1 cm</b> op de kaart in het echt is.<br><br>Meet de weg met de liniaal en reken <b>keer</b>. Bij schaal 1 : 50.000 is 1 cm in het echt 50.000 cm = 500 m.</p>
+  <button class="knop primair" id="uitlegOke" type="button">Oké!</button></div>
+</div>
+<script>
+/* Gezamenlijke basis voor de taalspellen: 10 vragen, puntjes, sterren, spelstand voor het digibord. */
+const $ = (id) => document.getElementById(id);
+const RONDES = 10;
+const hussel = (l) => { const u = [...l]; for (let i = u.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [u[i], u[j]] = [u[j], u[i]]; } return u; };
+const kies = (l) => l[Math.floor(Math.random() * l.length)];
+const pKeuzes = (l, rij) => '<div class="pkeuzes' + (rij ? " rij" : "") + '">' + l.map((o) => '<span class="pk">' + o + "</span>").join("") + "</div>";
+const pLijn = (breed) => '<span class="plijn"' + (breed ? ' style="min-width:' + breed + '"' : "") + "></span>";
+const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+const E = {
+  cfg: null, niveau: null, digibord: false, groot: false,
+  spel: { aan: false, uitslagen: [], mis: false, eind: false, klaar: false },
+  vraag: null, recent: [], stem: null,
+
+  init(cfg) {
+    this.cfg = cfg;
+    let st = {};
+    try { st = JSON.parse(localStorage.getItem("blink-" + cfg.id) || "{}"); } catch (e) {}
+    this.digibord = !!st.digibord;
+    if (st.niveau in cfg.niveaus) this.niveau = st.niveau;
+    else {
+      let g = ""; try { g = JSON.parse(localStorage.getItem("blink-groep") || '""'); } catch (e) {}
+      this.niveau = (cfg.groepNaarNiveau || {})[g] || cfg.standaard;
+    }
+    $("niveauSeg").innerHTML = Object.entries(cfg.niveaus).map(([k, n]) =>
+      '<button type="button" data-niveau="' + k + '">' + n.naam + "<small>" + n.klein + "</small></button>").join("");
+    $("niveauSeg").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-niveau]"); if (!b) return;
+      this.niveau = b.dataset.niveau; this.recent = []; this.bewaar(); this.zetNiveau();
+    });
+    this.zetNiveau();
+    if (this.digibord) document.body.classList.add("digibord");
+    this.zetDigibordKnop();
+    $("digibordKnop").addEventListener("click", () => { this.digibord = !this.digibord; document.body.classList.toggle("digibord", this.digibord); this.zetDigibordKnop(); this.bewaar(); });
+    $("schermKnop").addEventListener("click", () => this.volledig());
+    $("startKnop").addEventListener("click", () => this.start());
+    $("stopje").addEventListener("click", () => this.stop());
+    $("stopKnop").addEventListener("click", () => this.stop());
+    $("opnieuwKnop").addEventListener("click", () => this.start());
+    $("volgendeKnop").addEventListener("click", () => this.volgende());
+    $("spelSchermKnop").addEventListener("click", () => this.volledig());
+    $("uitlegOke").addEventListener("click", () => this.sluitUitleg());
+    if (cfg.papier) {
+      $("werkbladKnop").addEventListener("click", () => { this.werkblad(); window.print(); });
+      // ook met Ctrl+P komt er een werkblad uit de printer
+      window.addEventListener("beforeprint", () => { if (!$("printblad").innerHTML) this.werkblad(); });
+      const q = new URLSearchParams(location.search);
+      if (q.has("werkblad")) { if (q.get("niveau") in cfg.niveaus) this.niveau = q.get("niveau"); this.werkblad(q.has("antwoorden")); }
+    } else document.body.classList.add("geenpapier");
+    $("uitlegScherm").addEventListener("click", (e) => { if (e.target.id === "uitlegScherm") this.sluitUitleg(); });
+    $("speelveld").addEventListener("click", (e) => { const s = e.target.closest("[data-spreek]"); if (s) this.spreek(s.dataset.spreek); });
+    document.addEventListener("keydown", (e) => {
+      if (!$("uitlegScherm").classList.contains("uit") && (e.key === "Enter" || e.key === "Escape")) { e.preventDefault(); this.sluitUitleg(); return; }
+      if (e.key === "Escape" && this.spel.aan) { this.stop(); return; }
+      if ((e.key === "Enter" || e.code === "Space") && this.spel.aan && this.spel.klaar && !e.target.closest("input")) { e.preventDefault(); this.volgende(); }
+    });
+    // Nederlandse voorleesstem, als de computer er een heeft
+    const zoekStem = () => {
+      try { const v = speechSynthesis.getVoices().filter((s) => /^nl/i.test(s.lang)); this.stem = v.find((s) => /nl-NL/i.test(s.lang)) || v[0] || null; } catch (e) { this.stem = null; }
+      document.body.classList.toggle("metstem", !!this.stem);
+    };
+    if ("speechSynthesis" in window) { zoekStem(); speechSynthesis.onvoiceschanged = zoekStem; }
+  },
+  // Werkblad op A4: vragen van het gekozen niveau, op papier gezet door cfg.papier(v)
+  werkblad(metAntwoorden) {
+    const c = this.cfg, n = (typeof c.papierAantal === "function" ? c.papierAantal(this.niveau) : c.papierAantal) || 10, lijst = [], ids = new Set();
+    if (metAntwoorden === undefined) metAntwoorden = $("antwKeuze").checked;
+    for (let p = 0; p < 600 && lijst.length < n; p++) { const v = c.vraag(this.niveau); const k = c.papierSleutel ? c.papierSleutel(v) : v.id; if (!ids.has(k)) { ids.add(k); lijst.push(v); } }
+    const niv = c.niveaus[this.niveau];
+    const opdracht = typeof c.papierOpdracht === "function" ? c.papierOpdracht(this.niveau) : c.papierOpdracht;
+    let h = '<div class="pblad"><div class="pkop"><div><div class="ptitel">' + esc(document.querySelector(".startkaart h2").textContent) + '</div><div class="psub">' + esc(niv.naam) + " · " + esc(niv.klein) + '</div></div>'
+      + '<div class="pnaam"><span>Naam</span><span>Datum</span></div></div>'
+      + '<p class="popdracht">' + opdracht + "</p>"
+      + '<div class="pgrid k' + ((typeof c.papierKolommen === "function" ? c.papierKolommen(this.niveau) : c.papierKolommen) || 2) + '">' + lijst.map((v, i) => '<div class="pv"><span class="pnr">' + (i + 1) + '</span><div class="pin">' + c.papier(v, i) + "</div></div>").join("") + "</div>"
+      + '<div class="pvoet">Lesmateriaal Blink · ' + esc(document.querySelector(".startkaart h2").textContent) + "</div></div>";
+    if (metAntwoorden) h += '<div class="pantw"><div class="ptitel">Antwoorden</div><div class="psub">' + esc(document.querySelector(".startkaart h2").textContent) + " · " + esc(niv.naam) + "</div><ol>"
+      + lijst.map((v) => "<li>" + c.antwoord(v) + "</li>").join("") + "</ol></div>";
+    $("printblad").innerHTML = h;
+    return lijst;
+  },
+  bewaar() { try { localStorage.setItem("blink-" + this.cfg.id, JSON.stringify({ niveau: this.niveau, digibord: this.digibord })); } catch (e) {} },
+  zetNiveau() {
+    document.querySelectorAll("#niveauSeg button").forEach((b) => b.classList.toggle("aan", b.dataset.niveau === this.niveau));
+    $("niveauUitleg").textContent = this.cfg.niveaus[this.niveau].tekst;
+  },
+  zetDigibordKnop() { $("digibordKnop").textContent = this.digibord ? "☀️ Gewoon" : "🌙 Digibord"; },
+  volledig() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); },
+  spreek(t) {
+    if (!this.stem) return;
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.voice = this.stem; u.lang = this.stem.lang; u.rate = .85; speechSynthesis.speak(u); } catch (e) {}
+  },
+  spreekKnop(t) { return '<button class="spreek" type="button" data-spreek="' + esc(t) + '" aria-label="Lees voor">🔊</button>'; },
+
+  start() {
+    this.spel = { aan: true, uitslagen: [], mis: false, eind: false, klaar: false };
+    document.body.classList.add("spelt");
+    $("spelkaart").classList.remove("uit");
+    window.scrollTo(0, 0);
+    this.nieuweVraag();
+    this.toonUitlegEenKeer();
+  },
+  stop() {
+    this.spel.aan = false;
+    document.body.classList.remove("spelt");
+    $("spelkaart").classList.add("uit");
+    $("uitlegScherm").classList.add("uit");
+  },
+  nieuweVraag() {
+    let v;
+    for (let p = 0; p < 40; p++) { v = this.cfg.vraag(this.niveau); if (!this.recent.includes(v.id)) break; }
+    this.recent.push(v.id); if (this.recent.length > (this.cfg.onthoud || 15)) this.recent.shift();
+    this.vraag = v; this.spel.mis = false; this.spel.klaar = false;
+    this.melding("", "");
+    const veld = $("speelveld");
+    veld.innerHTML = ""; veld.classList.remove("in"); void veld.offsetWidth; veld.classList.add("in");
+    this.cfg.teken(v, veld);
+    this.toonSpel();
+  },
+  goed(tekst) {
+    if (this.spel.klaar) return;
+    this.spel.klaar = true;
+    this.spel.uitslagen.push(this.spel.mis ? "fout" : "goed");
+    this.melding(tekst || (this.spel.mis ? "Goed zo, nu heb je hem!" : kies(["Goed zo!", "Super!", "Knap gedaan!", "Helemaal goed!", "Top!"])), "goed");
+    this.piep(true); if (!this.spel.mis) this.feest();
+    this.toonSpel();
+    setTimeout(() => $("volgendeKnop").focus({ preventScroll: true }), 50);
+  },
+  fout(tekst) {
+    if (this.spel.klaar) return;
+    this.spel.mis = true;
+    this.melding(tekst || "Nog niet. Probeer het nog eens!", "fout");
+    this.piep(false); this.schud();
+    this.toonSpel();
+  },
+  volgende() {
+    if (!this.spel.aan || !this.spel.klaar) return;
+    if (this.spel.uitslagen.length >= RONDES) this.toonEind(); else this.nieuweVraag();
+  },
+  melding(t, soort) { $("melding").className = "melding " + soort; $("melding").innerHTML = t; },
+  toonSpel() {
+    const s = this.spel;
+    $("eind").classList.toggle("uit", !s.eind);
+    $("spelInhoud").classList.toggle("uit", s.eind);
+    const nr = Math.min(s.uitslagen.length + (s.klaar ? 0 : 1), RONDES);
+    $("rondeTekst").textContent = s.eind ? "Klaar!" : "Vraag " + nr + " van " + RONDES;
+    let p = "";
+    for (let i = 0; i < RONDES; i++) p += '<i class="' + (s.uitslagen[i] || (!s.eind && i === s.uitslagen.length ? "nu" : "")) + '"></i>';
+    $("puntjes").innerHTML = p;
+    $("volgendeKnop").classList.toggle("onzichtbaar", !s.klaar);
+    $("volgendeKnop").textContent = s.uitslagen.length >= RONDES ? "⭐ Bekijk je sterren" : "Volgende →";
+  },
+  toonEind() {
+    this.spel.eind = true;
+    const n = this.spel.uitslagen.filter((u) => u === "goed").length;
+    const sterren = n >= 9 ? 3 : n >= 6 ? 2 : 1;
+    $("sterren").innerHTML = [1, 2, 3].map((i) => '<span class="' + (i <= sterren ? "" : "leeg") + '">⭐</span>').join("");
+    $("eindTekst").textContent = n === RONDES ? "Wauw! Alle 10 in één keer goed!"
+      : n >= 9 ? n + " van de 10 in één keer goed. Topper!"
+      : n >= 6 ? n + " van de 10 in één keer goed. Goed bezig!"
+      : n + " van de 10 in één keer goed. Oefen nog een rondje!";
+    this.toonSpel();
+    if (sterren === 3) setTimeout(() => this.feest(), 250);
+    this.piep(true);
+  },
+  toonUitlegEenKeer() {
+    const sleutel = "blink-" + this.cfg.id + "-uitleg";
+    try { if (localStorage.getItem(sleutel)) return; localStorage.setItem(sleutel, "1"); } catch (e) {}
+    $("uitlegScherm").classList.remove("uit"); $("uitlegOke").focus();
+  },
+  sluitUitleg() { $("uitlegScherm").classList.add("uit"); },
+  feest() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const vak = $("spelkaart"), kleuren = ["#22c55e", "#f6b93b", "#4f46e5", "#0e9f9e", "#e45b5b", "#f29bb8"];
+    for (let i = 0; i < 30; i++) {
+      const c = document.createElement("i");
+      c.className = "confetti";
+      const hoek = Math.random() * Math.PI * 2, afstand = 110 + Math.random() * 180;
+      c.style.setProperty("--x", Math.cos(hoek) * afstand + "px");
+      c.style.setProperty("--y", Math.sin(hoek) * afstand * .8 - 30 + "px");
+      c.style.setProperty("--r", (Math.random() * 720 - 360) + "deg");
+      c.style.background = kleuren[i % kleuren.length];
+      c.style.animationDelay = Math.random() * .12 + "s";
+      vak.appendChild(c);
+      setTimeout(() => c.remove(), 1400);
+    }
+  },
+  schud(el) { const v = el || $("speelveld"); v.classList.remove("schud"); void v.offsetWidth; v.classList.add("schud"); },
+  piep(hoog) {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = "sine"; osc.frequency.value = hoog ? 700 : 250;
+      gain.gain.setValueAtTime(0, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(.1, ctx.currentTime + .015);
+      gain.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + (hoog ? .18 : .26));
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + .3);
+      setTimeout(() => ctx.close(), 700);
+    } catch (e) {}
+  },
+};
+
+/* Veelgebruikt: keuzeknoppen. opties = [{tekst, goed, uitleg?}] */
+function keuzeKnoppen(opties, opGoed, opFout, klasse) {
+  const div = document.createElement("div");
+  div.className = "keuzes " + (klasse || "");
+  opties.forEach((o) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "keuze"; b.innerHTML = o.html || esc(o.tekst);
+    b.addEventListener("click", () => {
+      if (E.spel.klaar) return;
+      if (o.goed) { b.classList.add("juist"); div.querySelectorAll(".keuze").forEach((x) => { if (x !== b) x.classList.add("rest"); }); opGoed(o); }
+      else { b.classList.add("weg"); opFout(o); }
+    });
+    div.appendChild(b);
+  });
+  return div;
+}
+/* Schaalkaart: rekenen met de schaal van een kaart. 1 cm op de kaart is ... in het echt. */
+const rndS = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const dz = (n) => (n >= 10000 ? n.toLocaleString("nl-NL") : String(n));   // 50.000, maar 2500
+const kmTekst = (m) => (m % 1000 === 0 ? m / 1000 + " km" : m >= 1000 && m % 100 === 0 ? String(m / 1000).replace(".", ",") + " km" : dz(m) + " m");
+/* per cm in meters */
+const PERCM = [100, 200, 250, 500, 1000, 2000, 5000];
+const SCHALEN = [10000, 20000, 25000, 50000, 100000, 200000];
+const ROUTES = [["🏠", "🏫", "van huis naar school"], ["🏕️", "🏖️", "van de camping naar het strand"], ["🚉", "🏰", "van het station naar het kasteel"],
+  ["🏠", "🏊", "van huis naar het zwembad"], ["⛵", "🏝️", "van de haven naar het eiland"], ["🚲", "🎡", "van de fietsenstalling naar het pretpark"], ["🏡", "🌲", "van de boerderij naar het bos"]];
+
+/* een afstand in meters netjes in m of km, alles in dezelfde eenheid als het goede antwoord */
+function eenheid(m) { return m % 1000 === 0 ? "km" : "m"; }
+const inE = (m, e) => (e === "km" ? String(m / 1000).replace(".", ",") + " km" : dz(m) + " m");
+
+function vraagSchaal(niveau) {
+  const soort = niveau === "mix" ? kies(["cm", "schaal", "terug"]) : niveau;
+  for (let p = 0; p < 300; p++) {
+    const route = kies(ROUTES), c = rndS(2, 9);
+    const metSchaal = soort === "schaal" || (soort === "terug" && Math.random() < .5);
+    const S = metSchaal ? kies(SCHALEN) : 0, per = metSchaal ? S / 100 : kies(PERCM);   // meters per cm
+    const echt = c * per;
+    const v = { soort, route, c, S, per, echt };
+    if (soort === "terug") {
+      v.goed = c; v.kand = [c * 10, c % 2 === 0 ? c / 2 : c * 2, c + 2, c - 1];
+      v.fmt = (x) => String(x).replace(".", ",") + " cm";
+    } else {
+      const e = eenheid(echt);
+      if (e === "km" && echt / 1000 > 99) continue;
+      v.goed = echt; v.e = e;
+      v.kand = [echt * 10, echt / 10, per, echt * 100].filter((x) => (e === "km" ? x >= 100 && x % 100 === 0 : Number.isInteger(x)) && x <= 5e6);
+      v.fmt = (x) => inE(x, e);
+    }
+    const o = [v.goed];
+    for (const x of v.kand) if (o.length < 3 && x > 0 && !o.includes(x)) o.push(x);
+    if (o.length < 3) continue;
+    v.opties = hussel(o);
+    v.schaalTekst = metSchaal ? "schaal 1 : " + dz(S) : "1 cm = " + kmTekst(per);
+    const inleiding = metSchaal ? "De kaart heeft schaal 1 : " + dz(S) + "." : "Op de kaart is 1 cm in het echt " + kmTekst(per) + ".";
+    v.tekst = soort === "terug"
+      ? inleiding + " In het echt is het " + kmTekst(echt) + " " + route[2] + ". Hoeveel cm is dat op de kaart?"
+      : inleiding + " Op de kaart is het " + c + " cm " + route[2] + ". Hoe ver is dat in het echt?";
+    v.id = v.tekst;
+    return v;
+  }
+}
+
+/* de kaart: een weg met begin en eind, en een liniaal eronder */
+function kaart(v, klaar) {
+  const cm = 46, x0 = 40, w = v.c * cm, W = Math.max(w + 2 * x0, 360);
+  const toonLiniaal = v.soort !== "terug" || klaar;
+  let s = '<rect x="2" y="2" width="' + (W - 4) + '" height="176" rx="18" class="skland"/>'
+    + '<path d="M' + (W - 90) + ' 2 q 40 30 86 10 V 60 q -50 10 -86 -58z" class="skwater"/>'
+    + '<text x="' + (x0 + w * 0.75) + '" y="50" class="skboom">🌳</text><text x="' + (x0 + w / 2 - 30) + '" y="58" class="skboom">🌳</text><text x="20" y="156" class="skboom">🌲</text>'
+    + '<path d="M' + x0 + " 110 H" + (x0 + w) + '" class="skweg"/><path d="M' + x0 + " 110 H" + (x0 + w) + '" class="skwegstreep"/>'
+    + '<text x="' + x0 + '" y="98" class="skplek">' + v.route[0] + '</text><text x="' + (x0 + w) + '" y="98" class="skplek">' + v.route[1] + "</text>"
+    + '<rect x="' + (W - 170) + '" y="140" width="160" height="30" rx="8" class="skschaalbox"/><text x="' + (W - 90) + '" y="161" class="skschaal">' + v.schaalTekst + "</text>";
+  if (v.soort === "terug" && !klaar) s += '<rect x="' + (x0 + w / 2 - 34) + '" y="98" width="68" height="25" rx="12" class="skvraagbox"/><text x="' + (x0 + w / 2) + '" y="118" class="skvraag">? cm</text>';
+  if (toonLiniaal) {
+    s += '<rect x="' + (x0 - 14) + '" y="192" width="' + (w + 28) + '" height="44" rx="6" class="skliniaal"/>';
+    for (let i = 0; i <= v.c * 10; i++) { const x = x0 + (i * cm) / 10; s += '<path d="M' + x + " 192v" + (i % 10 === 0 ? 16 : i % 5 === 0 ? 11 : 7) + '" class="skstreep"/>'; }
+    for (let i = 0; i <= v.c; i++) s += '<text x="' + (x0 + i * cm) + '" y="228" class="skcm">' + i + "</text>";
+  }
+  const H = toonLiniaal ? 242 : 182;
+  return '<svg class="sksvg" viewBox="0 0 ' + W + " " + H + '">' + s + "</svg>";
+}
+function uitlegS(v) {
+  const omreken = v.S ? "1 cm op de kaart is " + dz(v.S) + " cm in het echt. Dat is " + kmTekst(v.per) + ". " : "";
+  const u = v.per % 1000 === 0 ? "km" : "m";
+  if (v.soort === "terug") return omreken + inE(v.echt, u) + " : " + inE(v.per, u) + " = " + v.c + ". Dus " + v.c + " cm op de kaart.";
+  return omreken + v.c + " × " + inE(v.per, u) + " = " + inE(v.echt, u) + (u !== v.e ? " = " + v.fmt(v.echt) : "") + ".";
+}
+
+function tekenSchaal(v, veld) {
+  const lees = v.tekst.replace(/1 : ([\d.]+)/, (m, g) => "1 op " + g.replace(/\./g, ""));
+  veld.innerHTML = '<div class="sksoort">' + (v.soort === "terug" ? "📏 Hoeveel cm op de kaart?" : "🗺️ Hoe ver in het echt?") + '</div><div id="skkaart" class="skkaart">' + kaart(v, false) + "</div>"
+    + '<div class="vraagtekst klein skvraagtekst">' + esc(v.tekst) + " " + E.spreekKnop(lees) + "</div>";
+  veld.appendChild(keuzeKnoppen(v.opties.map((o) => ({ tekst: v.fmt(o), goed: o === v.goed })),
+    () => { $("skkaart").innerHTML = kaart(v, true); E.goed((E.spel.mis ? "Ja! " : "Goed zo! ") + "<b>" + v.fmt(v.goed) + "</b><small>" + uitlegS(v) + "</small>"); },
+    (o) => { const x = v.opties.find((y) => v.fmt(y) === o.tekst);
+      E.fout(v.soort !== "terug" && x === v.per ? "Dat is maar 1 cm. Hoeveel cm is de weg op de kaart?"
+        : v.S ? "Reken eerst uit hoeveel 1 cm in het echt is: " + dz(v.S) + " cm. Hoeveel meter is dat? (100 cm = 1 m)"
+        : v.soort === "terug" ? "Hoe vaak past " + kmTekst(v.per) + " in " + kmTekst(v.echt) + "?" : "Elke cm op de kaart is " + kmTekst(v.per) + ". Hoeveel cm is de weg?"); },
+    "getallen"));
+}
+
+E.init({
+  id: "schaalkaart",
+  papierOpdracht: (n) => n === "terug" ? "Hoeveel cm is het op de kaart?" : n === "cm" ? "Hoe ver is het in het echt?" : "Reken uit. Tip: reken eerst uit hoeveel 1 cm in het echt is.",
+  papierAantal: 8,
+  papierKolommen: 2,
+  papier: (v) => '<div class="psk"><p><span class="pskroute">' + v.route[0] + " → " + v.route[1] + "</span> " + esc(v.tekst) + '</p>' + (v.S ? '<p class="pskklad">1 cm op de kaart = ' + pLijn("70px") + " in het echt</p>" : "") + '<p class="pskant">Antwoord: ' + pLijn("90px") + "</p></div>",
+  antwoord: (v) => { const u = v.per % 1000 === 0 ? "km" : "m"; return "<b>" + v.fmt(v.goed) + "</b> <small>(" + (v.S ? "1 cm = " + kmTekst(v.per) + ", " : "") + (v.soort === "terug" ? inE(v.echt, u) + " : " + inE(v.per, u) : v.c + " × " + inE(v.per, u)) + ")</small>"; },
+  niveaus: {
+    cm: { naam: "1 cm is ...", klein: "groep 7", tekst: "1 cm = 500 m. De weg is 4 cm. Hoe ver is dat in het echt?" },
+    schaal: { naam: "Schaal 1 : 50.000", klein: "groep 7-8", tekst: "Eerst uitrekenen hoeveel 1 cm in het echt is." },
+    terug: { naam: "Terug naar de kaart", klein: "groep 7-8", tekst: "In het echt 3 km. Hoeveel cm is dat op de kaart?" },
+    mix: { naam: "Door elkaar", klein: "groep 7-8", tekst: "Alle soorten door elkaar." },
+  },
+  standaard: "cm",
+  groepNaarNiveau: { "6": "cm", "7": "cm", "8": "mix" },
+  vraag: vraagSchaal,
+  teken: tekenSchaal,
+  onthoud: 20,
+});
+</script>
+</body>
+</html>

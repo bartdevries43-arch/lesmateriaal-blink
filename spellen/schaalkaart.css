@@ -1,0 +1,25 @@
+  .sksoort{display:inline-block; font:800 clamp(15px,2.2vh,19px) "Baloo 2",system-ui,sans-serif; padding:4px 14px; border-radius:999px; background:#ecfdf3; color:#15803d; margin-bottom:6px;}
+  .skkaart{width:100%; display:flex; justify-content:center;}
+  .sksvg{width:auto; height:min(29vh,300px); max-width:94vw; display:block;}
+  .skland{fill:#dcf3d4; stroke:#9bd18b; stroke-width:3;}
+  .skwater{fill:#bfe3fb;}
+  .skboom{font-size:26px;}
+  .skweg{stroke:#8a8f9e; stroke-width:16; stroke-linecap:round;}
+  .skwegstreep{stroke:#fff; stroke-width:2.5; stroke-dasharray:10 9;}
+  .skplek{font-size:36px; text-anchor:middle;}
+  .skschaalbox{fill:#fff; stroke:#1f2540; stroke-width:2;}
+  .skschaal{font:800 16px "Baloo 2",system-ui,sans-serif; text-anchor:middle; fill:#1f2540;}
+  .skvraag{font:800 20px "Baloo 2",system-ui,sans-serif; text-anchor:middle; fill:#c2410c;}
+  .skvraagbox{fill:#fff; stroke:#f97316; stroke-width:2.5;}
+  .skliniaal{fill:#fde68a; stroke:#b45309; stroke-width:2;}
+  .skstreep{stroke:#1f2540; stroke-width:1.4;}
+  .skcm{font:800 15px "Baloo 2",system-ui,sans-serif; text-anchor:middle; fill:#1f2540;}
+  .skvraagtekst{max-width:min(920px,94vw); margin:8px auto 10px;}
+  .keuzes.getallen .keuze{min-width:min(190px,26vw); font-size:clamp(26px,4vw,46px); white-space:nowrap;}
+  @media (max-width:640px){ .keuzes.getallen .keuze{font-size:20px; min-width:0; flex:1 1 28%;} .sksvg{height:auto; width:100%;} }
+  @media print{
+    .psk p{margin:0 0 8px; font-size:15px; line-height:1.4;}
+    .pskroute{font-size:20px;}
+    .pskklad{color:#555c7a; font-size:13px !important;}
+    .pskant{font-weight:700;}
+  }

@@ -1,0 +1,28 @@
+  .thrij{display:flex; align-items:center; justify-content:center; gap:clamp(10px,3vw,40px); width:100%;}
+  .thmeter{flex:none;}
+  .thsvg{height:min(56vh,480px); width:auto; display:block;}
+  .threchts{flex:1; max-width:760px; display:flex; flex-direction:column; align-items:center;}
+  .thsoort{display:inline-block; font:800 clamp(15px,2.2vh,19px) "Baloo 2",system-ui,sans-serif; padding:4px 14px; border-radius:999px; background:#e0f2fe; color:#0369a1; margin-bottom:8px;}
+  .thvraag{margin:0 0 14px;}
+  .thbuis{fill:#fff; stroke:#1f2540; stroke-width:3;}
+  .thbol{fill:#e11d48; stroke:#1f2540; stroke-width:3;}
+  .thvloei{fill:#e11d48; transition:y .8s ease, height .8s ease;}
+  .thstreep{stroke:#1f2540; stroke-width:1.6;} .thstreep.nul{stroke:#0369a1; stroke-width:3.5;}
+  .thgetal{text-anchor:end; font:800 21px "Baloo 2",system-ui,sans-serif; fill:#1f2540;} .thgetal.nul{fill:#0369a1;}
+  .thmerk{stroke-width:3;} .thpunt{stroke:none;}
+  .thmerk.begin,.thmerk.koud{stroke:#2563eb;} .thpunt.begin,.thpunt.koud{fill:#2563eb;} .thmerk.eind{stroke:#15803d;} .thpunt.eind{fill:#15803d;}
+  .thlabel{font:800 22px "Baloo 2",system-ui,sans-serif; fill:#2563eb;} .thlabel.eind{fill:#15803d;} .thlabel.sprong{fill:#f97316;}
+  .thsprong{fill:none; stroke:#f97316; stroke-width:4; stroke-linecap:round; stroke-dasharray:6 6;}
+  .keuzes.thermo .keuze{min-width:min(170px,22vw); font-size:clamp(26px,3.6vw,44px); white-space:nowrap;}
+  body.digibord .thbuis{fill:#f4f1ea;} body.digibord .thgetal{fill:#eef1ff;} body.digibord .thstreep{stroke:#c7d0ff;} body.digibord .thlabel{fill:#93c5fd;} body.digibord .thlabel.eind{fill:#86efac;}
+  @media (max-width:640px){ .thrij{flex-direction:column; gap:4px;} .thsvg{height:30vh;} .keuzes.thermo .keuze{font-size:22px; min-width:0; flex:1 1 28%;} }
+  @media print{
+    .pthlijn{display:flex; margin:12px 8px 22px; border-top:2px solid #1f2540;}
+    .pthlijn .s{flex:1 0 0; height:7px; border-left:1px solid #1f2540; position:relative;}
+    .pthlijn .s:last-child{flex:0 0 0;}
+    .pthlijn .g{height:13px; border-left-width:2px;}
+    .pthlijn i{position:absolute; top:14px; left:0; transform:translateX(-50%); font-style:normal; font-size:11px; font-weight:800; white-space:nowrap;}
+    .pthlijn .n{border-left:3px solid #0369a1;} .pthlijn .n i{color:#0369a1;}
+    .pth p{margin:0 0 8px; font-size:15px; line-height:1.4;}
+    .pthant{font-weight:700;}
+  }

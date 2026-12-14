@@ -1,0 +1,17 @@
+  .fmsoort{display:inline-block; font:800 clamp(15px,2.2vh,19px) "Baloo 2",system-ui,sans-serif; padding:4px 14px; border-radius:999px; background:#fce7f3; color:#be185d; margin-bottom:8px;}
+  .fmzin{font:800 clamp(26px,4.8vh,48px)/1.35 "Baloo 2",system-ui,sans-serif; max-width:min(1000px,94vw); margin:10px auto 14px; padding:14px 26px; background:#fff; border:3px solid #e3e6f3; border-radius:26px; position:relative; transition:background .3s, border-color .3s;}
+  .fmzin.feit{background:#ecfdf3; border-color:#22c55e;}
+  .fmzin.mening{background:#fdf2f8; border-color:#ec4899;}
+  .keuzes.fmkeuze .keuze{min-width:min(260px,38vw); font-size:clamp(28px,4.4vw,48px);}
+  .fmwoorden{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; max-width:min(1000px,94vw); margin:14px auto;}
+  .fmwoord{font:800 clamp(26px,4.6vh,46px) "Baloo 2",system-ui,sans-serif; padding:8px 20px; border-radius:16px; border:3px solid #d9dcef; background:#fff; color:#1f2540; cursor:pointer; box-shadow:0 5px 0 #d9dcef; transition:transform .1s;}
+  .fmwoord:hover{transform:translateY(-2px);}
+  .fmwoord.juist{background:#ec4899; border-color:#be185d; color:#fff; box-shadow:0 5px 0 #9d174d; animation:plop .35s cubic-bezier(.3,1.6,.5,1);}
+  .fmwoord.weg{opacity:.35; text-decoration:line-through; pointer-events:none;}
+  .fmwoord.rest{opacity:.55; pointer-events:none;}
+  body.digibord .fmzin{background:#f4f1ea; color:#1f2540;} body.digibord .fmwoord{background:#f4f1ea;}
+  @media (max-width:640px){ .fmzin{font-size:22px; padding:10px 14px;} .fmwoord{font-size:20px; padding:6px 12px;} .keuzes.fmkeuze .keuze{font-size:22px; min-width:0; flex:1 1 40%;} }
+  @media print{
+    .pfm{display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:16px;}
+    .pfmzin{line-height:1.5;}
+  }

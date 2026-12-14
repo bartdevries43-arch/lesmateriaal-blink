@@ -244,6 +244,36 @@ SPELLEN = {
         intro="Je hoort vakansie, maar je schrijft vakantie. Weet jij hoe het moet?",
         zo="Kijk naar het plaatje en zeg het woord.<br><br>Welke spelling is <b>goed</b>? Denk aan de c, aan -tie en -isch, en aan woorden uit het Frans en Engels.",
         voet="cactus, politie, cadeau"),
+    "uitverkoop": dict(
+        titel="Uitverkoop", eyebrow="rekenen · groep 7", icoon="uitverkoop",
+        omschrijving="Procenten in de winkel: hoeveel korting krijg je, wat betaal je nog en hoeveel procent is het? Een spel voor op het digibord, voor groep 7.",
+        intro="Het is uitverkoop! De schoenen kosten € 60 en je krijgt 25% korting. Wat betaal je?",
+        zo="Reken eerst uit <b>hoeveel korting</b> het is. 50% is de helft, 25% een kwart, 10% een tiende.<br><br>Haal de korting van de prijs af. Dat <b>betaal</b> je.",
+        voet="−25%"),
+    "thermometer": dict(
+        titel="Thermometer", eyebrow="rekenen · groep 7", icoon="thermometer",
+        omschrijving="Rekenen met negatieve getallen: het is −3 °C en het wordt 5 graden warmer. Hoe warm is het dan? Met een thermometer als hulp. Een spel voor op het digibord, voor groep 7.",
+        intro="Brrr, het vriest! Hoe warm of hoe koud wordt het?",
+        zo="<b>Warmer</b> is omhoog op de thermometer, <b>kouder</b> is omlaag.<br><br>Reken via de <b>0</b>: eerst naar 0, dan verder.",
+        voet="−3 °C + 5 = 2 °C"),
+    "schaalkaart": dict(
+        titel="Schaalkaart", eyebrow="rekenen · groep 7", icoon="schaalkaart",
+        omschrijving="Rekenen met de schaal van een kaart: 1 cm op de kaart is 500 m in het echt. Hoe ver is het? Ook met schaal 1 : 50.000. Een spel voor op het digibord, voor groep 7.",
+        intro="Op een kaart is alles kleiner. Hoe ver is het in het echt?",
+        zo="Kijk hoeveel <b>1 cm</b> op de kaart in het echt is.<br><br>Meet de weg met de liniaal en reken <b>keer</b>. Bij schaal 1 : 50.000 is 1 cm in het echt 50.000 cm = 500 m.",
+        voet="1 : 50.000"),
+    "feitmening": dict(
+        titel="Feit of mening?", eyebrow="taal · groep 7", icoon="feitmening",
+        omschrijving="Is het een feit of een mening? Een feit kun je nagaan, een mening is wat iemand vindt. Met signaalwoorden, voor begrijpend lezen op het digibord in groep 7.",
+        intro="Een spin heeft acht poten. Spinnen zijn eng. Welke is een feit en welke een mening?",
+        zo="Een <b>feit</b> kun je nagaan: opzoeken, meten of tellen.<br>Een <b>mening</b> is wat iemand vindt. Let op signaalwoorden als <b>vind</b>, <b>denk</b>, <b>mooiste</b> en <b>te lang</b>.",
+        voet="feit of mening"),
+    "engels": dict(
+        titel="English words", eyebrow="Engels · groep 7", icoon="engels",
+        omschrijving="Engelse woordjes met plaatjes: food, animals, things en doing words. Kies het goede Engelse woord en hoor hoe je het uitspreekt. Een spel voor op het digibord, voor groep 7.",
+        intro="Hello! Do you speak English? Kies het goede Engelse woord bij het plaatje.",
+        zo="Kijk naar het plaatje en het Nederlandse woord.<br><br>Welk <b>Engels</b> woord hoort erbij?",
+        voet="apple, dog, book"),
 }
 
 def lees(pad, standaard=None):
